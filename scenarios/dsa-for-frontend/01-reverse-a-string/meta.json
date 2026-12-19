@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-01-reverse-a-string",
+  "category": "dsa-for-frontend",
+  "title": "Reverse a string",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "strings",
+    "two-pointers",
+    "unicode"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Strings are immutable in JavaScript. Turn the string into an array, reverse that, then join it back.",
+    "Two pointers: one at the start, one at the end. Swap and move them towards each other until they meet.",
+    "`str.split('')` breaks emoji in half (surrogate pairs). Use `[...str]` or `Array.from(str)` to split by code points."
+  ],
+  "followUps": [
+    "Why does `'a😀b'.split('').reverse().join('')` give a broken result?",
+    "How would you reverse the words of a sentence but keep each word as it is?",
+    "Can you reverse a string in place in JavaScript? Why or why not?",
+    "How would you handle combining characters such as 'e' plus an accent (grapheme clusters)?"
+  ]
+}

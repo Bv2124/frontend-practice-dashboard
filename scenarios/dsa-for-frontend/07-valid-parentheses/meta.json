@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-07-valid-parentheses",
+  "category": "dsa-for-frontend",
+  "title": "Valid parentheses",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "stack",
+    "strings",
+    "matching"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Opening brackets must be closed in the correct order, last opened first closed. Which data structure does that?",
+    "Use a stack. Push every opening bracket. For a closing bracket, pop and check that it matches.",
+    "At the end the stack must be empty. Also fail if you meet a closing bracket and the stack is empty."
+  ],
+  "followUps": [
+    "How would you return the index of the first mismatch?",
+    "Can you solve it with only one type of bracket and O(1) space? (a counter)",
+    "How would you add angle brackets and quotes?",
+    "Where does this show up in real frontend work? (JSX, JSON, HTML tag matching)"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-05-index-as-key-bug",
+  "category": "react-concepts",
+  "title": "Index as key bug",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["keys", "lists", "reconciliation", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "React uses `key` to decide which rendered row is *the same row as before*. Same key means keep the DOM node and its state, different key means a different row.",
+    "With `key={index}` the row at position 0 is always \"row 0\", whichever item sits there. Typed text in an uncontrolled `<input>` belongs to the DOM node, so it stays at position 0.",
+    "Use a stable unique id from the data: `key={item.id}`. Never generate keys with `Math.random()` during render."
+  ],
+  "followUps": [
+    "When is it actually fine to use the index as a key?",
+    "Why is `key={Math.random()}` even worse?",
+    "What does React do with the key internally (reconciliation)?",
+    "How would you give keys to items that have no id from the server?"
+  ]
+}

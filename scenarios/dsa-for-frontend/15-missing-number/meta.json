@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-15-missing-number",
+  "category": "dsa-for-frontend",
+  "title": "Missing number",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "arrays",
+    "math",
+    "xor"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The array has n numbers taken from 0..n, all different, so exactly one number is missing.",
+    "Sum idea: the expected total is `n * (n + 1) / 2`. Missing number = expected total minus the actual sum.",
+    "XOR idea: XOR all indexes 0..n with all values. Equal numbers cancel out, the missing one is left."
+  ],
+  "followUps": [
+    "What are the overflow risks of the sum formula in other languages, and how does XOR avoid them?",
+    "How would you find the missing number if the array were sorted? (binary search)",
+    "What if TWO numbers are missing?",
+    "What if numbers can repeat? How do you find the duplicate and the missing one?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-17-instanceof-polyfill",
+  "category": "js-implementations",
+  "title": "instanceof polyfill",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["instanceof", "prototype", "prototype chain"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`obj instanceof F` asks: is `F.prototype` somewhere in the prototype chain of `obj`?",
+    "Walk the chain with `Object.getPrototypeOf(obj)` in a loop until you reach `null`. Return `true` when you meet `F.prototype`.",
+    "Primitives are never instances. Throw a `TypeError` when the right side is not a function, and also when `F.prototype` is not an object."
+  ],
+  "followUps": [
+    "How does `Symbol.hasInstance` change the behaviour of `instanceof`?",
+    "Why can `instanceof` fail for objects that come from another iframe or realm (and what is `Array.isArray` for)?",
+    "What is the difference between `__proto__`, `prototype` and `Object.getPrototypeOf`?",
+    "Why is `Object.create(null) instanceof Object` false?"
+  ]
+}

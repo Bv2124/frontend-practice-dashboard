@@ -1,0 +1,22 @@
+{
+  "id": "css-html-20-aspect-ratio-gallery",
+  "category": "css-html",
+  "title": "aspect-ratio gallery",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["aspect-ratio", "grid", "object-fit", "responsive"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Give every tile `aspect-ratio: 4 / 3;` and let the width come from the grid. The height follows from the width.",
+    "For the grid: `display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;`.",
+    "Images have their own shape, so add `width: 100%; height: 100%; object-fit: cover;` to fill the tile without stretching.",
+    "Variants: `.wide { aspect-ratio: 16 / 9; grid-column: span 2; }` and `.square { aspect-ratio: 1; }`. For a video embed use `aspect-ratio: 16 / 9` instead of the old padding-bottom hack."
+  ],
+  "followUps": [
+    "How did people keep a 16:9 box before `aspect-ratio` (the padding-top hack)?",
+    "What is the difference between `object-fit: cover` and `contain`?",
+    "How does `aspect-ratio` help against layout shift (CLS) for images?",
+    "What happens if you set both width and height and an aspect-ratio?"
+  ]
+}

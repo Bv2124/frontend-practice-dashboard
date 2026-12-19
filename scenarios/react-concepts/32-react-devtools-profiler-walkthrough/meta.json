@@ -1,0 +1,19 @@
+{
+  "id": "react-concepts-32-react-devtools-profiler-walkthrough",
+  "category": "react-concepts",
+  "title": "React DevTools Profiler walkthrough",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["profiler", "performance", "DevTools", "re-renders"],
+  "type": "readonly",
+  "hints": [
+    "Always profile a development or profiling build, and record a specific interaction, not the whole page.",
+    "Turn on 'Record why each component rendered' before recording. It turns guessing into reading."
+  ],
+  "followUps": [
+    "How do you know a re-render is actually a problem and not just noise?",
+    "How is the React Profiler different from the browser Performance panel?",
+    "How would you profile a production build?",
+    "What does the React Compiler change about manual memoization?"
+  ]
+}

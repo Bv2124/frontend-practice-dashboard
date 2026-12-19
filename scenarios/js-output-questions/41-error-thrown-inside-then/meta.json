@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-41-error-thrown-inside-then",
+  "category": "js-output-questions",
+  "title": "Error thrown inside .then",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "promises",
+    "error-handling",
+    "event-loop",
+    "async"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. sync start\n2. first then got start\n3. caught: boom\n4. next then got recovered\n5. finally\n6. rethrown after first\n7. outer catch: from fulfilled handler\n8. executor error\n9. all done",
+  "hints": [
+    "A `throw` inside `.then` turns the promise returned by that `.then` into a rejected promise.",
+    "Rejected promises skip every `.then(onFulfilled)` until a `.catch` (or a rejection handler) is found.",
+    "`.catch` returns a promise too: if it returns normally, the chain continues as fulfilled."
+  ],
+  "followUps": [
+    "Why can't `.then(ok, fail)` catch an error thrown inside `ok`?",
+    "What happens if you throw inside a `setTimeout` callback inside a promise chain?",
+    "How does `try/catch` with `await` map to this behaviour?"
+  ]
+}

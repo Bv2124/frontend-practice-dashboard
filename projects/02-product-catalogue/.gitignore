@@ -1,0 +1,4 @@
+node_modules
+.next
+data/cart.json
+data/cart.json.tmp

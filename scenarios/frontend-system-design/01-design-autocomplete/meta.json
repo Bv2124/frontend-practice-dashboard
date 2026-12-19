@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-01-design-autocomplete",
+  "category": "frontend-system-design",
+  "title": "Design autocomplete",
+  "difficulty": "medium",
+  "timeMinutes": 45,
+  "tags": ["system-design", "autocomplete", "debounce", "accessibility", "caching"],
+  "type": "readonly",
+  "hints": [
+    "Split the problem into three layers: the input and keyboard behaviour, the data fetching, and the results popup.",
+    "Think about what happens when the user types faster than the network: debounce, cancel, and ignore stale responses.",
+    "Do not forget the ARIA combobox pattern: the focus stays in the input and `aria-activedescendant` points at the highlighted option."
+  ],
+  "followUps": [
+    "How would you support multi-select (chips) in the same component?",
+    "How would you make it work offline or on a very slow network?",
+    "How would you rank results by personal history without leaking private data?",
+    "How would you test the race condition between two in-flight requests?"
+  ]
+}

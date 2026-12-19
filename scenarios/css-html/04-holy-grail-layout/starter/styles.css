@@ -1,0 +1,26 @@
+/* Base styles are given. Build the grid layout. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+
+/* Colours and spacing are given so you can focus on the layout. */
+.site-header { background: #1f2937; color: #fff; padding: 16px; }
+.site-nav { background: #e0f2fe; padding: 16px; }
+.site-main { background: #fff; padding: 16px; }
+.site-aside { background: #fef3c7; padding: 16px; }
+.site-footer { background: #111827; color: #fff; padding: 12px; text-align: center; }
+.site-nav ul { margin: 0; padding-left: 18px; }
+
+/* TODO: make body a grid that is at least as tall as the viewport (min-height: 100vh).
+   Rows: auto 1fr auto. Columns: 200px 1fr 200px.
+   Use grid-template-areas with the names header, nav, main, aside, footer. */
+body {}
+
+/* TODO: give each region its grid-area name (header, nav, main, aside, footer) */
+.site-header {}
+.site-nav {}
+.site-main {}
+.site-aside {}
+.site-footer {}
+
+/* TODO: at max-width 700px use ONE column with this order: header, nav, main, aside, footer.
+   Hint: redefine grid-template-areas and grid-template-columns. */

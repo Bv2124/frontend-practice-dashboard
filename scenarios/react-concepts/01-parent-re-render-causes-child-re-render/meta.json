@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-01-parent-re-render-causes-child-re-render",
+  "category": "react-concepts",
+  "title": "Parent re-render causes child re-render",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["rendering", "state", "performance"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "When a component's state changes, React re-renders that component **and every component it renders**, even when the child's props did not change.",
+    "Ask: which component owns the state? If the child does not use it, move the state down into a smaller component that sits next to the child.",
+    "Second trick: a component that receives `children` does not re-create them when its own state changes. Try `<ClickCounter><Child /></ClickCounter>`."
+  ],
+  "followUps": [
+    "Is a re-render the same thing as a DOM update?",
+    "When would you reach for React.memo instead of moving state down?",
+    "Why does the `children` pattern stop the re-render?",
+    "How would you find unnecessary re-renders with the React DevTools Profiler?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-19-handling-feedback",
+  "category": "behavioural-and-projects",
+  "title": "Handling feedback",
+  "difficulty": "medium",
+  "timeMinutes": 8,
+  "tags": ["feedback", "growth", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Pick feedback that stung a little. A trivial example sounds fake.",
+    "Show the sequence: listen, clarify, act, follow up.",
+    "Include the change that stuck and how you know it worked."
+  ],
+  "followUps": [
+    "Tell me about feedback you disagreed with.",
+    "How do you give critical feedback to a peer or a junior?",
+    "How do you handle feedback in public, for example in a pull request thread?",
+    "Do you ask for feedback or wait for it?"
+  ]
+}

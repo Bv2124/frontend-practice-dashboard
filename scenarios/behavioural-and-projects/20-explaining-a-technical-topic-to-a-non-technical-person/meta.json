@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-20-explaining-a-technical-topic-to-a-non-technical-person",
+  "category": "behavioural-and-projects",
+  "title": "Explaining a technical topic to a non-technical person",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["communication", "stakeholders", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Start with the outcome the listener cares about, then the how, then only the detail they need.",
+    "Use one concrete analogy from their world, and say where it breaks down.",
+    "Check understanding by asking them to explain back, not 'does that make sense?'."
+  ],
+  "followUps": [
+    "Explain what an API is to a new product manager in 30 seconds.",
+    "How do you explain a delay caused by technical debt to a stakeholder?",
+    "How do you push back on a request without sounding negative?",
+    "How do you know the other person understood?"
+  ]
+}

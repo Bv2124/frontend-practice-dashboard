@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-09-promise-chain-order",
+  "category": "js-output-questions",
+  "title": "Promise chain order",
+  "difficulty": "hard",
+  "timeMinutes": 5,
+  "tags": [
+    "promises",
+    "microtasks",
+    "event-loop"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "6. sync end of part 1\n1. A1\n4. B1\n2. A2\n5. B2\n3. A3\n--- part 2: returning a promise is slower ---\n7. p1 a\n9. p2 a\n10. p2 b\n11. p2 c\n8. p1 b\n12. p2 d\n--- part 3: non-function argument ---\n13. value is still 1",
+  "hints": [
+    "Draw the microtask queue: after the sync logs it contains A1 and B1.",
+    "Running A1 queues A2 at the END of the queue, behind B1.",
+    "Returning a promise (`return Promise.resolve(...)`) adds extra ticks before the next `.then` fires."
+  ],
+  "followUps": [
+    "How many extra ticks does `return Promise.resolve()` cost, and why (thenable jobs)?",
+    "What does `await promise` cost in ticks compared with `.then`?",
+    "How would you run the chains strictly one after another?"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-06-server-vs-client-components-with-a-decision-table",
+  "category": "nextjs",
+  "title": "Server vs client components with a decision table",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["server-components", "client-components", "app-router", "use-client"],
+  "type": "readonly",
+  "hints": [
+    "Default to a Server Component. Add `\"use client\"` only at the smallest leaf that needs state, effects or browser APIs.",
+    "`\"use client\"` marks a **boundary**: that file and everything it imports ships to the browser. Server Components can still be passed to it as `children`."
+  ],
+  "followUps": [
+    "Can a Client Component import a Server Component? What about passing it as `children`?",
+    "What data can cross the server to client boundary as props?",
+    "Are Client Components rendered on the server too? What is hydration?",
+    "How do you stop a server only module (with secrets) from ending up in the client bundle?"
+  ]
+}

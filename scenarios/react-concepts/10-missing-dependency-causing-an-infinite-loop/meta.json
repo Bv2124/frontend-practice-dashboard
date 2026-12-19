@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-10-missing-dependency-causing-an-infinite-loop",
+  "category": "react-concepts",
+  "title": "Missing dependency causing an infinite loop",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useEffect", "dependencies", "closures", "rendering"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "An effect re-runs when any dependency changed according to `Object.is`. An object or array created in the component body is a **new reference on every render**.",
+    "The loop: effect runs -> fetch resolves -> `setItems(newArray)` -> re-render -> new `options` object -> deps changed -> effect runs again.",
+    "Depend on the **primitive** (`category`), and build the object *inside* the effect. Or memoize it with `useMemo`.",
+    "The same loop appears when you call setState in an effect with **no dependency array** at all."
+  ],
+  "followUps": [
+    "What other mistakes create an effect loop? (no deps array, array/function deps, setState derived from itself)",
+    "When is setState in an effect a code smell and a derived value during render better?",
+    "Why must you not lie to the dependency array with an empty `[]`?",
+    "How do you cancel an outdated request in the cleanup?"
+  ]
+}

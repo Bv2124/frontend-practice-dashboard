@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-04-search-and-filter-a-list",
+  "category": "react-machine-coding",
+  "title": "Search and filter a list",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["useState", "lists", "derived-state", "forms"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "You need three pieces of state: the search `query`, the selected `category` and an `inStockOnly` boolean. All three are **controlled** inputs.",
+    "Do not store the filtered list in state. Compute it during render: `PRODUCTS.filter(...)` that checks name, category and stock together.",
+    "Case insensitive search: compare `product.name.toLowerCase().includes(query.trim().toLowerCase())`.",
+    "Show `N results` and an empty state message. A **Clear filters** button just resets the three states."
+  ],
+  "followUps": [
+    "When would you wrap the filtering in useMemo, and when is it unnecessary?",
+    "How would you keep the filters in the URL query string?",
+    "How would you debounce the search input for a list with 50,000 rows?",
+    "How would you highlight the matching part of each name?"
+  ]
+}

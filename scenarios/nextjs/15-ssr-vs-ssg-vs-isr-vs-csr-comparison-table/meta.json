@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-15-ssr-vs-ssg-vs-isr-vs-csr-comparison-table",
+  "category": "nextjs",
+  "title": "SSR vs SSG vs ISR vs CSR comparison table",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["rendering", "SSR", "SSG", "ISR", "CSR"],
+  "type": "readonly",
+  "hints": [
+    "Compare along three axes: when is the HTML produced, how fresh is the data, and how fast is the first response.",
+    "In the App Router these strategies are not separate APIs. They follow from what a route uses (dynamic functions, `fetch` cache options, `revalidate`).",
+    "Pick per page: marketing and docs pages, product pages, dashboards and personalized pages need different answers."
+  ],
+  "followUps": [
+    "How do you opt a route into dynamic rendering in the App Router?",
+    "What is Partial Prerendering and which problem does it solve?",
+    "How would you render a product page that changes a few times a day?",
+    "Why can CSR hurt SEO and first paint?"
+  ]
+}

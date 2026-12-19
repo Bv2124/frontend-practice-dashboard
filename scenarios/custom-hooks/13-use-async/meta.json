@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-13-use-async",
+  "category": "custom-hooks",
+  "title": "useAsync",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["custom hooks", "async", "useEffect", "useCallback", "race conditions"],
+  "type": "react",
+  "entry": "useAsync.js",
+  "hints": [
+    "Model the request as a state machine: `status` is `idle`, `pending`, `success` or `error`, next to `data` and `error`. One `useState` object keeps the transitions consistent.",
+    "`execute(...args)` should set `pending`, `await` the function, then set `success` with the data or `error` with the caught error. Wrap it in `useCallback` and call it from your effects.",
+    "Keep the latest `asyncFunction` in a ref so `execute` keeps a stable identity even if the caller passes an inline arrow function. Otherwise a `useEffect` that depends on `execute` loops forever.",
+    "Race conditions: give every call an id (`const callId = ++callIdRef.current`) and only apply the result if `callId === callIdRef.current`. Also skip state updates after unmount with a `mountedRef`."
+  ],
+  "followUps": [
+    "How would you cancel the underlying request with AbortController instead of just ignoring its result?",
+    "What would you add to turn this into a mini React Query (cache, dedupe, retry)?",
+    "Why keep the previous data while a new request is pending?",
+    "What does StrictMode do to the `immediate` call and why is that fine here?"
+  ]
+}

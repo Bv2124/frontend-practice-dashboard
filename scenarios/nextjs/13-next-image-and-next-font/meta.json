@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-13-next-image-and-next-font",
+  "category": "nextjs",
+  "title": "next/image and next/font",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["next/image", "next/font", "performance", "CLS"],
+  "type": "readonly",
+  "hints": [
+    "Think about the Core Web Vitals: LCP for the hero image and CLS for layout jumps.",
+    "`next/image` needs `width` and `height` (or `fill`) so the browser can reserve space.",
+    "`next/font` downloads fonts at build time and serves them from your own domain."
+  ],
+  "followUps": [
+    "When do you add `priority` (or `preload`) to an image?",
+    "How do you allow images from a remote domain?",
+    "What does the `sizes` prop do and what happens if you leave it out?",
+    "Why is self hosting fonts good for privacy and performance?"
+  ]
+}

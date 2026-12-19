@@ -1,0 +1,26 @@
+{
+  "id": "dsa-for-frontend-12-rotate-array-by-k",
+  "category": "dsa-for-frontend",
+  "title": "Rotate array by k",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "arrays",
+    "in-place",
+    "reverse",
+    "modulo"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Rotating right by `k` moves the last `k` items to the front. If `k` is bigger than the length, use `k % n`.",
+    "Easy: build a new array with `slice(-k)` and `slice(0, n-k)`. That is O(n) extra space.",
+    "In place trick: reverse the whole array, then reverse the first `k` items, then reverse the remaining `n - k` items."
+  ],
+  "followUps": [
+    "How would you rotate LEFT by k?",
+    "Why does the three reverses trick work? Walk through `[1,2,3,4,5]` with k = 2.",
+    "What happens if k is negative? How would you normalise it?",
+    "Can you do it with cyclic replacements (juggling algorithm) in O(1) space?"
+  ]
+}

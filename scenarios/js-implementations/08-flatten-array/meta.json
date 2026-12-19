@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-08-flatten-array",
+  "category": "js-implementations",
+  "title": "flatten array",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["flatten", "recursion", "arrays", "stack"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Loop over the array. If an item is an array, flatten it (recursion) with `depth - 1`. Otherwise push it.",
+    "Stop flattening when `depth` reaches 0 and push the array as an item.",
+    "For the iterative version use an explicit stack instead of recursion, so very deep nesting cannot overflow the call stack."
+  ],
+  "followUps": [
+    "What is the time and space complexity?",
+    "Why can the recursive version crash on very deeply nested input and how does the stack version fix it?",
+    "How does native `Array.prototype.flat` treat holes in sparse arrays?",
+    "How would you flatten with `reduce` and `concat` in one line, and what does it cost?"
+  ]
+}

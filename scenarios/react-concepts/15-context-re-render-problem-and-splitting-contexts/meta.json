@@ -1,0 +1,23 @@
+{
+  "id": "react-concepts-15-context-re-render-problem-and-splitting-contexts",
+  "category": "react-concepts",
+  "title": "Context re-render problem and splitting contexts",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["context", "re-render", "useMemo", "useReducer", "performance"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Every component that calls `useContext(X)` re-renders whenever the `value` of `X.Provider` changes (compared with `Object.is`). A new `{ ... }` object created on each provider render is a new value every time.",
+    "Look at the render counters in the starter: clicking `+1` also re-renders `ThemeLabel`, which only needs the theme. They all read ONE context holding everything.",
+    "Split by how often things change: one context for the count, one for the theme. A component then subscribes only to what it reads.",
+    "Functions like `increment` do not need to change. Put them in a third `ActionsContext` whose value is created once (`useMemo(..., [])`; `dispatch` and `setState` are already stable). Buttons that only call actions then never re-render.",
+    "Wrap any context value object in `useMemo` so the provider re-rendering for another reason does not create a new value."
+  ],
+  "followUps": [
+    "Does `React.memo` on a child stop it from re-rendering when a context it consumes changes?",
+    "Why does a component that only receives `children` as a prop NOT re-render when the provider's state changes?",
+    "When would you reach for Zustand, Redux or `useSyncExternalStore` selectors instead of splitting contexts?",
+    "Is splitting contexts always worth it? When is one context fine?"
+  ]
+}

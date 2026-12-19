@@ -1,0 +1,23 @@
+{
+  "id": "state-management-02-redux-toolkit-slice-counter-and-todos",
+  "category": "state-management",
+  "title": "Redux Toolkit slice (counter and todos)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["redux-toolkit", "redux", "state", "selectors"],
+  "type": "react",
+  "entry": "todosSlice.js",
+  "dependencies": { "@reduxjs/toolkit": "^2.2.0", "react-redux": "^9.1.0" },
+  "hints": [
+    "A slice is `createSlice({ name, initialState, reducers })`. It gives you the reducer (`slice.reducer`) and one action creator per reducer function (`slice.actions`).",
+    "Inside a `createSlice` reducer you may **write mutating code** (`state.items.push(todo)`, `todo.done = !todo.done`). Immer turns it into an immutable update for you. Outside `createSlice` you still must not mutate.",
+    "For `addTodo`, use the **prepare callback** so the reducer stays pure: `addTodo: { reducer(state, action) {...}, prepare(text) { return { payload: { id: nanoid(), text, done: false } }; } }`.",
+    "`configureStore({ reducer: { counter: counterReducer, todos: todosReducer } })` builds the store. In components use `useSelector(selector)` to read and `useDispatch()` to send actions. Write `selectVisibleTodos` with `createSelector` so it only recomputes when `items` or `filter` change."
+  ],
+  "followUps": [
+    "Why is it safe to \"mutate\" state inside createSlice? What does Immer actually do?",
+    "What are selectors for, and why memoise them with createSelector?",
+    "How would you handle async work (an API call) with createAsyncThunk or RTK Query?",
+    "When would two slices need to react to the same action (extraReducers)?"
+  ]
+}

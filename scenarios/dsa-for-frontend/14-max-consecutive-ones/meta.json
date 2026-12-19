@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-14-max-consecutive-ones",
+  "category": "dsa-for-frontend",
+  "title": "Max consecutive ones",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "arrays",
+    "counting",
+    "single-pass"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Walk the array once and keep a counter of the current run of ones.",
+    "When you see a 1, increase the counter. When you see a 0, reset it to 0.",
+    "Update the answer (the maximum) every time the counter changes, so a run at the very end is not lost."
+  ],
+  "followUps": [
+    "What if you may flip at most one 0 into a 1? (sliding window)",
+    "What if you may flip at most k zeros?",
+    "How would you return the start index of the longest run?",
+    "How does this relate to Kadane's algorithm?"
+  ]
+}

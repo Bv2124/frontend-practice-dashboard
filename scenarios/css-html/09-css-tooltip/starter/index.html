@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS tooltip</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>CSS tooltip</h1>
+      <p>Hover or press Tab to focus each control.</p>
+
+      <div class="demo-row">
+        <!-- Default position is top. aria-label gives screen readers the same text. -->
+        <button class="btn" data-tooltip="Save your changes" aria-label="Save your changes">Top (default)</button>
+        <button class="btn" data-tooltip="Opens in a new tab" data-position="bottom">Bottom</button>
+        <button class="btn" data-tooltip="Delete this item" data-position="left">Left</button>
+        <button class="btn" data-tooltip="Copy link" data-position="right">Right</button>
+      </div>
+
+      <p class="note">
+        Inline help in a sentence: the term
+        <span class="term" tabindex="0" data-tooltip="Cascading Style Sheets: the language that styles HTML">CSS</span>
+        is explained when you hover it.
+      </p>
+
+      <p class="note">
+        Long text is allowed to wrap:
+        <span class="term" tabindex="0" data-tooltip="A longer explanation that does not fit on one line, so it wraps inside a bubble with a maximum width." data-wrap>hover this</span>.
+      </p>
+    </main>
+  </body>
+</html>

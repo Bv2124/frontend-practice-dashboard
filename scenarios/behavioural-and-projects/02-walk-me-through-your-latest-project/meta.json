@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-02-walk-me-through-your-latest-project",
+  "category": "behavioural-and-projects",
+  "title": "Walk me through your latest project",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["project", "communication", "star", "architecture"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Start with the user and the business problem, not the tech stack.",
+    "Draw the architecture in one sentence per box: browser, API, data, third parties.",
+    "Pick ONE decision or problem to go deep on. Interviewers follow the depth, not the breadth."
+  ],
+  "followUps": [
+    "What was your exact contribution versus the team's?",
+    "Which part of the design would you change if the traffic grew ten times?",
+    "How did you test it and how did you know it was working in production?",
+    "What was the hardest trade-off you made?"
+  ]
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessible basics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Run Fast shoes</h1>
+
+      <!-- TODO: this image needs a meaningful alt text describing the shoe. -->
+      <img class="photo" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Crect width='240' height='120' fill='%23fee2e2'/%3E%3Cpath d='M30 85 Q60 30 110 60 L200 70 Q215 85 200 95 H40 Z' fill='%23dc2626'/%3E%3C/svg%3E" />
+
+      <!-- TODO: this decorative divider should be skipped by screen readers (empty alt). -->
+      <img class="divider" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='6'%3E%3Crect width='240' height='6' fill='%23d1d5db'/%3E%3C/svg%3E" />
+
+      <section class="newsletter">
+        <!-- TODO: the X needs an accessible name (aria-label) and the icon must be hidden from screen readers. It should be a real button. -->
+        <div class="close">X</div>
+
+        <h2>Get 10% off</h2>
+
+        <!-- TODO: a real form with a label linked to the input, a described help text, and a real submit button. -->
+        <input class="email" type="email" id="email" placeholder="Your email" />
+        <p class="help">We send one email a month.</p>
+
+        <!-- TODO: link this text to the checkbox with a label so clicking the text toggles it. -->
+        <input type="checkbox" id="terms" /> <span>I accept the terms</span>
+
+        <div class="btn">Subscribe</div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-31-multi-select-dropdown-with-chips",
+  "category": "react-machine-coding",
+  "title": "Multi-select dropdown with chips",
+  "difficulty": "medium",
+  "timeMinutes": 35,
+  "tags": ["state", "events", "useEffect", "accessibility", "components"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State you need: `selected` (array of values) and `open` (boolean). Toggle a value with `includes` plus `filter` or spread.",
+    "Chips are just `selected.map(...)`. Each chip has a remove button that filters that value out.",
+    "Close on outside click: put a `ref` on the wrapper and add a `mousedown` listener on `document` inside `useEffect`. Remove it in the cleanup.",
+    "For keyboard support add an `activeIndex` state: ArrowUp/Down move it, Enter or Space toggles, Escape closes. Use `role=\"listbox\"` and `aria-multiselectable`."
+  ],
+  "followUps": [
+    "How would you add a search box that filters the options?",
+    "How would you make it a reusable controlled component (value and onChange props)?",
+    "How would you handle thousands of options?",
+    "What ARIA pattern does this follow, and why not a native `<select multiple>`?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-18-working-with-remote-or-overseas-clients",
+  "category": "behavioural-and-projects",
+  "title": "Working with remote or overseas clients",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["remote", "communication", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Talk about overlap hours, written communication and explicit expectations, not just 'I am flexible'.",
+    "Show how you keep the client confident when they cannot see you working.",
+    "Include one example of a misunderstanding you caught early because you wrote things down."
+  ],
+  "followUps": [
+    "How do you handle a client who changes requirements late in the sprint?",
+    "How do you work with a 10 hour time zone difference?",
+    "What do you do when you are blocked and nobody is online?",
+    "How do you handle cultural or language differences in feedback?"
+  ]
+}

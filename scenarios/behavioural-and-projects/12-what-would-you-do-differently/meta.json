@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-12-what-would-you-do-differently",
+  "category": "behavioural-and-projects",
+  "title": "What would you do differently",
+  "difficulty": "medium",
+  "timeMinutes": 8,
+  "tags": ["reflection", "star", "learning", "growth"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Pick a real regret with real consequences, then show the specific change you would make and have already made.",
+    "Avoid fake weaknesses like 'I work too hard'. Choose a technical, planning or communication gap.",
+    "Separate hindsight (we could not have known) from a genuine mistake (we could have known)."
+  ],
+  "followUps": [
+    "Is there anything you have already changed because of this?",
+    "Who else was affected by the decision?",
+    "What would a perfect version of this project look like?",
+    "What is the biggest mistake you have made in your career?"
+  ]
+}

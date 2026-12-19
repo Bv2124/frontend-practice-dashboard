@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-19-once",
+  "category": "js-implementations",
+  "title": "once",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["closures", "higher-order-functions", "this"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You need two pieces of private state: a `called` flag and the saved `result`. A closure keeps them alive.",
+    "Return a NEW function. On the first call run `fn` and save what it returns; afterwards return the saved value.",
+    "Use `function (...args)` and `fn.apply(this, args)` so `this` and all arguments are forwarded.",
+    "Set the flag even if the result is `undefined`, so the check is `called`, not `result !== undefined`."
+  ],
+  "followUps": [
+    "What should happen if `fn` throws on the first call? Retry or remember the error?",
+    "How would you write `once` for an async function so concurrent callers share one promise?",
+    "How does `once` relate to `memoize`?"
+  ]
+}

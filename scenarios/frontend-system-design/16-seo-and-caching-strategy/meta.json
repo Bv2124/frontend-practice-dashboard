@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-16-seo-and-caching-strategy",
+  "category": "frontend-system-design",
+  "title": "SEO and caching strategy",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["seo", "caching", "cdn", "ssr", "performance"],
+  "type": "readonly",
+  "hints": [
+    "Pick a rendering strategy per page type (static, ISR, SSR, CSR) based on how often the content changes and whether it must be indexed.",
+    "Cache in layers: browser, CDN, server or data cache. Immutable hashed assets cache forever, HTML and personal data cache carefully."
+  ],
+  "followUps": [
+    "How do you cache a page that is mostly static but has a personalised header?",
+    "What does stale-while-revalidate do and when is it risky?",
+    "How do you invalidate the CDN cache when an editor publishes a change?",
+    "How do Core Web Vitals relate to SEO?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-03-anagram-check",
+  "category": "dsa-for-frontend",
+  "title": "Anagram check",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "strings",
+    "hash-map",
+    "sorting"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Two strings are anagrams if they have exactly the same characters with the same counts.",
+    "Easy way: sort both strings and compare. That costs O(n log n).",
+    "Faster: count characters of the first string in a Map, subtract for the second string, and fail as soon as a count goes below zero."
+  ],
+  "followUps": [
+    "How would you ignore case and spaces?",
+    "What changes if the strings only contain lower case English letters (hint: a fixed size array of 26)?",
+    "How would you group a list of words into anagram groups?",
+    "What is the space complexity if the alphabet is Unicode?"
+  ]
+}

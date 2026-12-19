@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-13-custom-promise-class-simplified",
+  "category": "js-implementations",
+  "title": "Custom Promise class (simplified)",
+  "difficulty": "hard",
+  "timeMinutes": 45,
+  "tags": ["promises", "microtasks", "classes", "chaining", "thenable"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A promise has a state (`pending`, `fulfilled`, `rejected`), a value, and a list of callbacks waiting for the result. It can leave `pending` only once.",
+    "`then` always returns a NEW promise. Its handlers must run asynchronously (`queueMicrotask`), also when the promise is already settled. What a handler returns (or throws) settles the new promise.",
+    "If a handler returns another promise or thenable, the new promise must follow it (`resolve` has to unwrap thenables). If `then` gets no handler for the current state, pass the value or error on unchanged."
+  ],
+  "followUps": [
+    "Why must handlers run in a microtask and not synchronously?",
+    "How would you add `MyPromise.all` and `MyPromise.race` on top of your class?",
+    "What is a thenable and why does `await` accept one?",
+    "How does the Promises/A+ spec stop a promise from resolving with itself?"
+  ]
+}

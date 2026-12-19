@@ -1,0 +1,23 @@
+{
+  "id": "api-patterns-14-protected-routes-react-router-in-sandpack",
+  "category": "api-patterns",
+  "title": "Protected routes (React Router in Sandpack)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["react-router", "auth", "context", "routing"],
+  "type": "react",
+  "entry": "ProtectedRoute.js",
+  "dependencies": { "react-router-dom": "^6.28.0" },
+  "hints": [
+    "Write a **layout route** component: `ProtectedRoute` renders `<Outlet />` when the user is logged in, and `<Navigate to=\"/login\" replace />` when they are not. Then wrap the private routes: `<Route element={<ProtectedRoute />}> ... </Route>`.",
+    "Read the user from context with `useAuth()`. While `loading` is true (the session is still being restored) show a small message. Redirecting too early sends a logged in user to the login page for a split second.",
+    "Remember where the user wanted to go: `<Navigate to=\"/login\" replace state={{ from: location }} />` with `const location = useLocation()`.",
+    "In the login page, after a successful login call `navigate(from, { replace: true })` where `from = location.state?.from?.pathname ?? \"/dashboard\"`. `replace` keeps the login page out of the back button history."
+  ],
+  "followUps": [
+    "Why is a client side route guard not real security? Where must the real check happen?",
+    "How would you add role based access (admin only pages) to this guard?",
+    "How would you avoid the flash of the login page while the session is being restored?",
+    "How would this look with React Router's data APIs (loaders that redirect)?"
+  ]
+}

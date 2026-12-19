@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-18-eventemitter",
+  "category": "js-implementations",
+  "title": "EventEmitter",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["events", "closures", "classes", "pub-sub"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Store listeners in a `Map` from event name to an array of functions.",
+    "`emit` should loop over a COPY of the array, so a listener that removes itself does not skip the next one.",
+    "`once` can wrap the callback in a function that calls `off` first and then the original callback. Keep a reference to the original so `off(fn)` still works.",
+    "`on` and `off` return `this` so calls can be chained."
+  ],
+  "followUps": [
+    "How does your `emit` behave if a listener throws? What does Node's built in EventEmitter do?",
+    "How would you prevent memory leaks from forgotten listeners?",
+    "What is the difference between EventEmitter and pub/sub with a central broker?"
+  ]
+}

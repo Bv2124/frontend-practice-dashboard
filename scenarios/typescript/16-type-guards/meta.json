@@ -1,0 +1,28 @@
+{
+  "id": "typescript-16-type-guards",
+  "category": "typescript",
+  "title": "Type guards",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": [
+    "type-guards",
+    "narrowing",
+    "assertion-functions",
+    "filter"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. area: 13 9\n2. filter: [ 1, 2 ]\n3. describe: Error: x | API 404: Not found | Unknown error\n4. double: 42\n5. double('x') threw: Expected a number\n6. sloppy input rejected: false false false",
+  "hints": [
+    "A user-defined type guard is a function whose return type is a **type predicate**: `function isCircle(shape: Shape): shape is Circle`. When it returns true, TypeScript narrows the argument in the calling code.",
+    "`array.filter(x => x !== null)` does NOT change the array type in older TypeScript. Pass a guard instead: `items.filter(isDefined)` gives `T[]`.",
+    "An **assertion function** throws instead of returning a boolean: `function assertIsNumber(v: unknown): asserts v is number`. After the call, the variable is narrowed for the rest of the scope.",
+    "The compiler trusts your predicate. If the body is wrong, the types lie. Keep guards small and test them."
+  ],
+  "followUps": [
+    "What is the difference between a type guard returning `value is T` and one returning `boolean`?",
+    "When would you choose an assertion function (`asserts value is T`) over an `if` guard?",
+    "How does a discriminated union make hand-written guards unnecessary?",
+    "How can a wrong type guard cause a runtime crash while everything compiles?"
+  ]
+}

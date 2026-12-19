@@ -1,0 +1,22 @@
+{
+  "id": "testing-03-test-async-fetch-with-a-mocked-fetch",
+  "category": "testing",
+  "title": "Test async fetch with a mocked fetch",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["react-testing-library", "vitest", "mocking", "async"],
+  "type": "test",
+  "entry": "UserList.test.jsx",
+  "hints": [
+    "Replace the real network call with `vi.stubGlobal(\"fetch\", vi.fn().mockResolvedValue(jsonResponse([...])))` before `render`.",
+    "The data arrives later, so wait for it: `expect(await screen.findByText(\"Ada\")).toBeInTheDocument()`.",
+    "A 500 does not make fetch reject. It resolves with `ok: false`: `jsonResponse(null, { ok: false, status: 500 })`. A network failure is `mockRejectedValue(new TypeError(\"Failed to fetch\"))`.",
+    "Check the call too: `expect(fetchMock).toHaveBeenCalledWith(\"/api/users\")`. Keep `vi.unstubAllGlobals()` in `afterEach`."
+  ],
+  "followUps": [
+    "Why should unit tests never call the real network?",
+    "What is the difference between getBy, findBy and waitFor?",
+    "How would a library like MSW change this test, and when would you prefer it?",
+    "How do you test that a request is cancelled or ignored when the component unmounts?"
+  ]
+}

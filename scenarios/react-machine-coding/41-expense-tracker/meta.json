@@ -1,0 +1,24 @@
+{
+  "id": "react-machine-coding-41-expense-tracker",
+  "category": "react-machine-coding",
+  "title": "Expense tracker",
+  "difficulty": "medium",
+  "timeMinutes": 45,
+  "tags": ["useReducer", "forms", "localStorage", "derived-state", "lists"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Keep ONE source of truth: the `expenses` array. The visible list, the total and the category breakdown are all DERIVED from it (plus the filter) during render. Never store them in state.",
+    "Store money as integer cents (`Math.round(Number(text) * 100)`) so `0.1 + 0.2` style floating point errors cannot creep into totals. Format only when displaying, with `Intl.NumberFormat`.",
+    "A reducer with `add` and `delete` actions keeps updates in one place: `[{ ...newExpense }, ...state]` and `state.filter((e) => e.id !== id)`. Never `push` into state.",
+    "Validate on submit: the title must not be blank and the amount must be a number greater than 0. Keep an `errors` object in state and show each message under its field.",
+    "Persist with lazy initial state (`useReducer(reducer, null, loadExpenses)`) and a `useEffect` that saves on every change. Wrap `JSON.parse` in `try/catch` and check `Array.isArray`.",
+    "For the breakdown, reduce the expenses into an object `{ [category]: totalCents }`, then draw each bar with `width = (categoryTotal / grandTotal) * 100 + \"%\"`. Guard against dividing by zero."
+  ],
+  "followUps": [
+    "How would you add editing of an existing expense (and keep the form and list in sync)?",
+    "How would you filter by month and show a monthly total?",
+    "How would you move the data to a server API with optimistic updates?",
+    "Why integer cents instead of floats, and what about currencies with other decimal places?"
+  ]
+}

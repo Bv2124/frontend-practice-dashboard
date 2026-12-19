@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-04-retry-with-backoff",
+  "category": "api-patterns",
+  "title": "Retry with backoff",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["retry", "promises", "api", "error-handling", "timers"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Write a loop over `attempt = 0..retries`. `try { return await fn(attempt) } catch (err) { ... }`. Rethrow when you are out of attempts.",
+    "Only retry errors that can succeed later: network failures, 429 and 5xx. A 400 or 404 will fail again, so rethrow it immediately.",
+    "The wait grows exponentially: `Math.min(maxDelay, baseDelay * factor ** attempt)`. With jitter, use `random() * thatValue` so many clients do not retry at the same moment.",
+    "Take `sleep` and `random` as options so the checks can run instantly and deterministically. Pass the `signal` to the sleep so an abort stops the waiting."
+  ],
+  "followUps": [
+    "Why is jitter important when thousands of clients fail at the same time (thundering herd)?",
+    "Is it safe to retry a POST that creates something? What is an idempotency key?",
+    "How would you honour a `Retry-After` header from a 429 response?",
+    "Where does a circuit breaker fit in compared to retries?"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-10-loading-js-error-js-not-found-js",
+  "category": "nextjs",
+  "title": "loading.js, error.js, not-found.js",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["error-handling", "loading-ui", "not-found", "app-router", "suspense"],
+  "type": "readonly",
+  "hints": [
+    "These are **file conventions**: drop the file next to `page.tsx` and Next.js wraps the page with a Suspense boundary (`loading`), an error boundary (`error`) or handles `notFound()` (`not-found`).",
+    "`error.tsx` must be a Client Component and receives `error` and `reset`. It does **not** catch errors thrown by the layout in the same segment."
+  ],
+  "followUps": [
+    "Why must `error.js` be a Client Component, and what does `reset` do?",
+    "Where do you put `global-error.js`, and why does it need its own `<html>` and `<body>`?",
+    "Which HTTP status does `notFound()` produce, and what about streamed pages?",
+    "How would you show a loading state only for part of a page rather than the whole route?"
+  ]
+}

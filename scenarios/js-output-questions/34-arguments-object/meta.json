@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-34-arguments-object",
+  "category": "js-output-questions",
+  "title": "arguments object",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "functions",
+    "arguments",
+    "strict-mode",
+    "rest-parameters"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. 1 1 undefined\n2. 3 1 2\n3. 99\n4. 1\n5. 1\n6. [ false, 'object' ]\n7. [object Arguments]\n8. 6\n9. outer arg\n10. [ true, 2 ]",
+  "hints": [
+    "`arguments` is an array-like object, not a real array.",
+    "In sloppy mode with simple parameters, `arguments[0]` and the first named parameter are linked (mapped).",
+    "Strict mode and default parameters remove that link. Arrow functions have no own `arguments`."
+  ],
+  "followUps": [
+    "Why should you prefer rest parameters over `arguments`?",
+    "How do you convert `arguments` to a real array?",
+    "What does `arguments` refer to inside an arrow function?"
+  ]
+}

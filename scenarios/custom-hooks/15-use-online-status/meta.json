@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-15-use-online-status",
+  "category": "custom-hooks",
+  "title": "useOnlineStatus",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["custom hooks", "useEffect", "browser events", "ssr"],
+  "type": "react",
+  "entry": "useOnlineStatus.js",
+  "hints": [
+    "The browser exposes `navigator.onLine` (a boolean) and fires `online` and `offline` events on `window`.",
+    "Initial state: `typeof navigator === 'undefined' ? true : navigator.onLine`. The guard keeps server rendering from crashing.",
+    "In a `useEffect` with `[]` deps, add two listeners (`online` -> `setOnline(true)`, `offline` -> `setOnline(false)`).",
+    "Return a cleanup that removes both listeners with the same function references."
+  ],
+  "followUps": [
+    "Why is `navigator.onLine === true` not a guarantee the internet works?",
+    "How would you use `useSyncExternalStore` for this hook?",
+    "How would you queue failed requests and retry them when the connection comes back?",
+    "What would you show the user while offline in a real app?"
+  ]
+}

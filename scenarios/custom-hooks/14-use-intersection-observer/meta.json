@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-14-use-intersection-observer",
+  "category": "custom-hooks",
+  "title": "useIntersectionObserver",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["custom hooks", "useEffect", "refs", "IntersectionObserver", "infinite scroll"],
+  "type": "react",
+  "entry": "useIntersectionObserver.js",
+  "hints": [
+    "Create `new IntersectionObserver(callback, options)` in an effect, call `observer.observe(element)`, and in the cleanup call `observer.disconnect()`.",
+    "The callback receives an array of entries. For one observed element you only need `entries[0]`: store it and its `isIntersecting` flag in state.",
+    "Hand the element to the hook with a **callback ref**: keep `const [node, setNode] = useState(null)` and return `setNode` as `ref`. The effect depends on `node`, so it re-runs when the element mounts or changes.",
+    "`freezeOnceVisible`: once `isIntersecting` has been true, skip creating the observer (reveal-once animations, lazy images). Also guard `typeof IntersectionObserver === 'undefined'`."
+  ],
+  "followUps": [
+    "Why is a callback ref (state) better than `useRef` for the observed element here?",
+    "How would you build infinite scroll with this hook and avoid duplicate page loads?",
+    "What do `threshold` and `rootMargin` do? Give an example for 'start loading 200px early'.",
+    "How would you observe many elements with a single observer instance?"
+  ]
+}

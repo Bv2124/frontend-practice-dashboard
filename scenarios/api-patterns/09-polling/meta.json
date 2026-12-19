@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-09-polling",
+  "category": "api-patterns",
+  "title": "Polling",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["useEffect", "polling", "timers", "cleanup", "async"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Write an async `poll` function inside the effect: await `getJobStatus(jobId)`, update state, and then schedule the next call with `setTimeout(poll, 1000)`.",
+    "Stop when `next.status !== \"running\"` by returning before the `setTimeout`. Without a stop condition the polling never ends.",
+    "Declare `let cancelled = false` and `let timer` inside the effect. The cleanup sets `cancelled = true` and calls `clearTimeout(timer)`. Check `cancelled` after every `await`.",
+    "Count `failures` in a row inside the effect. A `catch` increments it and keeps going, a success resets it to 0, and 3 in a row stops the polling with a message."
+  ],
+  "followUps": [
+    "Why is a recursive setTimeout safer than setInterval for polling?",
+    "How would you pause polling while the browser tab is hidden (Page Visibility API)?",
+    "When would you choose long polling, Server-Sent Events or WebSockets instead?",
+    "How does React Query `refetchInterval` do this for you, and what does it add?"
+  ]
+}

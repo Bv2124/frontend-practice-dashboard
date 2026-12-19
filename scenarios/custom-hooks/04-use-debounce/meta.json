@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-04-use-debounce",
+  "category": "custom-hooks",
+  "title": "useDebounce",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "useEffect", "timers", "debounce"],
+  "type": "react",
+  "entry": "useDebounce.js",
+  "hints": [
+    "You need a second piece of state, `debounced`, that starts as `value` and is updated later.",
+    "In a `useEffect` that depends on `[value, delay]`, start `setTimeout(() => setDebounced(value), delay)`.",
+    "Return `() => clearTimeout(id)` from the effect. Every new keystroke cancels the previous timer, so only the last value survives.",
+    "Put `delay` in the dependency array too, so changing the delay restarts the timer."
+  ],
+  "followUps": [
+    "Debounce vs throttle: when would you use each?",
+    "How would you debounce a callback instead of a value (`useDebouncedCallback`)?",
+    "How do you prevent an out-of-order response when the debounced value triggers a fetch?",
+    "What does the cleanup function do on the very first render in StrictMode?"
+  ]
+}

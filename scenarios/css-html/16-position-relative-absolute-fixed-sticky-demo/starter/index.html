@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>position demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>position demo</h1>
+
+    <section class="demo">
+      <h2>1. relative</h2>
+      <p>Text before.</p>
+      <p class="nudge">I am nudged (relative).</p>
+      <p>Text after. I must not move when the line above is nudged.</p>
+    </section>
+
+    <section class="demo">
+      <h2>2. absolute</h2>
+      <div class="card">
+        <span class="badge">NEW</span>
+        <h3>Product card</h3>
+        <p>The badge sits in the top right corner of this card.</p>
+      </div>
+    </section>
+
+    <section class="demo">
+      <h2>3. sticky (scroll the grey box)</h2>
+      <div class="scroll-area">
+        <h3 class="sticky-title">I stick to the top</h3>
+        <p>Line 1. Scroll me.</p>
+        <p>Line 2. Scroll me.</p>
+        <p>Line 3. Scroll me.</p>
+        <p>Line 4. Scroll me.</p>
+        <p>Line 5. Scroll me.</p>
+        <p>Line 6. Scroll me.</p>
+        <p>Line 7. Scroll me.</p>
+        <p>Line 8. Scroll me.</p>
+        <p>Line 9. Scroll me.</p>
+        <p>Line 10. Scroll me.</p>
+      </div>
+    </section>
+
+    <section class="demo">
+      <h2>4. fixed</h2>
+      <p>Scroll the whole page. The button stays in the bottom right corner.</p>
+      <p class="filler">Filler so the page can scroll.</p>
+      <p class="filler">Filler so the page can scroll.</p>
+      <p class="filler">Filler so the page can scroll.</p>
+    </section>
+
+    <a class="back-to-top" href="#top">Back to top</a>
+  </body>
+</html>

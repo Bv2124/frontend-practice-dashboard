@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-38-json-stringify-quirks",
+  "category": "js-output-questions",
+  "title": "JSON.stringify quirks",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "json",
+    "serialization",
+    "objects",
+    "dates"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. {\"d\":null,\"e\":null,\"f\":null,\"g\":\"2020-01-02T03:04:05.000Z\",\"h\":[null,null,null],\"i\":{},\"j\":{},\"k\":0}\n2. undefined undefined\n3. \"hi\" null 42\n4. TypeError\n5. TypeError\n6. {\"custom\":true}\n7. {\n  \"a\": 1,\n  \"b\": [\n    1,\n    2\n  ]\n}\n8. {\"a\":1,\"c\":3}\n9. String\n10. {\"1\":\"x\",\"b\":1,\"a\":2}",
+  "hints": [
+    "`undefined`, functions and symbols are skipped in objects but become `null` inside arrays.",
+    "`NaN`, `Infinity` and `-0` become `null` / `0`; `Map` and `Set` become `{}`.",
+    "A `toJSON` method (like the one `Date` has) controls how an object is serialised."
+  ],
+  "followUps": [
+    "How do you serialise a `Map` or a `BigInt` safely?",
+    "What does the second argument (replacer) of `JSON.stringify` do?",
+    "Why is `JSON.parse(JSON.stringify(x))` a poor deep clone?"
+  ]
+}

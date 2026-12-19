@@ -1,0 +1,29 @@
+/* Base styles are given. Build the navbar below. */
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.content { padding: 24px; }
+
+/* TODO: make the navbar a flex row. Height 64px, background #111827, padding 0 24px,
+   items vertically centred (align-items: center). */
+.navbar {}
+
+/* TODO: logo - white, bold, 20px, no underline. */
+.logo {}
+
+/* TODO: links wrapper - add a 32px gap after the logo (margin-left on nav) */
+nav {}
+
+/* TODO: the ul is its own flex row. Remove bullets, margin and padding. Use gap: 8px. */
+.nav-links {}
+
+/* TODO: each link - colour #d1d5db, padding 8px 12px, radius 6px, no underline */
+.nav-links a {}
+
+/* TODO: hover = background #1f2937 + white text. Active (.active) = background #2563eb + white text */
+.nav-links a:hover {}
+.nav-links a.active {}
+
+/* TODO: button - background #22c55e, colour #052e16, padding 8px 16px, radius 6px, bold,
+   no underline. Push it to the far right with margin-left: auto. */
+.btn {}
+
+/* TODO: at max-width 480px hide .btn and shrink link padding to 8px */

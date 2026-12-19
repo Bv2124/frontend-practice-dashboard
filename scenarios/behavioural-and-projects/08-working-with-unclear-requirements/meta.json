@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-08-working-with-unclear-requirements",
+  "category": "behavioural-and-projects",
+  "title": "Working with unclear requirements",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["requirements", "star", "ambiguity", "communication"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Show a repeatable method: clarify, write assumptions, prototype, confirm, iterate.",
+    "Use the word 'assumption' and show that you wrote assumptions down and got them confirmed.",
+    "Mention a small early demo to get feedback instead of building the wrong thing for weeks."
+  ],
+  "followUps": [
+    "What questions did you ask first?",
+    "What if the stakeholder could not answer them?",
+    "How did you avoid building the wrong thing?",
+    "How do you handle requirements that change mid-sprint?"
+  ]
+}

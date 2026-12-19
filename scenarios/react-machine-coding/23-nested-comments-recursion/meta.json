@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-23-nested-comments-recursion",
+  "category": "react-machine-coding",
+  "title": "Nested comments (recursion)",
+  "difficulty": "hard",
+  "timeMinutes": 45,
+  "tags": ["recursion", "immutability", "state", "components"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "A comment contains a list of comments: that is a tree. Render it with a component that renders itself: `<Comment>` maps over `comment.replies` and returns `<Comment>` again. The base case is an empty `replies` array.",
+    "Keep ONE tree in state at the top (`useState(initialComments)`). Children call `onReply(parentId, text)` which the parent turns into a new tree.",
+    "Write pure recursive helpers: `addReply(tree, parentId, reply)` uses `map`, and for a non-matching node recurses into its `replies`. `removeComment` uses `filter` then recurses. Never push into `replies`.",
+    "Per-comment UI state (is the reply box open, is the thread collapsed) belongs in the `Comment` component itself, not in the tree. For new ids use a `useRef` counter."
+  ],
+  "followUps": [
+    "What happens with 5000 comments or 50 levels of nesting? How would you cap depth or virtualise?",
+    "How would you store the comments flat (by id, with a `parentId`) and why would that make updates easier?",
+    "How would you add an `Edit` feature without remounting the whole tree?",
+    "How would you load deeper replies lazily with a 'Load more replies' button?"
+  ]
+}

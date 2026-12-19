@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-04-usememo-for-an-expensive-calculation",
+  "category": "react-concepts",
+  "title": "useMemo for an expensive calculation",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["useMemo", "performance", "rendering"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "The calculation runs inside the component body, so it runs on **every** render, including renders caused by the unrelated theme toggle.",
+    "`useMemo(() => compute(limit), [limit])` caches the result and only recomputes when `limit` changes.",
+    "Put the expensive call inside the memo callback. Putting `countPrimes(limit)` *outside* and memoizing its result does nothing, the work already happened."
+  ],
+  "followUps": [
+    "Is useMemo a guarantee that the value is cached forever?",
+    "How do you decide a calculation is expensive enough to memoize?",
+    "Could you move the calculation out of the render path completely (web worker, server)?",
+    "What is the difference between useMemo and React.memo?"
+  ]
+}

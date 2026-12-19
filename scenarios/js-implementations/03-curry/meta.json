@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-03-curry",
+  "category": "js-implementations",
+  "title": "curry",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["curry", "closures", "functional", "recursion"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A function knows how many parameters it declares: `fn.length`.",
+    "If you already have enough arguments, call `fn`. If not, return a new function that waits for more.",
+    "The returned function should collect old + new args (`[...args, ...more]`) and ask the same question again (recursion). Never mutate the args array: a partial result must be reusable."
+  ],
+  "followUps": [
+    "What is the difference between currying and partial application?",
+    "Why does `fn.length` break for default or rest parameters, and how can you work around it?",
+    "How would you add placeholder support like `curry(fn)(_, 2)(1)`?",
+    "Where does currying help in real code (event handlers, `map` callbacks, Redux selectors)?"
+  ]
+}

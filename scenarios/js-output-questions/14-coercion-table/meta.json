@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-14-coercion-table",
+  "category": "js-output-questions",
+  "title": "== coercion table",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "coercion",
+    "equality",
+    "types"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. 1 == '1' -> true\n2. 0 == '' -> true\n3. 0 == '0' -> true\n4. '' == '0' -> false\n5. null == undefined -> true\n6. null == 0 -> false\n7. null >= 0 -> true\n8. NaN == NaN -> false\n9. false == 'false' -> false\n10. [] == false -> true\n11. [] == ![] -> true\n12. [1] == 1 -> true\n13. ({}) == '[object Object]' -> true\n14. 1 === '1' -> false\n15. x == null for undefined -> true",
+  "hints": [
+    "Booleans become numbers first: `false` is `0`.",
+    "`null` and `undefined` are only equal to each other (and themselves).",
+    "Two strings are compared as strings, with no number conversion."
+  ],
+  "followUps": [
+    "Why is `[] == ![]` true? Walk through the steps.",
+    "When is `x == null` a good idea?",
+    "What does `Object.is` do differently from `===`?"
+  ]
+}

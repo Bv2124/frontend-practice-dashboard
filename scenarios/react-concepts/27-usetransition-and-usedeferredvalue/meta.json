@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-27-usetransition-and-usedeferredvalue",
+  "category": "react-concepts",
+  "title": "useTransition and useDeferredValue",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["useTransition", "useDeferredValue", "concurrent", "performance"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Both hooks mark an update as LOW priority so urgent updates (typing, clicking) stay responsive. React can interrupt the slow render and restart it.",
+    "`useDeferredValue(query)` gives you a copy of the value that lags behind during urgent updates. Feed the lagging copy to the slow list, keep the input on the real `query`.",
+    "The slow list must be wrapped in `memo`, otherwise it re-renders on every keystroke with the same props anyway and nothing is gained.",
+    "`const [isPending, startTransition] = useTransition()`. Wrap the state update: `startTransition(() => setTab(next))`. Show `isPending` as feedback while the old tab is still visible."
+  ],
+  "followUps": [
+    "When would you use useTransition and when useDeferredValue?",
+    "How is this different from debouncing the input?",
+    "Why must the setState call be synchronous inside startTransition?",
+    "Why does the slow child need React.memo for useDeferredValue to help?"
+  ]
+}

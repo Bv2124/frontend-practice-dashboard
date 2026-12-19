@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark mode with CSS variables</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Profile</h1>
+      <button id="theme-toggle" class="toggle" type="button" aria-pressed="false">Toggle theme</button>
+    </header>
+
+    <main class="content">
+      <article class="card">
+        <h2>Ada Lovelace</h2>
+        <p class="muted">Mathematician and first programmer</p>
+        <p>Ada wrote the first algorithm meant for a machine. This card, the page and the controls below should all follow the theme.</p>
+        <p><a href="#">Read more</a></p>
+      </article>
+
+      <form class="card" onsubmit="return false">
+        <h2>Subscribe</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+        <label for="plan">Plan</label>
+        <select id="plan">
+          <option>Free</option>
+          <option>Pro</option>
+        </select>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </main>
+
+    <script src="/index.js"></script>
+  </body>
+</html>

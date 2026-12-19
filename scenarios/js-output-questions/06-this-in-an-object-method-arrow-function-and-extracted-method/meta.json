@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-06-this-in-an-object-method-arrow-function-and-extracted-method",
+  "category": "js-output-questions",
+  "title": "this in an object method, arrow function and extracted method",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "this",
+    "arrow-functions",
+    "functions",
+    "scope"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. user.regular(): Ada\n2. user.arrow(): undefined\n3. viaArrow: Ada\n4. viaFunction: undefined\n5. extracted(): undefined\n6. bound(): Ada\n7. strict this: undefined\n8. sloppy this is global: true",
+  "hints": [
+    "Look at how each function is CALLED, not where it is defined (except for arrows).",
+    "At the top level of a Node CommonJS file, `this` is `module.exports`, which is `{}`.",
+    "An arrow inside `viaArrow` borrows `this` from `viaArrow`. A normal function inside a callback does not."
+  ],
+  "followUps": [
+    "How would you fix the extracted method case? Give two ways.",
+    "What is `this` in a class method that is passed as an event handler?",
+    "What changes if the file starts with 'use strict'?"
+  ]
+}

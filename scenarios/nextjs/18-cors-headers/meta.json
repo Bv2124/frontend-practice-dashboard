@@ -1,0 +1,31 @@
+{
+  "id": "nextjs-18-cors-headers",
+  "category": "nextjs",
+  "title": "CORS headers",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["CORS", "headers", "preflight", "route-handlers"],
+  "type": "api",
+  "entry": "data/route.ts",
+  "requests": [
+    { "label": "preflight from allowed origin", "method": "OPTIONS", "path": "/api/data", "headers": { "Origin": "https://app.example.com", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type" }, "file": "data/route.ts" },
+    { "label": "GET from allowed origin", "method": "GET", "path": "/api/data", "headers": { "Origin": "https://app.example.com" }, "file": "data/route.ts" },
+    { "label": "POST from allowed origin", "method": "POST", "path": "/api/data", "headers": { "Origin": "https://app.example.com" }, "body": { "name": "Ada" }, "file": "data/route.ts" },
+    { "label": "GET from disallowed origin", "method": "GET", "path": "/api/data", "headers": { "Origin": "https://evil.example.net" }, "file": "data/route.ts" },
+    { "label": "preflight from disallowed origin", "method": "OPTIONS", "path": "/api/data", "headers": { "Origin": "https://evil.example.net", "Access-Control-Request-Method": "GET" }, "file": "data/route.ts" },
+    { "label": "preflight asking for DELETE", "method": "OPTIONS", "path": "/api/data", "headers": { "Origin": "https://app.example.com", "Access-Control-Request-Method": "DELETE" }, "file": "data/route.ts" },
+    { "label": "GET without Origin (same origin or curl)", "method": "GET", "path": "/api/data", "file": "data/route.ts" }
+  ],
+  "hints": [
+    "CORS is enforced by the **browser**. The server only sends headers that tell the browser what is allowed.",
+    "Never echo any `Origin` back blindly. Compare it with an allow list and send `Access-Control-Allow-Origin` with that exact value, plus `Vary: Origin`.",
+    "A preflight is an `OPTIONS` request. Answer `204` with `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers` and `Access-Control-Max-Age`.",
+    "`Access-Control-Allow-Origin: *` cannot be combined with credentials (cookies). For cookies use one explicit origin and `Access-Control-Allow-Credentials: true`."
+  ],
+  "followUps": [
+    "What makes a request \"simple\" so that the browser skips the preflight?",
+    "Why is `Access-Control-Allow-Origin: *` with credentials not allowed?",
+    "Does CORS protect your API from curl or from other servers?",
+    "Where else can you configure CORS in Next.js (next.config headers, middleware)?"
+  ]
+}

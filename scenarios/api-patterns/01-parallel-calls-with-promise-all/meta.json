@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-01-parallel-calls-with-promise-all",
+  "category": "api-patterns",
+  "title": "Parallel calls with Promise.all",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["promises", "async-await", "api", "performance"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The three requests do not depend on each other, so start them all first and await them together instead of one by one.",
+    "`const [user, posts, notifications] = await Promise.all([getUser(id), getPosts(id), getNotifications(id)])` starts all three at once.",
+    "`Promise.all` rejects as soon as ONE promise rejects. If you want partial results, use `Promise.allSettled` and look at each `status`.",
+    "Do not `await` inside the array literal: `[await a(), await b()]` is sequential again."
+  ],
+  "followUps": [
+    "What is the difference between Promise.all, Promise.allSettled, Promise.race and Promise.any?",
+    "If one of the calls fails, do the other calls get cancelled? How would you cancel them?",
+    "How would you limit parallelism to 3 requests at a time when you have 100 ids?",
+    "When is it correct to run calls sequentially on purpose?"
+  ]
+}

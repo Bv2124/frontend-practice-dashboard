@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-15-internationalisation",
+  "category": "frontend-system-design",
+  "title": "Internationalisation",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["i18n", "l10n", "rtl", "intl"],
+  "type": "readonly",
+  "hints": [
+    "Separate internationalisation (making the code locale-ready) from localisation (translating and adapting for a market).",
+    "Never build sentences by concatenation, and never format dates, numbers or currency by hand: use ICU message format and the Intl API."
+  ],
+  "followUps": [
+    "How do you handle plurals in Arabic or Polish?",
+    "How would you support right-to-left languages in CSS?",
+    "How do you load translations without bloating the bundle?",
+    "How do you keep translations in sync as developers add strings?"
+  ]
+}

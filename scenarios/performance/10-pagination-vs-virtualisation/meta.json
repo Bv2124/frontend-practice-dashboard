@@ -1,0 +1,19 @@
+{
+  "id": "performance-10-pagination-vs-virtualisation",
+  "category": "performance",
+  "title": "Pagination vs virtualisation",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["pagination", "virtualisation", "lists", "trade-offs"],
+  "type": "readonly",
+  "hints": [
+    "Think about WHERE the cost is: network and data size (pagination solves that) versus DOM size (virtualisation solves that).",
+    "Consider the user task: finding a specific page, jumping to the end, scanning continuously, sharing a link, searching with Ctrl+F."
+  ],
+  "followUps": [
+    "How would you combine infinite scroll, cursor pagination and virtualisation in one feed?",
+    "How does virtualisation affect accessibility and Ctrl+F search?",
+    "Offset versus cursor pagination: which one and why?",
+    "How would you keep the scroll position when the user comes back to the list?"
+  ]
+}

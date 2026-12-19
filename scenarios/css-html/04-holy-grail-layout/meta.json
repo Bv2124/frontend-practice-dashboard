@@ -1,0 +1,22 @@
+{
+  "id": "css-html-04-holy-grail-layout",
+  "category": "css-html",
+  "title": "Holy grail layout",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["grid", "layout", "responsive"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Make `body` a grid with `min-height: 100vh`. Define the three rows (`auto 1fr auto`) and three columns (`200px 1fr 200px`).",
+    "Give every region a name with `grid-area` (`header`, `nav`, `main`, `aside`, `footer`) and draw the layout with `grid-template-areas`.",
+    "The `1fr` row makes the middle band take all leftover height, so the footer sits at the bottom even with little content.",
+    "In a media query for `max-width: 700px`, redefine `grid-template-areas` as one column: header, nav, main, aside, footer."
+  ],
+  "followUps": [
+    "How would you build it with Flexbox instead of Grid?",
+    "Why is it good to put <main> before <nav> in the HTML source?",
+    "What does `1fr` do in the rows, and what does `minmax(0, 1fr)` fix?",
+    "How would you make the sidebar collapsible?"
+  ]
+}

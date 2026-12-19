@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-05-closure-counter",
+  "category": "js-output-questions",
+  "title": "Closure counter",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "closures",
+    "scope",
+    "functions"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. a: 2\n2. b: 1\n3. a after detached inc: 4\n4. a.count: undefined\n5. typeof count: undefined\n6. bad: 1 1 1\n7. shared: 2",
+  "hints": [
+    "Each call of `makeCounter` creates a brand new `count`.",
+    "The methods do not use `this`, so detaching them is harmless.",
+    "In `bad`, `n` is created again on every call."
+  ],
+  "followUps": [
+    "How would you implement a `reset` method?",
+    "Can closures cause memory leaks? When?",
+    "How does the module pattern use closures for private state?"
+  ]
+}

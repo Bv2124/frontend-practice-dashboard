@@ -1,0 +1,28 @@
+{
+  "id": "typescript-13-as-const-and-satisfies",
+  "category": "typescript",
+  "title": "as const and satisfies",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "as-const",
+    "satisfies",
+    "literal-types",
+    "tuples"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. routes: [ 'home', 'about', 'contact' ]\n2. isRoute: true false\n3. green upper-cased: #00FF00\n4. red doubled: [ 510, 0, 0 ]\n5. settings: { theme: 'dark', pageSize: 20 } dark\n6. annotated: #0f0",
+  "hints": [
+    "`as const` freezes a value's type: strings become literals, arrays become readonly tuples, object properties become `readonly`.",
+    "To get a union of the items of a const array use `(typeof ROUTES)[number]`.",
+    "`satisfies` checks a value against a type WITHOUT changing the type of the value. A type annotation (`: Palette`) checks it but widens it.",
+    "You can combine both: `const config = { ... } as const satisfies Config;` (literal types preserved AND shape checked)."
+  ],
+  "followUps": [
+    "What is the difference between `const x: T = ...` and `const x = ... satisfies T`?",
+    "Why does a plain `const roles = [\"a\", \"b\"]` give `string[]` and how do you turn it into a union?",
+    "Does `as const` make the value immutable at runtime?",
+    "When would you still prefer a type annotation over `satisfies`?"
+  ]
+}

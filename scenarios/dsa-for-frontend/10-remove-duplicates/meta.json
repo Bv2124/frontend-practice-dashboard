@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-10-remove-duplicates",
+  "category": "dsa-for-frontend",
+  "title": "Remove duplicates",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "arrays",
+    "set",
+    "two-pointers"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A `Set` keeps only unique values and remembers insertion order: `[...new Set(arr)]`.",
+    "Without Set: loop and keep an item only if you have not seen it (a Set or Map of seen values).",
+    "For a SORTED array you can remove duplicates in place with two pointers: write the next unique value at `k` and return the new length."
+  ],
+  "followUps": [
+    "How would you remove duplicates from an array of objects by an id field?",
+    "How does Set compare `NaN`, `0` and `-0`?",
+    "Can you do it with O(1) extra space if the array is sorted? Explain the write pointer.",
+    "How would you keep the LAST occurrence instead of the first?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-16-use-copy-to-clipboard",
+  "category": "custom-hooks",
+  "title": "useCopyToClipboard",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "clipboard", "async", "useRef", "feature detection"],
+  "type": "react",
+  "entry": "useCopyToClipboard.js",
+  "hints": [
+    "The modern API is `navigator.clipboard.writeText(text)`. It returns a Promise and only exists in secure contexts (HTTPS or localhost), so check for it first.",
+    "Keep `copied` and `error` in state. `copy(text)` is an `async` function: `try { await write; setCopied(true) } catch (e) { setError(e) }`.",
+    "Reset `copied` to `false` after `resetAfter` ms with `setTimeout`. Keep the timer id in a ref and clear it before starting a new one and on unmount.",
+    "Fallback for old browsers or insecure pages: create a hidden `<textarea>`, `select()` it, call `document.execCommand('copy')`, then remove it."
+  ],
+  "followUps": [
+    "Why does `navigator.clipboard` need HTTPS and a user gesture?",
+    "How would you copy rich content (HTML or an image) with `ClipboardItem`?",
+    "How would you read from the clipboard and what permission does it need?",
+    "How do you announce 'Copied' to screen reader users?"
+  ]
+}

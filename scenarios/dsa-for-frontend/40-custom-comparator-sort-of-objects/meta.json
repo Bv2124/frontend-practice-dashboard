@@ -1,0 +1,24 @@
+{
+  "id": "dsa-for-frontend-40-custom-comparator-sort-of-objects",
+  "category": "dsa-for-frontend",
+  "title": "Custom comparator sort of objects",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["sorting", "comparator", "objects", "arrays", "strings"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`arr.sort(compare)` expects `compare(a, b)` to return a negative number (a first), a positive number (b first) or 0 (keep the order). For numbers `a - b` is ascending, `b - a` is descending.",
+    "`sort` mutates the array. Copy first: `[...items].sort(...)`, or use `toSorted` in modern engines.",
+    "Compare strings with `a.localeCompare(b)`. Never use `a - b` on strings (it gives `NaN`).",
+    "Multi key sort: try the first rule; if it returns 0 (a tie) move on to the next rule; return 0 only if every rule ties.",
+    "Missing values (`undefined` or `null`) go to the END for both ascending and descending. Handle them before applying the direction.",
+    "Support dot paths like `\"address.city\"` with `path.split(\".\").reduce((obj, key) => obj?.[key], item)`."
+  ],
+  "followUps": [
+    "Is `Array.prototype.sort` stable? Why does that matter for multi key sorting?",
+    "What is wrong with `sort((a, b) => a > b)` (returning a boolean)?",
+    "How would you sort case insensitively and with natural number order (\"item2\" before \"item10\")?",
+    "How would you make the sort fast for a huge list that is sorted many times (precompute sort keys, Schwartzian transform)?"
+  ]
+}

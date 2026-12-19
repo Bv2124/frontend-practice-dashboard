@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-11-promise-allsettled-polyfill",
+  "category": "js-implementations",
+  "title": "Promise.allSettled polyfill",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["promises", "Promise.allSettled", "async", "polyfill"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "It is the same skeleton as `Promise.all`: a results array, a counter, `Promise.resolve(item)`.",
+    "Every promise is handled on BOTH sides: on success store `{ status: \"fulfilled\", value }`, on failure store `{ status: \"rejected\", reason }`.",
+    "Because both branches only store a result, the returned promise never rejects (except for a non iterable input)."
+  ],
+  "followUps": [
+    "When would you choose `allSettled` instead of `all`?",
+    "How would you turn the settled results into two lists, successes and failures?",
+    "What does `Promise.any` do and how is it the mirror image of `Promise.all`?",
+    "How would `allSettled` behave in a dashboard that loads five independent widgets?"
+  ]
+}

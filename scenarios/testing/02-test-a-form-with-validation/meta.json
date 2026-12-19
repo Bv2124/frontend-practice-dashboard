@@ -1,0 +1,22 @@
+{
+  "id": "testing-02-test-a-form-with-validation",
+  "category": "testing",
+  "title": "Test a form with validation",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["react-testing-library", "vitest", "user-event", "forms"],
+  "type": "test",
+  "entry": "LoginForm.test.jsx",
+  "hints": [
+    "Start each test with `const user = userEvent.setup()` and `render(<LoginForm onSubmit={onSubmit} />)` where `const onSubmit = vi.fn()`.",
+    "Find inputs with `screen.getByLabelText(\"Email\")`, type with `await user.type(input, \"text\")`, submit with `await user.click(screen.getByRole(\"button\", { name: \"Log in\" }))`.",
+    "Error messages have `role=\"alert\"`. Use `getByText(...)` for one message, `getAllByRole(\"alert\")` to count them and `queryByRole(\"alert\")` to prove there are none.",
+    "Assert on the spy: `expect(onSubmit).not.toHaveBeenCalled()` for invalid input and `toHaveBeenCalledWith({ email, password })` for valid input."
+  ],
+  "followUps": [
+    "How would you test the same form if it used react-hook-form and zod?",
+    "Why use `queryBy` instead of `getBy` to assert that something is NOT on the screen?",
+    "Would you also unit test the `validate` function on its own? Why?",
+    "What accessibility checks can you get for free by querying with getByRole and getByLabelText?"
+  ]
+}

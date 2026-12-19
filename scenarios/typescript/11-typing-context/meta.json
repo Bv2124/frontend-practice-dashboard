@@ -1,0 +1,22 @@
+{
+  "id": "typescript-11-typing-context",
+  "category": "typescript",
+  "title": "Typing Context",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["context", "hooks", "generics", "providers"],
+  "type": "react-ts",
+  "entry": "AuthContext.tsx",
+  "hints": [
+    "`createContext` needs a default value. If you have no sensible default, use `createContext<AuthValue | null>(null)` and make the type say so.",
+    "Do not make every consumer check for `null`. Export a custom hook `useAuth()` that reads the context and throws a clear error when it is `null` (used outside the provider). Its return type is then plain `AuthValue`.",
+    "Type the provider props with `{ children: React.ReactNode }` and build the value object once with `useMemo`, so consumers do not re-render needlessly.",
+    "Use `useCallback` for `login` and `logout`, or define them inside `useMemo`, so the value stays stable."
+  ],
+  "followUps": [
+    "Why not `createContext({} as AuthValue)`? What bug does that hide?",
+    "How would you write a reusable `createStrictContext<T>()` helper?",
+    "How do you split the context into state and dispatch to avoid extra re-renders?",
+    "Where should a `Provider` live in the tree, and what happens to context consumers outside it?"
+  ]
+}

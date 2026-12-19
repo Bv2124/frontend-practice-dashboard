@@ -1,0 +1,28 @@
+{
+  "id": "typescript-14-mapped-types",
+  "category": "typescript",
+  "title": "Mapped types",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": [
+    "mapped-types",
+    "keyof",
+    "utility-types",
+    "template-literal-types"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. partial: { title: 'Mug' }\n2. mutable id changed: 2\n3. nullable: { id: 1, title: null, price: 9, note: null }\n4. only numbers: { id: 1, price: 9 }\n5. getters: [ 'getId', 'getTitle', 'getPrice' ] Lamp 30",
+  "hints": [
+    "A mapped type loops over keys: `{ [K in keyof T]: T[K] }` is a copy of `T`. Change the value part to transform every property.",
+    "Modifiers: add `?` or `readonly`, or remove them with `-?` and `-readonly`: `{ -readonly [K in keyof T]-?: T[K] }`.",
+    "Key remapping uses `as`: `{ [K in keyof T as `get${Capitalize<K & string>}`]: () => T[K] }`. `K & string` drops symbol and number keys so the template literal is legal.",
+    "Filtering keys: remap a key to `never` to drop it: `[K in keyof T as T[K] extends string ? K : never]`."
+  ],
+  "followUps": [
+    "How are `Partial`, `Required` and `Readonly` implemented?",
+    "What is the difference between `keyof T` and `T[keyof T]`?",
+    "Is a mapped type homomorphic and why does that matter for optional / readonly modifiers?",
+    "How would you write a `DeepPartial<T>`?"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-25-optional-chaining-and-nullish-coalescing-vs-or",
+  "category": "js-output-questions",
+  "title": "?. and ?? vs ||",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "optional-chaining",
+    "nullish",
+    "operators",
+    "es2020"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. undefined\n2. undefined\n3. 10\n4. 0\n5. n/a\n6. \"\"\n7. false\n8. undefined\n9. hits: 0\n10. NaN 5",
+  "hints": [
+    "`||` falls back on every falsy value: `0`, `''`, `false`, `NaN`, `null`, `undefined`.",
+    "`??` falls back only on `null` and `undefined`.",
+    "`?.` stops the whole chain and returns `undefined` as soon as the left side is `null` or `undefined`."
+  ],
+  "followUps": [
+    "Can you mix `??` with `||` or `&&` without parentheses?",
+    "What does `a?.b.c` do if `a.b` is `null`?",
+    "Where would `||` be the better choice than `??`?"
+  ]
+}

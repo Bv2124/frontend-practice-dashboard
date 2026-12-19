@@ -1,0 +1,28 @@
+{
+  "id": "react-concepts-21-hoc-withauth-withloading-as-the-decorator-equivalent",
+  "category": "react-concepts",
+  "title": "HOC (withAuth, withLoading) as the decorator equivalent",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": [
+    "HOC",
+    "patterns",
+    "composition",
+    "context"
+  ],
+  "type": "react",
+  "entry": "hocs.js",
+  "hints": [
+    "A HOC is a function: it takes a component and returns a NEW component that wraps it. `const withX = (Wrapped) => function WithX(props) { ... }`.",
+    "Always forward the props: `<Wrapped {...props} />`. Add or remove props only on purpose (for example inject `user`).",
+    "`withLoading` reads an `isLoading` prop and returns a loader instead of the wrapped component. Do not pass `isLoading` down if the inner component does not need it.",
+    "Set `WithX.displayName` to a string like \"withX(Dashboard)\" so React DevTools shows a useful name.",
+    "Compose them: `withAuth(withLoading(Dashboard))`. The outermost HOC runs first."
+  ],
+  "followUps": [
+    "Why do hooks and custom hooks replace most HOCs today, and when is a HOC still useful?",
+    "Why must you never create a HOC inside a render function?",
+    "What are the downsides of HOCs (wrapper hell, prop collisions, static methods, refs)?",
+    "How is a HOC similar to a decorator in Angular or Python?"
+  ]
+}

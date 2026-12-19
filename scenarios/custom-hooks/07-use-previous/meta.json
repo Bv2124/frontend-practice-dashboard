@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-07-use-previous",
+  "category": "custom-hooks",
+  "title": "usePrevious",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["custom hooks", "useRef", "useEffect", "render cycle"],
+  "type": "react",
+  "entry": "usePrevious.js",
+  "hints": [
+    "A ref survives re-renders and changing it does not trigger a render. It is the perfect place to keep the old value.",
+    "The hook must return the ref's value **before** it is updated for the current render.",
+    "Update the ref in a `useEffect` (no dependency array needed): effects run after the render, so the render still sees the old value.",
+    "`return ref.current` at the bottom of the hook. On the very first render it is `undefined`."
+  ],
+  "followUps": [
+    "Why does it return the old value even though you wrote the new one into the ref?",
+    "Why is it fine to mutate a ref but not state during render?",
+    "What does `usePrevious` return in StrictMode on the first render?",
+    "How would you keep the previous value only when it actually changed (not on every re-render)?"
+  ]
+}

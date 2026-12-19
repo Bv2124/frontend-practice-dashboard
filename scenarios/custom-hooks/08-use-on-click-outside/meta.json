@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-08-use-on-click-outside",
+  "category": "custom-hooks",
+  "title": "useOnClickOutside",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "useEffect", "useRef", "events", "DOM"],
+  "type": "react",
+  "entry": "useOnClickOutside.js",
+  "hints": [
+    "Add a listener on `document` (not on the element) for `mousedown` and `touchstart`, inside a `useEffect`.",
+    "In the listener, ignore the event when `!ref.current || ref.current.contains(event.target)`. Otherwise call the handler.",
+    "Remove both listeners in the effect cleanup, using the same function reference you added.",
+    "Store the latest `handler` in a ref (updated in an effect), so inline arrow handlers do not remove and re-add the document listeners on every render."
+  ],
+  "followUps": [
+    "Why `mousedown` and not `click`?",
+    "How do you stop the opening click from closing the menu immediately?",
+    "How would you support several refs (a button and its menu)?",
+    "How would you handle the Escape key and focus management for accessibility?"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "state-management-05-tanstack-query-usequery-and-usemutation-with-invalidation",
+  "category": "state-management",
+  "title": "TanStack Query useQuery and useMutation with invalidation",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["react-query", "useQuery", "useMutation", "server-state", "caching"],
+  "type": "react",
+  "entry": "queries.js",
+  "dependencies": { "@tanstack/react-query": "^5.40.0" },
+  "hints": [
+    "`useQuery({ queryKey, queryFn })`. The **query key** is the cache key AND the list of dependencies: put everything the fetch depends on in it (`[\"todos\", \"list\", filter]`). When the filter changes, the key changes and a different cache entry is used.",
+    "Create a small **key factory** (`todoKeys.all`, `todoKeys.list(filter)`) so keys are never typed by hand in many places. It also lets you invalidate a whole family with `[\"todos\"]`.",
+    "`useMutation({ mutationFn, onSuccess })`. In `onSuccess` call `queryClient.invalidateQueries({ queryKey: todoKeys.all })`. Get the client with `useQueryClient()`. Matching queries are marked stale and the active ones refetch.",
+    "Add `placeholderData: keepPreviousData` so the list does not flash empty when the filter changes, and `staleTime` so revisiting a filter within a few seconds does not refetch."
+  ],
+  "followUps": [
+    "What is the difference between staleTime and gcTime?",
+    "How would you make the toggle optimistic and roll back on error (onMutate, onError, onSettled)?",
+    "isPending vs isFetching vs isLoading in v5: what does each mean?",
+    "Why must the query key contain every variable the queryFn uses?"
+  ]
+}

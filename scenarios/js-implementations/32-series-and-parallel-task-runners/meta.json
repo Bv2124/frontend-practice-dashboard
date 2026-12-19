@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-32-series-and-parallel-task-runners",
+  "category": "js-implementations",
+  "title": "Series and parallel task runners",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["promises", "async-await", "concurrency", "reduce"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A task is a function that returns a promise (or a plain value). Start it only when it is its turn.",
+    "`series`: `for (const task of tasks) results.push(await task());`. Each `await` waits for the previous task.",
+    "`parallel`: start every task first with `tasks.map((t) => t())`, then `Promise.all` the promises. Order is preserved.",
+    "Wrap with `Promise.resolve().then(task)` or `async () => task()` so a task that throws synchronously becomes a rejection."
+  ],
+  "followUps": [
+    "How would you build `waterfall`, where each task receives the previous result?",
+    "How would you run `parallel` but collect all errors instead of failing fast (`allSettled`)?",
+    "How does `series` with `reduce` and promise chaining look, and why is `for...of` with `await` clearer?"
+  ]
+}

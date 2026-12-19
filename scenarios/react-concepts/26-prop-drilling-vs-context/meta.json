@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-26-prop-drilling-vs-context",
+  "category": "react-concepts",
+  "title": "Prop drilling vs Context",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["context", "prop-drilling", "state", "re-renders"],
+  "type": "react",
+  "entry": "context.js",
+  "hints": [
+    "Prop drilling = passing a prop through components that do not use it, only to reach a deep child. `user` and `theme` travel through `Layout`, `Header` and `Toolbar` for nothing.",
+    "Create `ThemeContext` and `UserContext` with `createContext`, a Provider component for each, and small hooks `useTheme()` and `useUser()` that throw outside a provider.",
+    "Provide the value from the component that owns the state (`App`) and read it with the hook in `Avatar` and `ThemeButton`. The middle components lose those props.",
+    "Context re-renders every consumer when the value changes. Keep separate contexts for data that changes at different rates, and memoize the value object."
+  ],
+  "followUps": [
+    "When is Context the wrong tool (frequent updates, large state) and what do you use instead?",
+    "Why does changing the Context value re-render all consumers even with React.memo?",
+    "How can composition (children) solve drilling without Context?",
+    "How would you split one big context to avoid needless re-renders?"
+  ]
+}

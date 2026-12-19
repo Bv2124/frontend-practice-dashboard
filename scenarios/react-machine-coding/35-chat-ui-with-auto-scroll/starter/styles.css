@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; padding: 24px; }
+.chat { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); max-width: 420px; padding: 16px; }
+h1 { margin: 0 0 8px; font-size: 20px; }
+.toggle { display: block; font-size: 13px; color: #4b5563; margin-bottom: 8px; }
+.log { height: 280px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; background: #fafafa; }
+.msg { max-width: 75%; padding: 6px 10px; border-radius: 12px; word-break: break-word; }
+.msg.bot { align-self: flex-start; background: #e5e7eb; }
+.msg.me { align-self: flex-end; background: #2563eb; color: #fff; }
+.msg.failed { background: #dc2626; }
+.msg small { display: block; font-size: 11px; opacity: .9; }
+.msg button { margin-left: 6px; font-size: 11px; padding: 0 6px; border-radius: 4px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+.typing { align-self: flex-start; color: #6b7280; font-size: 13px; }
+form { display: flex; gap: 6px; margin-top: 8px; }
+form input { flex: 1; padding: 8px; border: 1px solid #9ca3af; border-radius: 8px; font-size: 15px; }
+form button { padding: 8px 14px; border-radius: 8px; border: 1px solid #ccd; background: #eef; cursor: pointer; }
+form button:disabled { opacity: .5; cursor: not-allowed; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-07-deepequal",
+  "category": "js-implementations",
+  "title": "deepEqual",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["deepEqual", "recursion", "equality", "NaN"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Start with the fast path: `a === b` is equal. Then handle `NaN` (the only value not equal to itself).",
+    "If either value is not an object (or is `null`), they are different at this point. Also compare the type: an array is not equal to a plain object.",
+    "Compare Date by time, RegExp by source and flags, Map and Set by size and content, then arrays/objects by own keys. To survive circular references remember the pairs (a, b) you are already comparing."
+  ],
+  "followUps": [
+    "How does `deepEqual` differ from `Object.is` and `===`?",
+    "What would `React.memo` or `useEffect` do with a deep comparison and why is it expensive?",
+    "How would you compare Sets of objects where order is not guaranteed?",
+    "How would you handle class instances with different prototypes?"
+  ]
+}

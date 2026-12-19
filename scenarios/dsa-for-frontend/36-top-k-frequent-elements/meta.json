@@ -1,0 +1,22 @@
+{
+  "id": "dsa-for-frontend-36-top-k-frequent-elements",
+  "category": "dsa-for-frontend",
+  "title": "Top K frequent elements",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["hashmap", "arrays", "sorting", "bucket-sort", "counting"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Step 1 is always the same: count each value with a `Map` (`counts.set(n, (counts.get(n) || 0) + 1)`).",
+    "Simple solution: turn the Map into an array of `[value, count]` pairs, sort by count descending, take the first k. That is O(n log n). It is a fine first answer.",
+    "To reach O(n): a value can appear at most `nums.length` times. Make an array of buckets where `buckets[c]` is the list of values that appear exactly `c` times.",
+    "Walk the buckets from the highest count down to 1, pushing values into the result until you have k of them. Because a `Map` keeps insertion order, ties come out in first seen order."
+  ],
+  "followUps": [
+    "Compare the sort based O(n log n) solution, the min heap O(n log k) solution and the bucket O(n) solution. When is each best?",
+    "How would you do it for a huge stream of numbers that does not fit in memory?",
+    "How would you get the top K most frequent words from a text instead of numbers?",
+    "What changes if two values have the same count and the order must be alphabetical?"
+  ]
+}

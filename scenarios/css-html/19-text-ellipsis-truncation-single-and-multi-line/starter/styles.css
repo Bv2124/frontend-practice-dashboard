@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.title, .excerpt { width: 280px; margin: 0; padding: 8px; background: #f3f4f6; border-radius: 6px; line-height: 1.4; }
+
+.row { display: flex; align-items: center; gap: 12px; width: 340px; padding: 8px; background: #f3f4f6; border-radius: 6px; }
+.avatar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: #2563eb; color: #fff; border-radius: 50%; }
+.follow { flex: none; }
+
+/* TODO: 1. single line: overflow hidden + nowrap + text-overflow ellipsis. */
+.title {}
+
+/* TODO: 2. multi line: display -webkit-box, -webkit-box-orient vertical, line-clamp 3, overflow hidden. */
+.excerpt {}
+
+/* TODO: 3. flex child: let it take the free space (flex: 1), allow it to shrink (min-width: 0), then single line truncation. */
+.name {}
+
+/* TODO: bonus. on hover remove the clamp so the whole text shows (display: block). */
+.excerpt:hover {}

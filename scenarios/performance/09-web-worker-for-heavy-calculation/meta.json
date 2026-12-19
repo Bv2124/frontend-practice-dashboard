@@ -1,0 +1,22 @@
+{
+  "id": "performance-09-web-worker-for-heavy-calculation",
+  "category": "performance",
+  "title": "Web Worker for heavy calculation",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["web-worker", "main-thread", "postMessage", "performance"],
+  "type": "static",
+  "entry": "index.js",
+  "hints": [
+    "JavaScript runs on one main thread together with rendering. A long loop blocks painting and clicks. A Web Worker is a second thread for pure computation.",
+    "A worker cannot see your variables or the DOM. Send data in with `worker.postMessage(data)` and receive the answer in `worker.onmessage = (event) => event.data`.",
+    "No extra file needed: build the worker from a Blob. Put `countPrimes.toString()` into the worker source text, `URL.createObjectURL(new Blob([source]))`, then `new Worker(url)`.",
+    "Handle `worker.onerror`, and call `worker.terminate()` when you are done or when the user clicks Cancel."
+  ],
+  "followUps": [
+    "What can and cannot a Web Worker access (DOM, window, fetch, localStorage, IndexedDB)?",
+    "How is data passed between threads and what are transferable objects and SharedArrayBuffer?",
+    "How would you use a worker in a Vite or Webpack project, and with a library such as Comlink?",
+    "When is a worker NOT the right fix (for example, many tiny tasks, or work that should simply be done on the server)?"
+  ]
+}

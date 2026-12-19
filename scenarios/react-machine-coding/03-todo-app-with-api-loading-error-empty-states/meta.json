@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-03-todo-app-with-api-loading-error-empty-states",
+  "category": "react-machine-coding",
+  "title": "Todo app with API (loading, error, empty states)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "fetch", "async", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Model the request as a **status**: `\"loading\" | \"error\" | \"success\"`, plus the data. Render one branch per status (and a fourth branch for success with zero items).",
+    "Fetch in `useEffect` with an `ignore` flag set in the cleanup function. That protects you from setting state after unmount and from StrictMode running the effect twice.",
+    "For retry, keep a `reloadKey` number in state and put it in the effect dependency array. Bumping it re-runs the effect.",
+    "When adding, wait for the server's answer (it returns the created todo), then append it with `setTodos(prev => [...prev, created])`. Disable the Add button while saving."
+  ],
+  "followUps": [
+    "How would you make adding optimistic (show the todo immediately, roll back on failure)?",
+    "How would you use AbortController instead of an ignore flag?",
+    "What would React Query give you here that hand written effects do not?",
+    "How would you show an error for a single failed delete without hiding the whole list?"
+  ]
+}

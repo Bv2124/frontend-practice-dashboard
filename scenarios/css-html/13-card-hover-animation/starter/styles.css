@@ -1,0 +1,35 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f3f4f6; line-height: 1.5; }
+.page { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.card { background: #fff; border-radius: 0.9rem; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.media { position: relative; overflow: hidden; }
+.picture { height: 9rem; }
+.picture-1 { background: linear-gradient(135deg, #34d399, #065f46); }
+.picture-2 { background: linear-gradient(135deg, #60a5fa, #1e3a8a); }
+.picture-3 { background: linear-gradient(135deg, #fb923c, #7c2d12); }
+.panel {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 0.6rem 1rem;
+  background: rgb(17 24 39 / 0.85); color: #fff; font-weight: 600; text-align: center;
+}
+.body { padding: 1rem 1.1rem 1.25rem; }
+.body h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.body p { margin: 0; color: #4b5563; font-size: 0.9rem; }
+.card-link { color: inherit; text-decoration: none; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: base state transitions. .card: transition transform and box-shadow 250ms ease.
+   .picture: transition transform 400ms ease. .panel: start hidden below the frame with
+   transform: translateY(100%) and a transition on transform 250ms ease. */
+
+/* TODO 2: hover and keyboard focus (put them in @media (hover: hover) for the mouse part).
+   .card:hover, .card:focus-within -> translateY(-6px) and a bigger shadow: 0 14px 28px rgb(0 0 0 / 0.18).
+   .card:hover .picture, .card:focus-within .picture -> scale(1.08).
+   .card:hover .panel, .card:focus-within .panel -> translateY(0). */
+
+/* TODO 3: a visible focus ring for .card-link:focus-visible (outline: 3px solid #f59e0b; outline-offset: 4px). */
+
+/* TODO 4: @media (prefers-reduced-motion: reduce): no transforms and no transitions on the card, picture and panel,
+   but keep the panel visible on hover/focus (opacity 1) and the shadow change. */

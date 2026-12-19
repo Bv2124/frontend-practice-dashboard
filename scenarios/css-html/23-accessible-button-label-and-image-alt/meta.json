@@ -1,0 +1,23 @@
+{
+  "id": "css-html-23-accessible-button-label-and-image-alt",
+  "category": "css-html",
+  "title": "Accessible button, label and image alt",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["accessibility", "forms", "aria", "semantic-html"],
+  "type": "static",
+  "entry": "index.html",
+  "hints": [
+    "Use real elements: a `<button type=\"button\">` instead of `<div class=\"btn\">`. You get focus, Enter and Space, and the right role for free.",
+    "Every input needs a programmatic label: `<label for=\"email\">` + `id=\"email\"` (or wrap the input in the label). A placeholder is not a label.",
+    "Informative image: `alt` describes the content or the purpose. Decorative image: `alt=\"\"` so screen readers skip it. Never leave `alt` out.",
+    "Icon-only button: give it a name with `aria-label=\"Close\"` (or visually hidden text) and hide the decorative icon with `aria-hidden=\"true\"`.",
+    "Restore the focus ring: use `:focus-visible { outline: ... }` instead of `outline: none`."
+  ],
+  "followUps": [
+    "When is `alt=\"\"` correct, and when is a missing `alt` attribute different from an empty one?",
+    "Why is a `<div onclick>` worse than a `<button>`?",
+    "Label with `for`/`id` vs wrapping the input vs `aria-label` vs `aria-labelledby`: when each?",
+    "What is the first rule of ARIA?"
+  ]
+}

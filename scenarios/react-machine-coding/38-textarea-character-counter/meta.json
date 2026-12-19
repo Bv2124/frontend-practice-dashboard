@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-38-textarea-character-counter",
+  "category": "react-machine-coding",
+  "title": "Textarea character counter",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["state", "controlled-inputs", "derived-state", "accessibility"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "The textarea is controlled: `value={text}` and `onChange` sets it. The counts are derived: `remaining = LIMIT - length`.",
+    "`text.length` counts UTF-16 units, so an emoji can count as 2. `Array.from(text).length` counts what the user sees much more closely.",
+    "Pick the visual state from `remaining`: normal, warning (20 or less left), over (negative). Use CSS classes, not inline `if` chains in the JSX.",
+    "Wire `aria-describedby` from the textarea to the counter, and set `aria-invalid` when over the limit. Announce only near the limit, not on every key."
+  ],
+  "followUps": [
+    "Why is `maxLength` on the textarea sometimes a worse UX than a soft limit with a warning?",
+    "How do you count emoji and combined characters correctly (Intl.Segmenter)?",
+    "How would you auto-grow the textarea height as the user types?",
+    "How would you debounce expensive validation on the same field?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-07-call-apply-and-bind",
+  "category": "js-output-questions",
+  "title": "call, apply and bind",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "this",
+    "functions",
+    "call-apply-bind"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. call: Hi, Ada!\n2. apply: Hello, Bob?\n3. bound: Hey, Ada.\n4. call on bound: Hey, Ada!\n5. names: greet | bound greet\n6. lengths: 2 | 1\n7. max: 9\n8. plain call: Yo, undefined!",
+  "hints": [
+    "`call` and `apply` execute immediately. `bind` does not.",
+    "Bound arguments come first, the arguments you pass later come after them.",
+    "Once bound, `this` cannot be changed again by `call`."
+  ],
+  "followUps": [
+    "Implement your own `bind` (polyfill).",
+    "What does `new` do with a bound function?",
+    "How does `call` help with borrowing array methods (`Array.prototype.slice.call(arguments)`)?"
+  ]
+}

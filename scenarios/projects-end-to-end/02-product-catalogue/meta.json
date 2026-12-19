@@ -1,0 +1,21 @@
+{
+  "id": "projects-end-to-end-02-product-catalogue",
+  "category": "projects-end-to-end",
+  "title": "Product catalogue with search, filter and cart",
+  "difficulty": "medium",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "route-handlers", "search", "state", "fullstack"],
+  "type": "project",
+  "projectDir": "02-product-catalogue",
+  "hints": [
+    "Put the search and filter logic in one pure function. The API route and the tests both call it.",
+    "Debounce the search box and cancel the previous request with AbortController, so a slow old response cannot overwrite a newer one.",
+    "Keep the cart on the server and let it compute the total. The browser sends only product ids and quantities, never prices."
+  ],
+  "followUps": [
+    "How would you add pagination or infinite scroll to the product list?",
+    "How would you keep the filters in the URL so a search can be shared?",
+    "How would you make the cart belong to one user instead of being shared?",
+    "How would you test the search function and the cart API?"
+  ]
+}

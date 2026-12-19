@@ -1,0 +1,22 @@
+{
+  "id": "dsa-for-frontend-35-capitalize-words",
+  "category": "dsa-for-frontend",
+  "title": "Capitalize words",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["strings", "regex", "split-join", "unicode"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Think in two steps: lower case the whole string first, then upper case the first letter of every word.",
+    "A word starts at the beginning of the string or right after whitespace. In a regex that is `(^|\\s)` followed by one non space character: `/(^|\\s)\\S/g`.",
+    "`str.replace(regex, (match) => match.toUpperCase())` calls your function for every match. Upper casing the whole match is fine because the leading whitespace does not change.",
+    "Add the `u` flag (`/(^|\\s)\\S/gu`) so a first character made of two UTF-16 units is matched as one character. Or split on `\" \"`, map each piece with `w.charAt(0).toUpperCase() + w.slice(1)`, and join with `\" \"` so double spaces survive."
+  ],
+  "followUps": [
+    "How would you leave small words like \"and\" or \"of\" in lower case (title case)?",
+    "How do hyphenated words (\"mother-in-law\") or apostrophes (\"o'neil\") change your approach?",
+    "Why can `toUpperCase()` change the string length (for example the German \"ß\")?",
+    "Could you do it in a single pass without regex and without creating an array of words?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-23-prime-check-and-primes-up-to-n",
+  "category": "dsa-for-frontend",
+  "title": "Prime check and primes up to N",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["primes", "sieve", "math", "complexity"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "To test one number you only need to try divisors up to its square root. If it has a factor above the root, it also has one below it.",
+    "Handle the small cases first: numbers below 2 are not prime, 2 and 3 are prime, even numbers (and multiples of 3) are not.",
+    "To list all primes up to N use the Sieve of Eratosthenes: a boolean array, and for each prime p cross out p*p, p*p+p, ... up to N."
+  ],
+  "followUps": [
+    "Why does the sieve start crossing out at p * p and stop the outer loop at sqrt(N)?",
+    "What is the time complexity of the sieve? (O(n log log n))",
+    "How would you find primes in a range [L, R] when R is huge? (segmented sieve)",
+    "How would you speed up repeated `isPrime` calls? (cache the sieve)"
+  ]
+}

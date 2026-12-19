@@ -1,0 +1,31 @@
+{
+  "id": "nextjs-17-rate-limiting-in-a-handler",
+  "category": "nextjs",
+  "title": "Rate limiting in a handler",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["rate-limit", "route-handlers", "status-codes", "in-memory"],
+  "type": "api",
+  "entry": "limited/route.ts",
+  "requests": [
+    { "label": "alice request 1 (allowed)", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "1000" }, "file": "limited/route.ts" },
+    { "label": "alice request 2 (allowed)", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "2000" }, "file": "limited/route.ts" },
+    { "label": "alice request 3 (last allowed)", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "3000" }, "file": "limited/route.ts" },
+    { "label": "alice request 4 (429 with Retry-After)", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "4000" }, "file": "limited/route.ts" },
+    { "label": "bob has his own counter", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "bob", "x-test-now": "4000" }, "file": "limited/route.ts" },
+    { "label": "alice after the window ended", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "10000" }, "file": "limited/route.ts" },
+    { "label": "bad clock header", "method": "GET", "path": "/api/limited", "headers": { "x-client-id": "alice", "x-test-now": "abc" }, "file": "limited/route.ts" }
+  ],
+  "hints": [
+    "Keep one counter per client: a `Map<string, { count, windowStart }>` in module scope survives between requests.",
+    "Fixed window: `windowStart = Math.floor(now / windowMs) * windowMs`. When the stored window differs from the current one, reset the counter to 0.",
+    "Read the time through a helper that prefers the `x-test-now` header, so tests are deterministic. Fall back to `Date.now()`.",
+    "When over the limit answer **429** with a `Retry-After` header in whole seconds: `Math.ceil((windowStart + windowMs - now) / 1000)`."
+  ],
+  "followUps": [
+    "What is the weakness of a fixed window and how do a sliding window or a token bucket fix it?",
+    "Why does an in-memory limiter not work on serverless or with several instances? What would you use instead?",
+    "How do you identify a client behind a proxy, and why is `x-forwarded-for` risky?",
+    "Which headers should a rate limited API send?"
+  ]
+}

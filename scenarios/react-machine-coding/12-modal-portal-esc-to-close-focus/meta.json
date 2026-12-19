@@ -1,0 +1,28 @@
+{
+  "id": "react-machine-coding-12-modal-portal-esc-to-close-focus",
+  "category": "react-machine-coding",
+  "title": "Modal (portal, Esc to close, focus)",
+  "difficulty": "hard",
+  "timeMinutes": 40,
+  "tags": [
+    "portal",
+    "useEffect",
+    "useRef",
+    "a11y",
+    "keyboard"
+  ],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Render the dialog with `createPortal(jsx, document.body)` so it escapes parents with `overflow: hidden` or `z-index` problems. React events still bubble through the React tree.",
+    "Add the key handler in a `useEffect` that runs only while the modal is open: `document.addEventListener(\"keydown\", ...)` and remove it in the cleanup. Escape calls `onClose`. If `onClose` is a new function each render, keep the latest one in a ref instead of listing it as a dependency (otherwise focus is stolen on every render).",
+    "On open, remember `document.activeElement`, focus the dialog (`tabIndex={-1}` + `ref.current.focus()`), and **restore** focus to the remembered element in the cleanup. Close on overlay click only when `event.target === event.currentTarget` (use `onMouseDown`).",
+    "Focus trap: on Tab, find the focusable elements inside the dialog; Tab on the last one goes to the first, Shift+Tab on the first goes to the last."
+  ],
+  "followUps": [
+    "What does the `inert` attribute give you compared with a hand written focus trap?",
+    "Why use a portal at all if position: fixed already covers the page?",
+    "How would you support nested modals and a stack of Escape presses?",
+    "How would you test focus restore with React Testing Library?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "testing-04-test-a-custom-hook",
+  "category": "testing",
+  "title": "Test a custom hook",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["react-testing-library", "vitest", "custom-hooks", "renderHook"],
+  "type": "test",
+  "entry": "useCounter.test.js",
+  "hints": [
+    "Hooks cannot be called outside a component. `const { result } = renderHook(() => useCounter({ initial: 5 }))` runs it inside a tiny one for you.",
+    "`result.current` is the latest return value. Wrap updates: `act(() => { result.current.increment(); })`, then assert on `result.current.count`.",
+    "For the limits, call `increment` more times than `max` allows and expect the count to stop at `max`. Same idea with `decrement` and `min`.",
+    "For stable identities: `const first = result.current; rerender(); expect(result.current.increment).toBe(first.increment);`."
+  ],
+  "followUps": [
+    "Why do state updates need to be wrapped in act?",
+    "How would you test a hook that takes props that change? (rerender with new props)",
+    "When would you test a hook through a component instead of renderHook?",
+    "How do you test a hook that uses context or a provider? (the wrapper option)"
+  ]
+}

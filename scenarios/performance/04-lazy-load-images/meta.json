@@ -1,0 +1,22 @@
+{
+  "id": "performance-04-lazy-load-images",
+  "category": "performance",
+  "title": "Lazy-load images",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["lazy-loading", "IntersectionObserver", "images", "CLS"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "The browser starts downloading an image as soon as an `<img>` has a `src`. So do not set `src` until the image is near the screen.",
+    "Use an `IntersectionObserver` on a wrapper element. When `entry.isIntersecting` is true, store `visible = true` and `disconnect()` the observer (it only needs to fire once).",
+    "Reserve the space with a fixed `aspect-ratio` wrapper so the page does not jump when the image appears (layout shift / CLS). Add `rootMargin: \"200px\"` to start loading just before the image enters the view.",
+    "The simplest modern option is the native attribute `loading=\"lazy\"`, but you should be able to explain and build the observer version too."
+  ],
+  "followUps": [
+    "Why must you NOT lazy-load the hero image (the LCP element)?",
+    "How do `width`/`height` or `aspect-ratio` prevent layout shift?",
+    "How do `srcset` and `sizes` help, and what is `fetchpriority`?",
+    "What would you do for browsers or tests without IntersectionObserver?"
+  ]
+}

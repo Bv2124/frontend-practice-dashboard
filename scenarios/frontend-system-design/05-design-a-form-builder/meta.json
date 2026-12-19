@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-05-design-a-form-builder",
+  "category": "frontend-system-design",
+  "title": "Design a form builder",
+  "difficulty": "hard",
+  "timeMinutes": 55,
+  "tags": ["system-design", "forms", "schema", "drag-and-drop", "validation"],
+  "type": "readonly",
+  "hints": [
+    "Model the form as data: a JSON schema of fields. The editor edits the schema, the renderer turns the schema into UI.",
+    "Use a registry that maps a field type to a component, so adding a new field type does not touch the core.",
+    "Validation rules and conditional logic should live in the schema and be shared by client and server."
+  ],
+  "followUps": [
+    "How would you add undo and redo to the builder?",
+    "How would you support conditional logic such as 'show field B only if A is Yes'?",
+    "How would you version forms so old submissions still render correctly?",
+    "How would you support real-time collaborative editing of one form?"
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  WHAT:  A product block and a newsletter box fixed for keyboard and screen reader users.
+  WHY:   Interviewers ask "how do you make this accessible?" to see if you start
+         with native elements and names, not with ARIA sprinkled on divs.
+  HOW:   Real button elements, a label linked to each input, descriptive or empty
+         alt text on images, aria-label on the icon button, aria-describedby for help text.
+  EDGE CASES: placeholder is not a label; empty alt is correct for decoration;
+         never remove the focus ring.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessible basics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Run Fast shoes</h1>
+
+      <!-- STEP 1: informative image. The alt text says what the image shows. -->
+      <!-- COMMON MISTAKE: alt="image" or a missing alt (some readers then read the file name). -->
+      <img class="photo" alt="Red running shoe, side view" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Crect width='240' height='120' fill='%23fee2e2'/%3E%3Cpath d='M30 85 Q60 30 110 60 L200 70 Q215 85 200 95 H40 Z' fill='%23dc2626'/%3E%3C/svg%3E" />
+
+      <!-- STEP 2: decorative image. alt="" (present but empty) tells screen readers to skip it. -->
+      <img class="divider" alt="" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='6'%3E%3Crect width='240' height='6' fill='%23d1d5db'/%3E%3C/svg%3E" />
+
+      <section class="newsletter" aria-labelledby="news-title">
+        <!-- STEP 3: icon only button. A real button, with a name from aria-label. -->
+        <!-- The X is hidden from assistive technology so it is not read as the letter "X". -->
+        <!-- INTERVIEW TIP: the name says what it does ("Close newsletter box"), not what it looks like. -->
+        <button class="close" type="button" aria-label="Close newsletter box">
+          <span aria-hidden="true">X</span>
+        </button>
+
+        <h2 id="news-title">Get 10% off</h2>
+
+        <form>
+          <!-- STEP 4: label linked with for/id. Clicking the label focuses the input. -->
+          <!-- Analogy: a label is the name tag on a drawer; a placeholder is a note that vanishes. -->
+          <label for="email">Email address</label>
+          <input class="email" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-help" />
+
+          <!-- STEP 5: help text. aria-describedby makes the screen reader read it after the label. -->
+          <p class="help" id="email-help">We send one email a month.</p>
+
+          <!-- STEP 6: checkbox wrapped in its label. The whole text is now a click target. -->
+          <label class="check">
+            <input type="checkbox" id="terms" name="terms" required />
+            <span>I accept the terms</span>
+          </label>
+
+          <!-- STEP 7: a real submit button. Focusable, Enter and Space work, role is announced. -->
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

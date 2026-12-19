@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-29-detect-cycle-in-linked-list",
+  "category": "dsa-for-frontend",
+  "title": "Detect cycle in a linked list",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["linked-list", "two-pointers", "floyd", "set"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A simple idea: remember every node you have seen in a `Set`. If you see one twice, there is a cycle. That costs O(n) memory.",
+    "For O(1) memory use two pointers: `slow` moves one step, `fast` moves two. In a cycle the fast one eventually catches the slow one.",
+    "Loop while `fast !== null && fast.next !== null` (otherwise you reached the end: no cycle). To find where the cycle starts, reset one pointer to `head` after they meet and move both one step at a time."
+  ],
+  "followUps": [
+    "Why does Floyd's algorithm always meet inside the cycle?",
+    "How do you find the node where the cycle begins, and why does the reset trick work?",
+    "How would you compute the length of the cycle?",
+    "How can a cycle appear in real frontend code? (circular references in JSON, object graphs)"
+  ]
+}

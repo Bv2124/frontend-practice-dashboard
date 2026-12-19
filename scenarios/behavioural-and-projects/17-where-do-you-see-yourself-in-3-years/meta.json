@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-17-where-do-you-see-yourself-in-3-years",
+  "category": "behavioural-and-projects",
+  "title": "Where do you see yourself in 3 years",
+  "difficulty": "easy",
+  "timeMinutes": 6,
+  "tags": ["career", "motivation", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Answer in skills and impact, not job titles and dates.",
+    "Keep the future inside this company or role so it sounds like you plan to stay.",
+    "Be honest but not rigid: show a direction, not a fixed ladder."
+  ],
+  "followUps": [
+    "Do you want to become a manager or stay technical?",
+    "What are you doing now to get there?",
+    "What if the role does not lead there?",
+    "What would make you leave us before three years?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-22-image-carousel",
+  "category": "react-machine-coding",
+  "title": "Image carousel",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "timers", "a11y", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "One number is the whole state: `index` of the current slide. Next and Prev use modulo so they wrap: `(i + 1) % n` and `(i - 1 + n) % n`.",
+    "Render ALL slides in a flex `track` and move it with an inline `transform` of `translateX` by minus `index * 100` percent (one slide is 100% of the viewport). A CSS `transition: transform` makes it slide for free.",
+    "Autoplay: `useEffect` that sets a `setTimeout` (not `setInterval`) to advance, depends on `[index, playing, hovered]` and returns `() => clearTimeout(id)`. The timer then restarts after every manual click.",
+    "Accessibility: wrap in `role=\"region\"` with `aria-roledescription=\"carousel\"`, label the dots with `aria-label`, mark the active one with `aria-current`, and let Left / Right arrows work from the keyboard."
+  ],
+  "followUps": [
+    "How would you lazy-load the images so only the current and next slide are fetched?",
+    "How would you support touch swipe?",
+    "How would you build an infinite loop without the visible rewind from the last to the first slide?",
+    "How do you respect `prefers-reduced-motion` for the autoplay and transition?"
+  ]
+}

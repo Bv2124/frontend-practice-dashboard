@@ -1,0 +1,4 @@
+node_modules
+.next
+data/board.json
+data/board.json.tmp

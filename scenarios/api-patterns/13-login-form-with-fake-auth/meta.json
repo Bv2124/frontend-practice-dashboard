@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-13-login-form-with-fake-auth",
+  "category": "api-patterns",
+  "title": "Login form with fake auth",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["forms", "auth", "async", "accessibility", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Use controlled inputs (`values` object in state) and a pure `validate(values)` function that returns an `errors` object. Show an error only after the field was touched or after a submit attempt.",
+    "In the submit handler: `event.preventDefault()`, run `validate`, stop if there are errors, otherwise set `status` to `\"submitting\"` and `await login(values)` inside `try / catch / finally`.",
+    "Disable the button and ignore a second submit while `status === \"submitting\"`. Show server errors in an element with `role=\"alert\"`, not only as a red border.",
+    "Accessibility: `<label htmlFor>`, `aria-invalid`, `aria-describedby` pointing at the error text, and `noValidate` on the form so your own messages show instead of the browser bubbles."
+  ],
+  "followUps": [
+    "Where would you store the token, and what are the trade offs (memory, localStorage, httpOnly cookie)?",
+    "How would you add a Remember me checkbox safely?",
+    "How would you rate limit or lock the form after repeated failures?",
+    "How would you rewrite the form with React Hook Form and Zod?"
+  ]
+}

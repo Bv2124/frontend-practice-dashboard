@@ -1,0 +1,37 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+.page { max-width: 28rem; margin: 0 auto; padding: 1.5rem; }
+h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 1.5rem 0 0.5rem; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem; }
+.card-head { display: flex; gap: 0.75rem; align-items: center; }
+.card-titles { flex: 1; display: grid; /* grid: vertical margins of the lines do not collapse */ }
+.card-body { margin-top: 0.75rem; display: grid; }
+/* Real (loaded) content: these sizes are the target for the skeleton */
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.title { margin: 0; font-size: 1rem; line-height: 24px; height: 24px; }
+.subtitle { margin: 0; font-size: 0.85rem; color: #6b7280; line-height: 20px; height: 20px; }
+.text { margin: 0; font-size: 0.9rem; line-height: 20px; height: 40px; overflow: hidden; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: palette variables on :root: --sk-base: #e5e7eb; --sk-highlight: #f3f4f6; */
+
+/* TODO 2: .skeleton = grey placeholder with a shimmer:
+   background: linear-gradient(90deg, base 25%, highlight 50%, base 75%);
+   background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 6px.
+   Then write @keyframes shimmer from background-position 200% 0 to -200% 0. */
+.skeleton {}
+
+/* TODO 3: shapes.
+   .skeleton-avatar  -> 48px x 48px, border-radius 50%
+   .skeleton-line    -> height 12px, margin 4px 0 (use the real text line height 20px:
+                        20px = 12px block + 4px margin top and bottom)
+   .skeleton-title   -> width 60%, but total slot height 24px (use height 16px + margin 4px 0)
+   .skeleton-subtitle-> width 40%
+   .skeleton-last    -> width 70% (a short last line)
+   The skeleton card must be the same height as the loaded one. */
+.skeleton-avatar {}
+.skeleton-line {}
+
+/* TODO 4: @media (prefers-reduced-motion: reduce): turn the animation off and use a flat background: var(--sk-base). */

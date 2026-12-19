@@ -1,0 +1,23 @@
+{
+  "id": "react-machine-coding-28-data-table-with-sort-filter-and-pagination",
+  "category": "react-machine-coding",
+  "title": "Data table with sort, filter and pagination",
+  "difficulty": "hard",
+  "timeMinutes": 50,
+  "tags": ["tables", "derived-state", "useMemo", "a11y", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Store only the controls: `query`, `department`, `sort` (`null` or `{ key, dir }`), `page` and `pageSize`. The visible rows are DERIVED: filter, then sort a copy, then `slice` the current page.",
+    "Order matters: filter first (so the total changes), sort the filtered rows, and paginate last. Total pages = `Math.max(1, Math.ceil(filtered.length / pageSize))`.",
+    "Header click cycles `ascending`, then `descending`, then no sort. Compare numbers with subtraction and strings with `localeCompare`; flip the sign for `desc`. Never call `.sort` on the original array.",
+    "Reset to page 1 inside the handlers that change the query, department, sort or page size (not in an effect). Also clamp `page` with `Math.min(page, totalPages)` so it can never point past the end.",
+    "Accessibility: `<th scope=\"col\" aria-sort=\"ascending | descending | none\">` containing a `<button>`, a visually hidden `<caption>`, labelled filter controls and `aria-label`s on the pager buttons."
+  ],
+  "followUps": [
+    "How would you move filter, sort and pagination to the server, and what changes in the state and the UI?",
+    "How would you keep the table state in the URL query string so it can be shared and survives a refresh?",
+    "What would you do for 100,000 rows (virtualisation, server paging)?",
+    "How would you add multi-column sort or a column visibility toggle?"
+  ]
+}

@@ -1,0 +1,33 @@
+/**
+ * WHAT:  Styles for an accessible product block and newsletter box.
+ * WHY:   Accessible markup still needs accessible CSS: a visible focus ring,
+ *        enough contrast and buttons that look like buttons.
+ * HOW:   Buttons and labels are styled like the old divs. The blanket
+ *        outline: none is replaced by a :focus-visible ring.
+ * EDGE CASES: button elements do not inherit the font by default; labels that are
+ *        display: block take a whole line.
+ */
+body { font-family: system-ui, sans-serif; margin: 0; color: #111827; }
+.page { max-width: 420px; margin: 20px auto; padding: 0 16px; }
+.photo { display: block; width: 100%; height: auto; border-radius: 8px; }
+.divider { display: block; width: 100%; margin: 16px 0; }
+.newsletter { position: relative; padding: 16px; background: #f3f4f6; border-radius: 8px; }
+.newsletter h2 { margin-top: 0; }
+label { display: block; margin-bottom: 4px; font-size: 14px; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.email { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #6b7280; border-radius: 6px; font: inherit; }
+.help { margin: 4px 0 12px; font-size: 13px; color: #4b5563; }
+
+/* STEP 1: buttons. Native buttons need font and border resets to match the old look. */
+.btn, .close { cursor: pointer; border: 0; font: inherit; }
+.btn { display: inline-block; margin-top: 12px; padding: 9px 16px; background: #1d4ed8; color: #fff; border-radius: 6px; }
+.btn:hover { background: #1e40af; }
+.close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e5e7eb; }
+
+/* STEP 2: the focus ring. :focus-visible shows for keyboard users and for text fields. */
+/* COMMON MISTAKE: the starter had outline: none, which hides where the keyboard is. */
+/* INTERVIEW TIP: WCAG 2.4.7 requires a visible focus indicator. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

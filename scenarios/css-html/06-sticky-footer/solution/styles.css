@@ -1,0 +1,45 @@
+/**
+ * WHAT:  A page frame (header, main, footer) where the footer sits at the bottom of the
+ *        viewport on short pages and is pushed down on long pages.
+ * WHY:   A very common layout question. It tests min-height vs height, flex-grow / fr units,
+ *        and knowing the difference between sticky footer and fixed footer.
+ * HOW:   1. The body is at least one screen tall (min-height, never height).
+ *        2. The body is a grid with three rows: auto, 1fr, auto.
+ *        3. The 1fr row (main) takes all leftover space, so the footer lands on the bottom.
+ * EDGE CASES: very long content (page grows, footer follows), mobile browser bars (dvh),
+ *        default body margin (reset it, or a scrollbar appears).
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; background: #1e3a8a; color: #fff;
+}
+.site-header a { color: #bfdbfe; margin-left: 1rem; text-decoration: none; }
+.site-main { padding: 1.5rem; }
+.site-footer { padding: 1rem 1.5rem; background: #111827; color: #d1d5db; text-align: center; }
+.site-footer p { margin: 0; }
+
+/* STEP 1: the body is AT LEAST one screen tall.
+   COMMON MISTAKE: height: 100vh. Then long content overflows the body box instead of growing it.
+   Two declarations on purpose: the second one wins where dvh is supported, the first is the fallback.
+   (dvh = "dynamic viewport height": it follows the mobile address bar showing and hiding.) */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* STEP 2: a three row grid. Analogy: a shelf with a top plank, a stretchy middle and a bottom plank.
+     auto = "as tall as my content", 1fr = "take every spare pixel". */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* STEP 3: nothing else is needed. .site-main is the middle (1fr) row, so it stretches and the
+   footer, being the last auto row, ends at the bottom edge.
+   INTERVIEW TIP: the flex version is body { display: flex; flex-direction: column } plus
+   .site-main { flex: 1 }. Both are fine; I prefer grid for a page frame because the rows are explicit. */
+
+/* COMMON MISTAKE: position: fixed or absolute for the footer. It would overlap long content.
+   A sticky footer is part of the flow; a fixed footer floats above it. */

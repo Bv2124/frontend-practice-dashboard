@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-03-what-are-your-accomplishments-and-follow-ups-on-each",
+  "category": "behavioural-and-projects",
+  "title": "What are your accomplishments (and follow-ups on each)",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["accomplishments", "impact", "star", "communication"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Build a short list of three accomplishments, each with one number. Do not improvise on the day.",
+    "For every accomplishment, pre-write the three follow-ups you fear: how, why, and what went wrong.",
+    "Impact beats effort. 'Cut load time by 35%' beats 'worked very hard on performance'."
+  ],
+  "followUps": [
+    "How did you measure that result?",
+    "What would have happened if you had not done it?",
+    "What was your part and what was the team's part?",
+    "What did you try first that did not work?"
+  ]
+}

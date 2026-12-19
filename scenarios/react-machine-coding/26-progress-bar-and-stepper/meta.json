@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-26-progress-bar-and-stepper",
+  "category": "react-machine-coding",
+  "title": "Progress bar and stepper",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["components", "props", "a11y", "useEffect"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Build two small presentational components in their own files: `ProgressBar({ value, label })` and `Stepper({ steps, current, onStepClick })`. `App` owns the state and passes props down.",
+    "`ProgressBar` must clamp the value to 0..100 (`Math.min(100, Math.max(0, value))`) and set `role=\"progressbar\"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and an accessible name. The fill is just an inline `width` of `pct` percent with a CSS transition.",
+    "For each step compute a state from its index: `index < current` is complete, `index === current` is active, otherwise upcoming. Only completed steps are clickable; the active one gets `aria-current=\"step\"`.",
+    "The bar for the stepper is DERIVED: `current / (steps.length - 1) * 100`. For the simulated upload use `setInterval` in an effect with a cleanup, and stop (derive `uploading = running && upload < 100`) when it reaches 100."
+  ],
+  "followUps": [
+    "How would you make the progress bar indeterminate (unknown duration)?",
+    "How would you support a vertical stepper and an error state for a step?",
+    "When would you use the native `<progress>` element instead of a div?",
+    "How would you animate the width without causing layout thrash (transform: scaleX)?"
+  ]
+}

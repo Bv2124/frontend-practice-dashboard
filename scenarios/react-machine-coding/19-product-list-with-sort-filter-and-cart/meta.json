@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-19-product-list-with-sort-filter-and-cart",
+  "category": "react-machine-coding",
+  "title": "Product list with sort, filter and cart",
+  "difficulty": "medium",
+  "timeMinutes": 40,
+  "tags": ["state", "derived-state", "useMemo", "lists"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State you need: `query`, `category`, `sort` and `cart`. The **visible list is NOT state**: derive it from `PRODUCTS` + those controls while rendering.",
+    "Pipeline: `filter` by category, `filter` by search text (case-insensitive `includes`), then `sort`. Create the sort comparators in an object keyed by the select value.",
+    "`Array.prototype.sort` MUTATES. Only sort a copy: `[...list].sort(cmp)` (or sort the fresh array that `filter` returned). Never sort the original `PRODUCTS`.",
+    "Cart as an object `{ [id]: qty }` makes add easy: `setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + 1 }))`. Build the cart lines and total from it at render time."
+  ],
+  "followUps": [
+    "When is useMemo worth it here, and when is it noise?",
+    "How would you keep the filters in the URL query string?",
+    "How would you handle 10,000 products (pagination, virtualisation, server-side filtering)?",
+    "How would you debounce the search box?"
+  ]
+}

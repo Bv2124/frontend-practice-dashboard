@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-30-flatten-nested-array",
+  "category": "dsa-for-frontend",
+  "title": "Flatten nested array",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["arrays", "recursion", "stack", "flatten"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Go through the items. If an item is an array, flatten it too (recursion). If not, add it to the result.",
+    "`Array.isArray(item)` is the right check. Do not use `typeof item === 'object'`: objects and null would pass.",
+    "For a `depth` limit pass `depth - 1` to the recursive call and stop flattening when depth reaches 0. For very deep nesting replace recursion with an explicit stack."
+  ],
+  "followUps": [
+    "What does `Array.prototype.flat` do, and what is the default depth?",
+    "How would you flatten without recursion to avoid a stack overflow on very deep input?",
+    "Why does `[].concat(...arr)` only flatten one level?",
+    "How would you flatten a nested object into dot separated keys? (flatten object)"
+  ]
+}

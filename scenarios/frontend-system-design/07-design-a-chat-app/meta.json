@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-07-design-a-chat-app",
+  "category": "frontend-system-design",
+  "title": "Design a chat app",
+  "difficulty": "hard",
+  "timeMinutes": 55,
+  "tags": ["system-design", "websocket", "optimistic-ui", "offline", "virtualisation"],
+  "type": "readonly",
+  "hints": [
+    "Messages need a client generated id so you can show them instantly and reconcile with the server's copy later.",
+    "Think about the message lifecycle: sending, sent, delivered, read, failed. Each state is a UI state.",
+    "The message list is a reverse infinite list: newest at the bottom, older messages load when scrolling up, and the scroll position must not jump."
+  ],
+  "followUps": [
+    "How would you show typing indicators and presence without flooding the server?",
+    "How would you support end to end encryption and what does it break on the client?",
+    "How would you handle a group chat with 10,000 members?",
+    "How would you search message history?"
+  ]
+}

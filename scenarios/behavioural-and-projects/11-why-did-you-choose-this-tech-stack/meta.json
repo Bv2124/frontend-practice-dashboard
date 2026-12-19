@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-11-why-did-you-choose-this-tech-stack",
+  "category": "behavioural-and-projects",
+  "title": "Why did you choose this tech stack",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["architecture", "trade-offs", "star", "decision-making"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Start from constraints (team skills, deadline, scale, SEO, hiring), then show options and the criteria you used.",
+    "Name what you gave up. Every choice has a cost, and saying so is a strength.",
+    "Be honest if the stack was inherited. Explain how you evaluated it or what you would keep or change."
+  ],
+  "followUps": [
+    "What alternatives did you consider and why did you reject them?",
+    "What is the biggest downside of this stack?",
+    "When would you choose something else?",
+    "How would the choice change at ten times the scale?"
+  ]
+}

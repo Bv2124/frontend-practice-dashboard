@@ -1,0 +1,20 @@
+{
+  "id": "react-machine-coding-01-counter-with-step-and-reset",
+  "category": "react-machine-coding",
+  "title": "Counter with step and reset",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["useState", "events", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "You need two pieces of state: the `count` and the `step`. The step comes from an `<input type=\"number\">`.",
+    "Inputs give you strings. Convert with `Number(event.target.value)` before you store the step.",
+    "Increment with `setCount(c => c + step)` (functional update) so it is always based on the latest value."
+  ],
+  "followUps": [
+    "How would you stop the count from going below zero?",
+    "What changes if the step input is empty or negative?",
+    "How would you write a unit test for this component?"
+  ]
+}

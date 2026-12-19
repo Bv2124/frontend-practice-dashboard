@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f4f5f7; color: #1d2330; }
+.card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); max-width: 520px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 17px; margin: 16px 0 8px; }
+button { padding: 8px 14px; font-size: 15px; border-radius: 8px; border: 1px solid #c5cbe0; background: #eef1ff; cursor: pointer; }
+button:hover:not(:disabled) { background: #dfe5ff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: #3b5bdb; color: #fff; border-color: #3b5bdb; }
+button.primary:hover:not(:disabled) { background: #2f4ac0; }
+input, select { padding: 8px; font-size: 15px; border: 1px solid #c5cbe0; border-radius: 8px; width: 100%; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.muted { color: #667; font-size: 14px; }
+.error { color: #c92a2a; font-size: 13px; margin: 4px 0 0; }
+.success { color: #2b8a3e; font-weight: 600; }
+.field { margin-bottom: 14px; }
+.invalid { border-color: #c92a2a; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+.stars { display: inline-flex; gap: 2px; }
+.star { background: transparent; border: 0; padding: 0 2px; font-size: 34px; line-height: 1; color: #c5c9d6; cursor: pointer; }
+.star.filled { color: #f5a623; }
+.star:focus-visible { outline: 2px solid #3b5bdb; border-radius: 4px; }
+.star:disabled { cursor: default; opacity: 1; }
+.block { margin: 16px 0; }
+.block h2 { margin: 0 0 6px; font-size: 15px; color: #556; }

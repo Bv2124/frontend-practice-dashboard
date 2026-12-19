@@ -1,0 +1,45 @@
+/**
+ * WHAT:  A responsive card grid that needs no media queries.
+ * WHY:   Interviewers ask for it to see if you know CSS Grid's intrinsic sizing
+ *        (repeat, auto-fit, minmax, fr) instead of writing breakpoints by hand.
+ * HOW:   1. .page centres the content with max-width.
+ *        2. .grid uses repeat(auto-fit, minmax(220px, 1fr)).
+ *        3. The browser computes how many 220px columns fit, then shares the rest.
+ *        4. The cards only style themselves, they never set a width.
+ * EDGE CASES: fewer cards than columns (auto-fit stretches them), screens under 220px.
+ */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+
+/* STEP 1: Centred container. max-width is a limit, margin auto centres it. */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* STEP 2: The responsive grid.
+   - repeat(auto-fit, ...) = "make as many columns as fit".
+   - minmax(220px, 1fr)    = "at least 220px, at most an equal share of the free space".
+   - min(100%, 220px)      = bonus: on a screen narrower than 220px the column
+                             shrinks to 100% instead of overflowing. */
+/* INTERVIEW TIP: say "auto-fit collapses empty tracks, auto-fill keeps them". */
+/* COMMON MISTAKE: minmax(220px, 220px) gives fixed columns that never stretch. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+/* STEP 3: Card look. No width here: the grid track decides it. */
+.card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+/* STEP 4: Content inside the card. */
+.icon { font-size: 32px; }
+.card h2 { margin: 8px 0 4px; font-size: 18px; }
+.card p { margin: 0; color: #4b5563; }

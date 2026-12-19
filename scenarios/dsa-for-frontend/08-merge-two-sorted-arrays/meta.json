@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-08-merge-two-sorted-arrays",
+  "category": "dsa-for-frontend",
+  "title": "Merge two sorted arrays",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "arrays",
+    "two-pointers",
+    "sorting"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Both inputs are already sorted, so do not sort again (that wastes the information you have).",
+    "Use one pointer per array. Compare the two current elements and take the smaller one.",
+    "When one array runs out, copy the rest of the other array. Take from `a` on ties to keep the merge stable."
+  ],
+  "followUps": [
+    "How would you merge in place if the first array has extra space at the end (LeetCode 88)?",
+    "How would you merge k sorted arrays? (min heap)",
+    "Where does this merge step appear in merge sort?",
+    "What is the complexity of concatenating and calling `sort()` instead?"
+  ]
+}

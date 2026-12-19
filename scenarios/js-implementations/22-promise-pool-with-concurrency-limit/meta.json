@@ -1,0 +1,22 @@
+{
+  "id": "js-implementations-22-promise-pool-with-concurrency-limit",
+  "category": "js-implementations",
+  "title": "Promise pool with concurrency limit",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["promises", "concurrency", "async-await"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Do not start all tasks at once. Start only `limit` workers.",
+    "A worker is an async function with a loop: take the next index, run that task, store the result, repeat until no tasks are left.",
+    "Share one `next` counter between workers. JS is single threaded, so `next++` is safe.",
+    "Store results by index (`results[i] = ...`) so the output order matches the input order, whatever finishes first.",
+    "Use `Promise.all` on the workers. If a task rejects, the pool rejects."
+  ],
+  "followUps": [
+    "What should happen to the other tasks when one fails? How would you support `allSettled` behaviour?",
+    "How does this differ from `Promise.all(tasks.map(run))`?",
+    "How would you make the limit adjustable while running?"
+  ]
+}

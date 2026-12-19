@@ -1,0 +1,22 @@
+{
+  "id": "css-html-05-sticky-header",
+  "category": "css-html",
+  "title": "Sticky header",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["position", "sticky", "z-index"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "`position: sticky` needs an offset to work. Add `top: 0` to the header, otherwise nothing sticks.",
+    "A sticky header scrolls under the content unless it has a stacking order. Give it `z-index` and a solid (or blurred) background.",
+    "Anchor links jump so the target sits right under the header. Fix it with `scroll-padding-top` on `html` (or `scroll-margin-top` on each section) equal to the header height.",
+    "If sticky ever stops working, look at the ancestors: any parent with `overflow: hidden/auto/scroll` becomes the sticky container instead of the page."
+  ],
+  "followUps": [
+    "Difference between position: sticky and position: fixed?",
+    "Why does sticky stop working when a parent has overflow: hidden?",
+    "How would you hide the header when scrolling down and show it when scrolling up?",
+    "How do you stop anchor links from hiding the heading under a sticky header?"
+  ]
+}

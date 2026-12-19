@@ -1,0 +1,85 @@
+/**
+ * WHAT:  A skeleton loading card with a shimmering highlight, plus the real card for comparison.
+ * WHY:   Skeleton screens are the modern replacement for spinners in list and card UIs. Interviewers
+ *        check gradients, animation, layout shift (CLS) awareness and accessibility.
+ * HOW:   1. One .skeleton class paints a wide gradient and animates background-position.
+ *        2. Shape modifiers size the blocks to match the real content exactly.
+ *        3. Colours are variables, so theming is two values.
+ *        4. Reduced motion turns the animation off.
+ * EDGE CASES: layout shift on swap, dark mode, reduced motion, screen readers (aria-busy).
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f9fafb; line-height: 1.5; }
+.page { max-width: 28rem; margin: 0 auto; padding: 1.5rem; }
+h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 1.5rem 0 0.5rem; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem; }
+.card-head { display: flex; gap: 0.75rem; align-items: center; }
+.card-titles { flex: 1; display: grid; /* grid: vertical margins of the lines do not collapse */ }
+.card-body { margin-top: 0.75rem; display: grid; }
+/* Real (loaded) content: these sizes are the target for the skeleton */
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.title { margin: 0; font-size: 1rem; line-height: 24px; height: 24px; }
+.subtitle { margin: 0; font-size: 0.85rem; color: #6b7280; line-height: 20px; height: 20px; }
+.text { margin: 0; font-size: 0.9rem; line-height: 20px; height: 40px; overflow: hidden; }
+
+/* STEP 1: the two colours of the effect live in variables.
+   INTERVIEW TIP: for dark mode only these two values change. */
+:root {
+  --sk-base: #e5e7eb;
+  --sk-highlight: #f3f4f6;
+}
+
+/* STEP 2: the shimmer. The gradient is TWICE as wide as the element (background-size: 200%),
+   so there is a hidden half to slide into view. Analogy: a long strip of film behind a small window.
+   COMMON MISTAKE: leaving background-size at 100%. Then there is nothing to move.
+   linear timing keeps the sweep at constant speed (ease would stall at both ends). */
+.skeleton {
+  background: linear-gradient(90deg, var(--sk-base) 25%, var(--sk-highlight) 50%, var(--sk-base) 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* STEP 3: shapes sized like the real content, so swapping causes NO layout shift (CLS).
+   The loaded lines are 20px tall; a 12px block with 4px margin above and below = 20px slot. */
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex: none; /* flex items shrink by default; the circle must not squash */
+}
+.skeleton-line {
+  height: 12px;
+  margin: 4px 0;
+}
+.skeleton-title {
+  width: 60%;
+  height: 16px;
+  margin: 4px 0; /* 16 + 4 + 4 = 24px, the real title slot */
+}
+.skeleton-subtitle {
+  width: 40%; /* 12 + 4 + 4 = 20px, the real subtitle slot */
+}
+.skeleton-last {
+  width: 70%; /* a shorter last line looks like real text; 2 lines x 20px = 40px */
+}
+
+/* STEP 4: reduced motion. No sweep: a calm flat grey block still says "loading".
+   COMMON MISTAKE: ignoring this. Endless motion can cause discomfort for some users. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: var(--sk-base);
+  }
+}
+
+/* INTERVIEW TIP: accessibility is in the HTML: aria-busy="true" on the card, aria-hidden on the
+   blocks. Do not let a screen reader announce twenty empty divs.
+   Performance tip: animating background-position repaints. An overlay (::after) moved with
+   transform: translateX is cheaper; I would switch to it for long lists. */

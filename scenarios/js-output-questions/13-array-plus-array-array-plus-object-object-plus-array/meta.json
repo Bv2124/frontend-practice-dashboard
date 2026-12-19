@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-13-array-plus-array-array-plus-object-object-plus-array",
+  "category": "js-output-questions",
+  "title": "[] + [], [] + {}, {} + []",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "coercion",
+    "operators",
+    "types"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [] + []: string:\"\"\n2. [] + {}: string:\"[object Object]\"\n3. {} + []: string:\"[object Object]\"\n4. eval statement: number:0\n5. [1,2] + [3]: string:\"1,23\"\n6. [] + 1: string:\"1\"\n7. [] - 1: number:-1\n8. +[] and +{}: number:0 number:NaN",
+  "hints": [
+    "Convert each side with `String(...)` mentally: `[]` gives an empty string, `{}` gives `[object Object]`.",
+    "As an argument of `console.log`, `{} + []` is an expression, so `{}` is an object.",
+    "In `eval(\"{} + []\")` the code is a statement, so `{}` is an empty block and `+[]` is `0`."
+  ],
+  "followUps": [
+    "What is `[1,2] + [3]`?",
+    "What is `[] == ![]` and why?",
+    "How does `valueOf` and `Symbol.toPrimitive` change the result of `+`?"
+  ]
+}

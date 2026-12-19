@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-28-useid",
+  "category": "react-concepts",
+  "title": "useId",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["useId", "accessibility", "forms", "SSR"],
+  "type": "react",
+  "entry": "TextField.js",
+  "hints": [
+    "Hard coded ids break as soon as a component is rendered twice on the same page: duplicate ids, so the second label points at the first input.",
+    "`const id = useId();` returns a stable, unique string for that component instance. It is also the same on the server and the client.",
+    "One id can be the base for several related ids: `${id}-hint`, `${id}-error`. Use them for `htmlFor`, `aria-describedby` and `aria-errormessage`.",
+    "Do NOT use `useId` for list keys, and do not rely on the exact format of the string."
+  ],
+  "followUps": [
+    "Why not use Math.random() or a global counter for ids?",
+    "Why does useId matter for server side rendering and hydration?",
+    "Can you use the id in a CSS selector or querySelector?",
+    "When is a plain wrapping label (no id at all) enough?"
+  ]
+}

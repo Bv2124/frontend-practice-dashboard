@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; padding: 32px; }
+.card { background: #fff; padding: 20px 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); max-width: 460px; }
+h1 { margin: 0 0 4px; font-size: 20px; }
+.meta { color: #6b7280; margin: 0 0 8px; font-size: 14px; }
+.bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+.bar > div { height: 100%; background: #2563eb; transition: width .2s; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+.opt { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.opt:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
+.row { display: flex; justify-content: space-between; }
+button { padding: 8px 16px; border-radius: 8px; border: 1px solid #ccd; background: #eef; cursor: pointer; font-size: 15px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.score { font-size: 28px; font-weight: 700; margin: 8px 0 12px; }
+.review { padding-left: 20px; }
+.review li { margin-bottom: 10px; }
+.right { color: #16a34a; }
+.wrong { color: #dc2626; }

@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-27-unique",
+  "category": "js-implementations",
+  "title": "unique",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["arrays", "set", "hashing"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`[...new Set(array)]` removes duplicates in one line. Know why it works.",
+    "`Set` compares with SameValueZero: `NaN` equals `NaN`, and `0` equals `-0`.",
+    "Objects are compared by reference. For `uniqueBy(array, keyFn)` keep a `Set` of already seen keys and keep the first item per key.",
+    "Avoid `indexOf` or `includes` inside a loop: that is O(n squared)."
+  ],
+  "followUps": [
+    "How would you deduplicate an array of objects by deep equality?",
+    "Why is `filter((x, i) => arr.indexOf(x) === i)` slower? Does it handle `NaN`?",
+    "How would you keep the LAST occurrence instead of the first?"
+  ]
+}

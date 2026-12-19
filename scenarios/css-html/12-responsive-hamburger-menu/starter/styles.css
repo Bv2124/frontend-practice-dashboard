@@ -1,0 +1,36 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { padding: 1.5rem; }
+.logo { font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { color: #e0e7ff; text-decoration: none; }
+
+/* ---------- Your work (mobile first: small screen styles come first) ---------- */
+
+/* TODO 1: the header. Flex, wrap allowed, items vertically centred, space-between,
+   padding 0.75rem 1rem, background #312e81. */
+.site-header {}
+
+/* TODO 2: the button. Show it on mobile: 44px x 44px, no border, transparent background,
+   cursor pointer, margin-left auto is NOT needed if the header uses space-between.
+   .bars is the middle bar: display block, 24px x 2px, background #fff, position relative.
+   .bars::before and ::after (content "", same size, absolute, left 0) sit at top: -8px and top: 8px. */
+.nav-toggle {}
+.bars {}
+
+/* TODO 3: the menu on mobile. Hidden by default (display: none), flex-basis 100% when shown.
+   Open it with .nav-toggle[aria-expanded="true"] + .menu { display: block; }
+   Each link: display block, padding 0.9rem 0 (about 48px tall), border-top 1px solid rgb(255 255 255 / 0.15). */
+.menu {}
+
+/* TODO 4: the X. When aria-expanded is true: .bars background transparent,
+   .bars::before rotate(45deg) with top 0, .bars::after rotate(-45deg) with top 0. Add a 200ms transition on transform. */
+
+/* TODO 5: focus ring for .nav-toggle:focus-visible (outline 3px solid #fbbf24, offset 2px). */
+
+/* TODO 6: desktop. @media (min-width: 48rem): hide .nav-toggle, force .menu to display: block (it must
+   win over the closed state), make .menu ul a flex row with gap 1.5rem, links with padding 0.5rem 0 and no border-top,
+   and add a hover underline. */
+
+/* TODO 7: @media (prefers-reduced-motion: reduce): no transitions on .bars pieces. */

@@ -1,0 +1,28 @@
+{
+  "id": "react-machine-coding-06-autocomplete-with-request-cancellation",
+  "category": "react-machine-coding",
+  "title": "Autocomplete with request cancellation",
+  "difficulty": "hard",
+  "timeMinutes": 45,
+  "tags": [
+    "useEffect",
+    "AbortController",
+    "fetch",
+    "a11y",
+    "keyboard"
+  ],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Each effect run creates its own `new AbortController()`. Pass `controller.signal` to the API call and call `controller.abort()` in the effect **cleanup**. The next keystroke triggers the cleanup, so the previous request is cancelled automatically.",
+    "An aborted request rejects with an error whose `name` is `\"AbortError\"`. That is not a real failure: ignore it in your `catch` and do not show an error. Open the console panel: `fakeApi.js` logs `started`, `finished` and `CANCELLED`. Type `rea` quickly and you should see the first two requests cancelled.",
+    "Add the `open` flag to the effect: only fetch when the list is open and the text is not empty. Picking a suggestion sets `open` to false, so selecting does not trigger a new search.",
+    "Keyboard: keep an `activeIndex`. ArrowDown/ArrowUp move it (wrap around), Enter picks the highlighted item, Escape closes. Use `role=\"combobox\"` on the input and `aria-activedescendant` to point at the active option."
+  ],
+  "followUps": [
+    "Why is AbortController better than an ignore flag for this problem, and when is the flag enough?",
+    "How would you add a debounce on top of cancellation?",
+    "How would you cache responses per query?",
+    "How does a screen reader learn which option is highlighted?"
+  ]
+}

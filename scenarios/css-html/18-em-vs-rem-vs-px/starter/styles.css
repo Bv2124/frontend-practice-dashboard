@@ -1,0 +1,20 @@
+/* Root left alone on purpose: 100% respects the user's browser font size. */
+html { font-size: 100%; }
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.columns { display: flex; gap: 32px; flex-wrap: wrap; }
+ul { margin: 0; padding-left: 1.25rem; }
+
+/* TODO: 1. every li in .rem-list gets font-size 1.25rem (same at every depth). */
+.rem-list li {}
+
+/* TODO: 2. every li in .em-list gets font-size 1.25em (each level is 1.25x its parent). */
+.em-list li {}
+
+.btn { background: #2563eb; color: #fff; border: 0; border-radius: 0.4em; cursor: pointer; font-size: 1rem; }
+/* TODO: 3. padding in em so it scales with the button's own font-size: 0.6em 1.2em. */
+.btn {}
+/* TODO: 3. the large button only changes font-size (1.5rem), padding follows automatically. */
+.btn-large {}
+
+/* TODO: 4. a 1px hairline using px: border: 0; border-top: 1px solid #9ca3af. */
+.divider {}

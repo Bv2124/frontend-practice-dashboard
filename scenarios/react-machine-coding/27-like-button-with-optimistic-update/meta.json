@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-27-like-button-with-optimistic-update",
+  "category": "react-machine-coding",
+  "title": "Like button with optimistic update",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["async", "optimistic-ui", "error-handling", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Optimistic update = change the UI FIRST, send the request second, and undo the change if the request fails. Remember what the post looked like before you changed it.",
+    "In the click handler: `const before = post;` then immediately set `{ liked: !before.liked, likes: before.likes + (before.liked ? -1 : 1), pending: true }`, then `await toggleLike(...)` inside `try / catch`.",
+    "On success reconcile with what the server returned (`saved.likes`). On `catch` restore `before.liked` and `before.likes` and set an `error` message so the user knows why it flipped back.",
+    "Prevent overlapping requests: set `pending` while the call is in flight and `disabled` the button (also set `aria-pressed` for the toggle state). Use the `Simulate server error` checkbox to test the rollback."
+  ],
+  "followUps": [
+    "How would you handle the user clicking rapidly many times (queue, debounce, or latest wins)?",
+    "How would this look with React 19's useOptimistic or with TanStack Query's onMutate / onError / onSettled?",
+    "What can go wrong if the response arrives after the user navigated away?",
+    "When is an optimistic update a bad idea (payments, destructive actions)?"
+  ]
+}

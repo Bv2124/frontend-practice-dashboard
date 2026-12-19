@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-27-map-parseint",
+  "category": "js-output-questions",
+  "title": "[\"1\",\"2\",\"3\"].map(parseInt)",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "arrays",
+    "map",
+    "coercion",
+    "functions"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ 1, NaN, NaN ]\n2. [ 1, 2, 3 ]\n3. [ 1, 2, 3 ]\n4. [ 10, NaN, 2 ]\n5. [ 1, NaN, 3 ]\n6. [ 3, 3 ]",
+  "hints": [
+    "`map` calls the callback with THREE arguments: value, index, array.",
+    "`parseInt(string, radix)` takes the index as its radix (base).",
+    "Radix 0 means 'guess base 10'; radix 1 is invalid; radix 2 only allows the digits 0 and 1."
+  ],
+  "followUps": [
+    "How do you write this safely?",
+    "Which other built-ins surprise you when passed straight to map?",
+    "What does `parseInt('0x1f')` return and why?"
+  ]
+}

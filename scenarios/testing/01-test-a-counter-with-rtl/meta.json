@@ -1,0 +1,20 @@
+{
+  "id": "testing-01-test-a-counter-with-rtl",
+  "category": "testing",
+  "title": "Test a Counter with React Testing Library",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["react-testing-library", "vitest", "user-event", "queries"],
+  "type": "test",
+  "entry": "Counter.test.jsx",
+  "hints": [
+    "Render with `render(<Counter />)`, then find things with `screen.getByRole(...)` or `screen.getByText(...)`.",
+    "Click with `await userEvent.click(button)`. Remember `async`/`await`.",
+    "Assert with `expect(...).toBeInTheDocument()` or `toHaveTextContent(...)`."
+  ],
+  "followUps": [
+    "Why prefer getByRole over getByTestId?",
+    "What is the difference between getBy, queryBy and findBy?",
+    "Why use userEvent instead of fireEvent?"
+  ]
+}

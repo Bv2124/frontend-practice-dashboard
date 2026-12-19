@@ -1,0 +1,21 @@
+{
+  "id": "performance-01-virtualised-list-of-10-000-rows-manual-windowing",
+  "category": "performance",
+  "title": "Virtualised list of 10,000 rows (manual windowing)",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["virtualisation", "windowing", "scroll", "performance"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Every row has the same fixed height, so the row at scroll position `y` is simply `Math.floor(y / rowHeight)`. Keep `scrollTop` in state, updated from `onScroll`.",
+    "Make an inner `div` with `height: items.length * rowHeight` so the scrollbar looks like a full list, then render ONLY the rows between `start` and `end` inside it.",
+    "Position each visible row with `position: absolute; top: index * rowHeight` (or `transform: translateY(...)`). Add a few rows of overscan above and below so fast scrolling never shows blank gaps."
+  ],
+  "followUps": [
+    "How would you support rows with different (dynamic) heights?",
+    "What happens to keyboard navigation, search in page (Ctrl+F) and screen readers in a virtualised list?",
+    "Which library would you use in production and why (react-window, TanStack Virtual)?",
+    "When would you choose pagination instead of virtualisation?"
+  ]
+}

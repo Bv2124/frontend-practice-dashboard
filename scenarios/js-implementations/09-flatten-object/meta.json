@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-09-flatten-object",
+  "category": "js-implementations",
+  "title": "flatten object",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["flatten", "recursion", "objects", "paths"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Walk the object and carry a `prefix` (the path so far). Join keys with the separator.",
+    "A value is a leaf when it is not a plain object or array (numbers, strings, null, Date...).",
+    "Decide what to do with empty objects and arrays: keep them as leaves (`{}`), otherwise their key disappears from the result."
+  ],
+  "followUps": [
+    "How would you write the reverse function `unflatten`?",
+    "What goes wrong when real keys contain the separator (a key called `a.b`)?",
+    "How would you handle circular references?",
+    "Where is a flat key-value shape useful (form state, query strings, i18n files, analytics events)?"
+  ]
+}

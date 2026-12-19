@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-13-star-rating-with-hover",
+  "category": "react-machine-coding",
+  "title": "Star rating with hover",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["useState", "events", "a11y", "components", "props"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "A star rating has two pieces of state: the saved `value` (after a click) and a temporary `hovered` value (while the mouse is over a star). The number of **filled** stars is `hovered || value`.",
+    "Generate the stars with `Array.from({ length: max }, (_, i) => i + 1)`. Star `n` is filled when `n <= shown`.",
+    "Use `onMouseEnter` on each star to set `hovered` to its number and `onMouseLeave` on the **container** to reset it to `0`.",
+    "Make it a reusable controlled component: `StarRating({ value, onChange, max = 5, readOnly })`. The parent owns the saved value; the component only owns the hover preview. Use real `<button type=\"button\">`s so the keyboard works."
+  ],
+  "followUps": [
+    "How would you support half stars?",
+    "How would you make it a proper radio group with arrow key navigation?",
+    "How would you send the rating to a server and handle a failure (optimistic update)?",
+    "How would you show the average rating of many users with partially filled stars?"
+  ]
+}

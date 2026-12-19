@@ -1,0 +1,22 @@
+{
+  "id": "testing-05-test-debounce-with-fake-timers",
+  "category": "testing",
+  "title": "Test debounce with fake timers",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["vitest", "fake-timers", "debounce", "user-event"],
+  "type": "test",
+  "entry": "debounce.test.jsx",
+  "hints": [
+    "Put `vi.useFakeTimers()` in `beforeEach` and `vi.useRealTimers()` in `afterEach`. Then time only moves when you call `vi.advanceTimersByTime(ms)`.",
+    "Use a spy: `const fn = vi.fn(); const debounced = debounce(fn, 200);`. Check `fn` is NOT called after 199 ms and IS called after one more millisecond.",
+    "To test the restart, call `debounced(\"first\")`, advance 150, call `debounced(\"second\")`, advance 150 and expect no call yet.",
+    "For the component: `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })`, then `await user.type(...)`, then `vi.advanceTimersByTime(1000)`. In that describe use `vi.useFakeTimers({ shouldAdvanceTime: true })` so Testing Library's own waits can finish."
+  ],
+  "followUps": [
+    "What is the difference between debounce and throttle, and how would you test throttle?",
+    "Why does userEvent hang with fake timers unless you pass advanceTimers?",
+    "What is the difference between advanceTimersByTime, runAllTimers and runOnlyPendingTimers?",
+    "How would you test a debounced value hook (useDebouncedValue)?"
+  ]
+}

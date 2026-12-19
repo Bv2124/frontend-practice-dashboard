@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-05-memoize",
+  "category": "js-implementations",
+  "title": "memoize",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["memoize", "closures", "cache", "Map"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The cache is a `Map` stored in the closure of the returned function.",
+    "Build a key from the arguments. `JSON.stringify(args)` works for simple values; allow a custom `resolver(...args)` for everything else.",
+    "Check `cache.has(key)`, not `cache.get(key) !== undefined`, so a result of `undefined` is cached too. Do not cache when `fn` throws."
+  ],
+  "followUps": [
+    "What can go wrong with `JSON.stringify` keys (objects, functions, `undefined`, argument order)?",
+    "How do you avoid memory leaks in a memoize cache (LRU, `WeakMap`, TTL)?",
+    "How would you memoize an async function and what should happen when the promise rejects?",
+    "Why is `useMemo` not the same as `memoize`?"
+  ]
+}

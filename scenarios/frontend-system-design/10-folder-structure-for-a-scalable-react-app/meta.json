@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-10-folder-structure-for-a-scalable-react-app",
+  "category": "frontend-system-design",
+  "title": "Folder structure for a scalable React app",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["architecture", "folder-structure", "react", "modules"],
+  "type": "readonly",
+  "hints": [
+    "Group by feature (domain), not by file type, once the app has more than a handful of screens.",
+    "Define the dependency direction: shared code never imports from features, features do not import each other's internals."
+  ],
+  "followUps": [
+    "How do you enforce the import rules so the structure does not rot?",
+    "When would you split this into a monorepo with packages?",
+    "Where do API calls, types and tests live?",
+    "How does this change with the Next.js App Router?"
+  ]
+}

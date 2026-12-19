@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-20-stopwatch",
+  "category": "react-machine-coding",
+  "title": "Stopwatch",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "timers", "cleanup", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Do not count ticks (`elapsed + 10`): `setInterval` drifts and is throttled in background tabs. Measure real time with `Date.now()` instead.",
+    "Store `startedAt` (a timestamp, or `null` when stopped), `accumulated` (ms from earlier runs) and `now` (updated by the interval). Then `elapsed = accumulated + (startedAt ? now - startedAt : 0)` is DERIVED.",
+    "Start `setInterval` in a `useEffect` that depends on `running` and RETURN `() => clearInterval(id)`. Without the cleanup, timers pile up (StrictMode will show you).",
+    "Format with `padStart`: minutes `String(m).padStart(2, \"0\")`, seconds the same, and centiseconds `Math.floor((ms % 1000) / 10)`."
+  ],
+  "followUps": [
+    "Why is counting `setInterval` ticks inaccurate, and what would you use for a smoother display (requestAnimationFrame)?",
+    "How would you keep the stopwatch running correctly if the tab is in the background?",
+    "How would you highlight the fastest and slowest lap?",
+    "How would you extract this into a reusable useStopwatch hook?"
+  ]
+}

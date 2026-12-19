@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-11-move-zeros",
+  "category": "dsa-for-frontend",
+  "title": "Move zeros",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "arrays",
+    "two-pointers",
+    "in-place"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Easy but wasteful: filter out the zeros, then pad with zeros. That uses extra memory.",
+    "In place: keep a write index `k`. Every non-zero value you see is written to `nums[k]` and `k` moves forward.",
+    "After the loop, fill the positions from `k` to the end with zeros (or swap instead of overwrite)."
+  ],
+  "followUps": [
+    "Can you do it with the minimum number of writes? (swap only when i !== k)",
+    "How would you move all zeros to the front instead?",
+    "How would this change for 'move all elements equal to X to the end'?",
+    "Why is `nums.sort()` not a valid solution here?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-22-render-props",
+  "category": "react-concepts",
+  "title": "Render props",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["render-props", "patterns", "composition"],
+  "type": "react",
+  "entry": "MouseTracker.js",
+  "hints": [
+    "A render prop is a prop whose value is a function that returns JSX. The component calls it with its internal state: `children(state)` or `render(state)`.",
+    "`MouseTracker` keeps `{ x, y }` in state and updates it in `onMouseMove` on a wrapper div. It then returns `render({ x, y })` inside that div.",
+    "`Toggle` keeps `on` in state and calls `children({ on, toggle })`. Use `useCallback` or a plain function, either is fine here.",
+    "The same logic as a hook: `const { x, y } = useMouse()`. Mention it in the interview."
+  ],
+  "followUps": [
+    "How is a render prop different from a HOC and from a custom hook?",
+    "What is the performance gotcha with an inline function as a render prop?",
+    "Why did hooks replace most render prop libraries (Formik, Downshift, React Router)?",
+    "When are render props still the right choice?"
+  ]
+}

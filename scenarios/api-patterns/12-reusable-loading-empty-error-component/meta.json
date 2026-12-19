@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-12-reusable-loading-empty-error-component",
+  "category": "api-patterns",
+  "title": "Reusable loading / empty / error component",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["components", "state", "accessibility", "fetch"],
+  "type": "react",
+  "entry": "AsyncState.js",
+  "hints": [
+    "Branch on `status` in this order: `loading`, then `error`, then `success`. Return early from each branch so every state has exactly one place in the code.",
+    "A successful response with no data is not an error. Inside `success`, check `isEmpty` and show an empty state (title, message and an optional action button).",
+    "Accessibility: loading gets `role=\"status\"`, error gets `role=\"alert\"` so screen readers announce them. Hide purely decorative spinners with `aria-hidden`.",
+    "Make it reusable with props, not with API knowledge: `status`, `error`, `isEmpty`, `onRetry`, `emptyTitle`, `emptyMessage`, and `children` for the happy path."
+  ],
+  "followUps": [
+    "How would you show a skeleton instead of a spinner, and avoid a flash of loading for very fast responses?",
+    "How do you show stale data while refetching in the background?",
+    "Where would an error boundary fit compared to this component?",
+    "How would you handle an error that only affects one row of the list?"
+  ]
+}

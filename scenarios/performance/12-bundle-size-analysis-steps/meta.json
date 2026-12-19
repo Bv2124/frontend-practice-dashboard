@@ -1,0 +1,19 @@
+{
+  "id": "performance-12-bundle-size-analysis-steps",
+  "category": "performance",
+  "title": "Bundle size analysis steps",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["bundle", "code-splitting", "tree-shaking", "analysis"],
+  "type": "readonly",
+  "hints": [
+    "Always start by looking at what is in the bundle (a treemap), not by guessing which library is heavy.",
+    "Typical big wins: split by route, replace a heavy library with a lighter one, import only what you use, remove duplicate versions, compress, and lazy-load below the fold."
+  ],
+  "followUps": [
+    "How does tree shaking work and what stops it from working (CommonJS, side effects)?",
+    "moment versus date-fns versus dayjs: how would you decide?",
+    "How do you stop the bundle from growing again after you fix it?",
+    "What is the difference between parsed size, gzip size and brotli size?"
+  ]
+}

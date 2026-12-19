@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-43-finally-return-override",
+  "category": "js-output-questions",
+  "title": "finally return override",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "try-catch-finally",
+    "control-flow",
+    "promises",
+    "error-handling"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. finally runs\n2. try\n3. finally\n4. swallowed\n5. 1\n6. { n: 2 }\n7. finally for i = 0\n7. finally for i = 1\n7. finally for i = 2\n8. from finally\n9. finally wins\n10. value\n11. finally threw",
+  "hints": [
+    "`finally` ALWAYS runs, even after `return`, `throw`, `break` or `continue`.",
+    "A `return` inside `finally` replaces any earlier return value or thrown error.",
+    "The value of `return x` is computed BEFORE `finally` runs; objects can still be changed by `finally`."
+  ],
+  "followUps": [
+    "Why is `return` inside `finally` considered bad practice?",
+    "Does Promise `.finally()` change the resolved value?",
+    "What happens if both `catch` and `finally` throw?"
+  ]
+}

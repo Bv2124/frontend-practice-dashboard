@@ -1,0 +1,23 @@
+{
+  "id": "css-html-09-css-tooltip",
+  "category": "css-html",
+  "title": "CSS tooltip",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["pseudo-elements", "position", "attr", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Wrapper first: `[data-tooltip] { position: relative; }` so the tooltip can be positioned against it.",
+    "Take the text from HTML with `content: attr(data-tooltip)` on `[data-tooltip]::after`. Position it with `position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%)`.",
+    "The little arrow is a second pseudo-element (`::before`): a 0x0 box with transparent borders and one coloured border.",
+    "Hidden by default (`opacity: 0; visibility: hidden; pointer-events: none`). Show on `:hover` AND `:focus-visible` so keyboard users get it too.",
+    "Variants: read `data-position=\"bottom\"`, `\"left\"`, `\"right\"` with attribute selectors."
+  ],
+  "followUps": [
+    "How do you make a tooltip accessible to screen reader users?",
+    "What happens when the tooltip would overflow the edge of the viewport?",
+    "Why pointer-events: none on the tooltip?",
+    "When should you use the Popover API or anchor positioning instead?"
+  ]
+}

@@ -1,0 +1,67 @@
+/*
+  PREDICTIONS (write your answer before you look at the page: colour + one line reason)
+  Case 1: ?
+  Case 2: ?
+  Case 3: ?
+  Case 4: ?
+  Case 5: ?
+  Case 6: ?
+  Case 7: ?
+*/
+
+/* ---------- Page chrome (no colours for the cases here, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 40rem; margin: 0 auto; padding: 1.5rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2rem; }
+.cases { padding-left: 1.25rem; }
+.cases li { margin: 0.5rem 0; }
+.cases p, .cases em { margin: 0; font-weight: 600; }
+.panel { padding: 1rem; margin: 0.75rem 0; border: 1px solid #e5e7eb; border-radius: 0.5rem; }
+.btn { padding: 0.5rem 1rem; border: 0; border-radius: 0.4rem; font: inherit; }
+
+/* ---------- Part 1 rules (read them, then predict) ---------- */
+
+/* Case 1 */
+#c1 { color: green; }
+.case.warn { color: red; }
+
+/* Case 2 */
+.c2 { color: red; }
+.c2 { color: blue; }
+
+/* Case 3 */
+#c3 { color: red; }
+
+/* Case 4 */
+.box p { color: red; }
+.c4 { color: blue; }
+
+/* Case 5 */
+#c5 { color: red; }
+.c5 { color: purple !important; }
+
+/* Case 6 */
+:where(.box2) .c6 { color: red; }
+.c6 { color: teal; }
+
+/* Case 7 */
+.box3 { color: red; }
+em { color: blue; }
+
+/* ---------- Part 2 legacy rules (do NOT edit these) ---------- */
+#sidebar .link { color: red; }
+.container .btn { background: #6b7280; color: #9ca3af; }
+.btn-primary { background: #2563eb; color: #fff; }
+.f3 { color: green; }
+
+/* === Your fixes === */
+
+/* TODO 1 (F1): make .promo green. The winner is #sidebar .link (0,1,1,0). Match its specificity
+   and come later: #sidebar .promo { ... }. No !important. */
+
+/* TODO 2 (F2): make the primary button blue with white text. The winner is .container .btn (0,0,2,0).
+   Write a rule with at least the same score that comes later. No !important. */
+
+/* TODO 3 (F3): an inline style (1,0,0,0) beats every normal stylesheet rule. The only stylesheet
+   answer is !important on a rule for .f3. Add it and write one comment saying why it is justified. */

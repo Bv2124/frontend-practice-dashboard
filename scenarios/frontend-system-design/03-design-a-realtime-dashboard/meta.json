@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-03-design-a-realtime-dashboard",
+  "category": "frontend-system-design",
+  "title": "Design a realtime dashboard",
+  "difficulty": "hard",
+  "timeMinutes": 50,
+  "tags": ["system-design", "websocket", "realtime", "performance", "state"],
+  "type": "readonly",
+  "hints": [
+    "Pick the transport first: polling, Server-Sent Events or WebSocket. Say why for a one-way metrics stream.",
+    "Updates arrive faster than humans can read them. Batch them and render at most once per animation frame or per second.",
+    "Plan for the connection dropping: reconnect with backoff, resync missed data, and show a stale indicator."
+  ],
+  "followUps": [
+    "How would you let users pause the live updates to inspect a spike?",
+    "How would you render 100,000 points in a time-series chart?",
+    "How would you handle many dashboards open in many tabs for the same user?",
+    "How would you test reconnection and out-of-order messages?"
+  ]
+}

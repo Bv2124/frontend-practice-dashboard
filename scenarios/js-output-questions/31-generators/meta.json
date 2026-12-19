@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-31-generators",
+  "category": "js-output-questions",
+  "title": "Generators",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "generators",
+    "iterators",
+    "es6"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. created, nothing ran yet\nA. start\n2. { value: 1, done: false }\nB. got 10\n3. { value: 20, done: false }\nC. got 5\n4. { value: 'done', done: true }\n5. { value: undefined, done: true }\n6. [ 1, 2 ]\n7. [ 1, 2, 3 ]\n8. [ 'a', 'b', 'c', 'd' ]",
+  "hints": [
+    "Calling a generator function does NOT run its body; it returns an iterator.",
+    "`next(value)` resumes the function and the value becomes the result of the paused `yield`.",
+    "`for...of` and spread ignore the `return` value."
+  ],
+  "followUps": [
+    "How does `yield*` delegate to another iterable?",
+    "How can generators help with lazy or infinite sequences?",
+    "How do async generators relate to `for await...of`?"
+  ]
+}

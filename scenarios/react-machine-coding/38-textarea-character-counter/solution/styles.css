@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; padding: 32px; }
+.card { background: #fff; padding: 20px 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); max-width: 440px; }
+h1 { margin: 0 0 12px; font-size: 20px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+textarea { width: 100%; box-sizing: border-box; min-height: 100px; padding: 8px; font: inherit; border: 1px solid #9ca3af; border-radius: 8px; resize: vertical; }
+textarea[aria-invalid="true"] { border-color: #dc2626; outline-color: #dc2626; }
+.meta { display: flex; justify-content: space-between; margin: 6px 0 10px; font-size: 14px; }
+.counter { color: #4b5563; }
+.counter.warn { color: #b45309; font-weight: 600; }
+.counter.over { color: #dc2626; font-weight: 600; }
+.words { color: #6b7280; }
+.row { display: flex; gap: 8px; }
+button { padding: 8px 16px; border-radius: 8px; border: 1px solid #ccd; background: #eef; cursor: pointer; font-size: 15px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.posts { margin: 16px 0 0; padding-left: 20px; }
+.posts li { margin-bottom: 4px; word-break: break-word; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

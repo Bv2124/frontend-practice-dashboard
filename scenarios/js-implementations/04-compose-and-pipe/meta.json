@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-04-compose-and-pipe",
+  "category": "js-implementations",
+  "title": "compose and pipe",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["compose", "pipe", "functional", "reduce"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Both functions return a new function. The only difference is the direction.",
+    "`pipe(f, g, h)(x)` is `h(g(f(x)))`. It is a `reduce` over the functions with the value as accumulator.",
+    "`compose` is the same as `pipe` with the functions reversed (or use `reduceRight`). Only the first function to run may receive several arguments."
+  ],
+  "followUps": [
+    "How would you write `pipeAsync` so that some steps can return promises?",
+    "How do `compose` and middleware (Redux, Express) relate?",
+    "How would you debug a long pipe (hint: a `tap` function)?",
+    "Why must each function in a pipe take one argument (except the first)?"
+  ]
+}

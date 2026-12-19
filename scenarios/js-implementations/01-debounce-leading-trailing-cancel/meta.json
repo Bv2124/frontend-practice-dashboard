@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-01-debounce-leading-trailing-cancel",
+  "category": "js-implementations",
+  "title": "debounce (leading, trailing, cancel)",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["debounce", "closures", "timers", "this"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Keep the timer id in a closure variable. Every new call clears the old timer and starts a new one.",
+    "Remember the latest `args` and `this` so the delayed call uses them. Use a regular `function`, not an arrow, for the returned wrapper.",
+    "Leading means: the call that STARTS a burst runs at once. Trailing means: the last call of the burst runs after `wait` ms of silence. With both on, a burst of one call must run only once."
+  ],
+  "followUps": [
+    "What is the difference between debounce and throttle? When would you use each?",
+    "How would you use your debounce in a React search box without re-creating it on every render?",
+    "What would a `maxWait` option do and how would you add it?",
+    "How would you make `debounce` return the result of the last invocation?"
+  ]
+}

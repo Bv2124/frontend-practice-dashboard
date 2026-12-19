@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-26-default-sort-is-lexicographic",
+  "category": "js-output-questions",
+  "title": "Default sort() is lexicographic",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "arrays",
+    "sort",
+    "coercion"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ 1, 10, 100, 25, 9 ]\n2. [ 1, 9, 10, 25, 100 ]\n3. [ 'B', 'C', 'a', 'b' ]\n4. [ 1, 2, 3, undefined, undefined ]\n5. true [ 1, 2, 3 ]\n6. [ 3, 1, 2 ] [ 3, 2, 1 ]\n7. [ -1, -2, 0, 3 ]",
+  "hints": [
+    "Without a compare function, `sort()` converts every element to a string first.",
+    "Strings are compared by UTF-16 code units, so `\"10\"` comes before `\"9\"`.",
+    "`sort()` mutates the original array and returns the same array."
+  ],
+  "followUps": [
+    "How do you sort numbers in descending order?",
+    "What does `toSorted()` do differently?",
+    "Is `Array.prototype.sort` stable?"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "typescript-05-union-types-and-narrowing",
+  "category": "typescript",
+  "title": "Union types and narrowing",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": [
+    "unions",
+    "narrowing",
+    "typeof",
+    "type-guards"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. formatId: AB12 0007\n2. describe: nothing | text: hi | list of 2\n3. formatWhen: 1970-01-01T00:00:00.000Z | 1970-01-02T00:00:00.000Z | later\n4. move: swims | flies\n5. shout: 42",
+  "hints": [
+    "A union such as `string | number` only lets you use what BOTH members have. To use more, you must narrow first.",
+    "`typeof x === \"string\"` narrows primitives. `Array.isArray(x)` narrows arrays. `x instanceof Date` narrows class instances. `\"swim\" in pet` narrows objects by property.",
+    "`null` and `undefined` are narrowed by `if (value == null)` (catches both) or `if (!value)` (careful: it also catches `0` and `\"\"`).",
+    "After each `if` that returns, TypeScript removes that member from the union for the rest of the function."
+  ],
+  "followUps": [
+    "Why does `value.toUpperCase()` fail on `string | number` even if you 'know' it is a string?",
+    "What is the difference between `typeof`, `instanceof` and `in` narrowing?",
+    "How does narrowing work after an early `return`?",
+    "What is the danger of narrowing with truthiness (`if (value)`)?"
+  ]
+}

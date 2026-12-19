@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-11-promise-error-handling-then-catch-finally",
+  "category": "js-output-questions",
+  "title": "Promise error handling (then / catch / finally)",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "promises",
+    "error-handling",
+    "async"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "2. caught: boom\n3. then after catch: recovered\n4. finally runs\n5. value after finally: recovered\n6. rejected by finally: from finally\n7. catch gets: in then\n8. executor error: executor\n9. value: undefined",
+  "hints": [
+    "Rejections skip `.then` handlers until a `.catch`.",
+    "What does a `.catch` callback return if it has no `return`?",
+    "`.finally` ignores its return value but not a thrown error."
+  ],
+  "followUps": [
+    "What is the difference between `.then(a, b)` and `.then(a).catch(b)`?",
+    "How does `try / catch` with `await` map onto `.catch`?",
+    "What happens to a rejection that nobody handles in Node?"
+  ]
+}

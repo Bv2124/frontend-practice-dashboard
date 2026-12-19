@@ -1,0 +1,96 @@
+/**
+ * WHAT:  A row of cards with a hover animation: lift and shadow, image zoom, and a sliding panel.
+ * WHY:   Micro-interactions are everywhere in real UIs. Interviewers check transitions on the base
+ *        state, GPU friendly properties, keyboard parity (:focus-within), and media features.
+ * HOW:   1. The base state declares the transitions, so effects animate in AND out.
+ *        2. :hover and :focus-within apply transform and shadow changes.
+ *        3. The image zooms inside an overflow: hidden frame; the panel slides up from clipped.
+ *        4. Hover rules only run on hover capable devices; reduced motion removes movement.
+ * EDGE CASES: touch devices, keyboard users, reduced motion, layout must never move.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; background: #f3f4f6; line-height: 1.5; }
+.page { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.card { background: #fff; border-radius: 0.9rem; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.media { position: relative; overflow: hidden; }
+.picture { height: 9rem; }
+.picture-1 { background: linear-gradient(135deg, #34d399, #065f46); }
+.picture-2 { background: linear-gradient(135deg, #60a5fa, #1e3a8a); }
+.picture-3 { background: linear-gradient(135deg, #fb923c, #7c2d12); }
+.panel {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 0.6rem 1rem;
+  background: rgb(17 24 39 / 0.85); color: #fff; font-weight: 600; text-align: center;
+}
+.body { padding: 1rem 1.1rem 1.25rem; }
+.body h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.body p { margin: 0; color: #4b5563; font-size: 0.9rem; }
+.card-link { color: inherit; text-decoration: none; }
+
+/* STEP 1: transitions live on the BASE state.
+   COMMON MISTAKE: writing transition only inside :hover. The card then animates in but snaps back
+   instantly. On the base state it animates in both directions.
+   INTERVIEW TIP: name the properties. transition: all animates things you did not intend. */
+.card {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.picture {
+  transition: transform 400ms ease;
+}
+/* The panel starts one full height BELOW its frame. .media has overflow: hidden, so it is clipped
+   and invisible until it slides up. Analogy: a curtain waiting under the stage floor. */
+.panel {
+  transform: translateY(100%);
+  transition: transform 250ms ease;
+}
+
+/* STEP 2: the "active" look. :focus-within is true when ANY child has focus (the link), so keyboard
+   users get the same animation as mouse users. */
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgb(0 0 0 / 0.18);
+}
+.card:focus-within .picture { transform: scale(1.08); }
+.card:focus-within .panel   { transform: translateY(0); }
+
+/* The mouse version is wrapped in a media query. COMMON MISTAKE: plain :hover on touch screens.
+   A tap leaves the card "hovered" until the next tap elsewhere. (hover: hover) means the primary
+   input can really hover. */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px); /* transform never changes layout, so neighbours stay put */
+    box-shadow: 0 14px 28px rgb(0 0 0 / 0.18);
+  }
+  .card:hover .picture { transform: scale(1.08); } /* clipped by .media { overflow: hidden } */
+  .card:hover .panel   { transform: translateY(0); }
+}
+
+/* STEP 3: a clear focus ring on the real interactive element. */
+.card-link:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}
+
+/* STEP 4: reduced motion. We keep the information (panel visible, shadow change) but remove movement.
+   Movement is what triggers discomfort, not the colour or shadow change. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .picture,
+  .panel {
+    transition: none;
+  }
+  .card:focus-within,
+  .card:hover,
+  .card:focus-within .picture,
+  .card:hover .picture {
+    transform: none;
+  }
+  .panel { transform: none; opacity: 0; }
+  .card:focus-within .panel,
+  .card:hover .panel { opacity: 1; }
+}
+
+/* INTERVIEW TIP: only transform, opacity and box-shadow change here. No margin, top or width, so the
+   browser does no layout work during the animation. */

@@ -1,0 +1,64 @@
+/**
+ * WHAT:  A header that stays at the top of the viewport while the article scrolls underneath.
+ * WHY:   "Make the navbar sticky" is a classic. Interviewers want to hear sticky vs fixed,
+ *        the need for an offset, z-index, and the overflow gotcha.
+ * HOW:   1. position: sticky + top: 0 keeps the header in the flow, then pins it.
+ *        2. z-index + background make content slide UNDER it.
+ *        3. scroll-padding-top stops anchor jumps from hiding headings.
+ * EDGE CASES: an ancestor with overflow: hidden breaks sticky; no top offset = no sticking;
+ *        the sticky parent must be taller than the header.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+:root { --header-height: 3.5rem; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.6; background: #f9fafb; }
+.article { max-width: 42rem; margin: 0 auto; padding: 1.5rem; }
+.article section { padding-bottom: 1rem; }
+.card-row { display: flex; gap: 0.75rem; }
+.card {
+  flex: 1; padding: 1.25rem; text-align: center; color: #fff; font-weight: 600;
+  background: #7c3aed; border-radius: 0.5rem;
+  position: relative; /* a positioned element: it will paint over a header with no z-index */
+}
+nav a, .brand { color: inherit; text-decoration: none; }
+nav a { margin-left: 1rem; }
+
+/* STEP 1: make the header sticky.
+   Analogy: a sticky note that sits in the page until you scroll past it, then clings to the top edge.
+   COMMON MISTAKE: position: sticky without top (or bottom / left / right) does nothing. */
+.site-header {
+  position: sticky;
+  top: 0;
+  height: var(--header-height);
+  padding: 0 1.5rem;
+  /* flex lays the brand on the left and the nav on the right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* STEP 2: stacking and look.
+     INTERVIEW TIP: sticky keeps the header IN the flow, so the first section is not covered
+     and I need no padding-top on body. position: fixed would need that hack. */
+  z-index: 10; /* higher than .card (auto/0), so cards slide under the header */
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(8px); /* frosted glass; the 0.85 background is the fallback */
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.06);
+}
+.brand { font-weight: 700; }
+
+/* STEP 3: anchor links. The browser scrolls the target to the very top of the viewport,
+   which is exactly where the header is. scroll-padding-top reserves that strip.
+   INTERVIEW TIP: scroll-margin-top on each target does the same job; html is one line. */
+html {
+  scroll-padding-top: calc(var(--header-height) + 0.5rem);
+  scroll-behavior: smooth;
+}
+
+/* Respect users who asked the OS for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* COMMON MISTAKE: if sticky breaks, search the ancestors for overflow: hidden/auto/scroll.
+   overflow: clip is the safe alternative because it does not create a scroll container. */

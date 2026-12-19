@@ -1,0 +1,21 @@
+{
+  "id": "css-html-02-flex-navbar",
+  "category": "css-html",
+  "title": "Flex navbar",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["flexbox", "navbar", "layout"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Make `.navbar` a flex container: `display: flex; align-items: center;`. Its three children (logo, nav, button) become one row.",
+    "Push the button to the far right with `margin-left: auto` on `.btn`. Auto margins absorb all the free space in a flex row.",
+    "`ul` needs `display: flex` too (the links are its children). Remove the bullets with `list-style: none` and reset the default `margin` and `padding`."
+  ],
+  "followUps": [
+    "How would you turn this into a hamburger menu on mobile?",
+    "What is the difference between `justify-content: space-between` and `margin-left: auto` here?",
+    "Why use a `ul` inside a `nav` instead of plain links?",
+    "How do you make the active link accessible, not only coloured?"
+  ]
+}

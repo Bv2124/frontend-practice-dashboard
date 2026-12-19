@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-25-tic-tac-toe",
+  "category": "react-machine-coding",
+  "title": "Tic-tac-toe",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["state", "derived-state", "immutability", "arrays"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State is a `history` array of boards (each board is an array of 9 cells: `\"X\"`, `\"O\"` or `null`) plus a `step` number pointing at the board being viewed.",
+    "Derive the rest, do not store it: `squares = history[step]`, `xIsNext = step % 2 === 0`, `result = calculateWinner(squares)`, `isDraw = !result && squares.every(Boolean)`.",
+    "`calculateWinner` loops over the 8 winning lines (`[0,1,2]`, `[3,4,5]`, `[6,7,8]`, `[0,3,6]`, `[1,4,7]`, `[2,5,8]`, `[0,4,8]`, `[2,4,6]`) and returns the player and the line when all three cells match.",
+    "A move copies the board (`squares.slice()`), sets one cell, and stores `[...history.slice(0, step + 1), next]`. Cutting the history at `step + 1` is what makes 'go back then play a different move' work."
+  ],
+  "followUps": [
+    "How would you make the board size configurable (4x4, win with 4 in a row)?",
+    "How would you add a simple computer opponent?",
+    "Why is storing the winner in state a bug waiting to happen?",
+    "How would you write tests for calculateWinner and for the time travel?"
+  ]
+}

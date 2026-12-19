@@ -1,0 +1,19 @@
+{
+  "id": "react-concepts-30-hydration-mismatch",
+  "category": "react-concepts",
+  "title": "Hydration mismatch",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["SSR", "hydration", "useEffect", "useId"],
+  "type": "readonly",
+  "hints": [
+    "Think about what must be identical: the HTML the server produced and the first render the browser does.",
+    "Anything that depends on the browser (window, localStorage, current time, random numbers, time zone) differs between the two."
+  ],
+  "followUps": [
+    "How do you render a value that only exists in the browser (for example a theme from localStorage) without a mismatch?",
+    "What does suppressHydrationWarning do and when is it acceptable?",
+    "How can invalid HTML nesting cause a hydration error?",
+    "How do Suspense boundaries and streaming SSR affect hydration errors?"
+  ]
+}

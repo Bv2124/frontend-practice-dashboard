@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-33-weakmap",
+  "category": "js-output-questions",
+  "title": "WeakMap",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "weakmap",
+    "map",
+    "memory",
+    "objects"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. secret\n2. true false\n3. TypeError\n4. undefined undefined undefined\n5. WeakMap { <items unknown> }\n6. false\n7. 2 []",
+  "hints": [
+    "WeakMap keys must be objects (or non-registered symbols); primitives throw a TypeError.",
+    "Keys are compared by reference, so a new object literal is a different key.",
+    "A WeakMap cannot be iterated and has no `size`, because entries may disappear at any time."
+  ],
+  "followUps": [
+    "When would you choose WeakMap over Map?",
+    "How can WeakMap implement truly private instance data?",
+    "What is the difference between WeakMap and WeakRef?"
+  ]
+}

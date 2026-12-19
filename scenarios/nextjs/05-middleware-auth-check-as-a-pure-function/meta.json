@@ -1,0 +1,22 @@
+{
+  "id": "nextjs-05-middleware-auth-check-as-a-pure-function",
+  "category": "nextjs",
+  "title": "Middleware auth check as a pure function",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["middleware", "auth", "redirects", "pure-functions"],
+  "type": "node",
+  "entry": "middleware.js",
+  "hints": [
+    "Keep the logic pure: `authMiddleware(request, now)` only reads its arguments and returns a plain object. Next.js `middleware.ts` becomes a thin wrapper that turns that object into `NextResponse.next()`, `.redirect()`, `.rewrite()` or a 401/403 response.",
+    "First write `parseSession(request)`: read the token from `request.cookies.session` or from `Authorization: Bearer ...`, split it as `userId.role.expiresAt`, and return `null` for anything malformed or expired (`expiresAt <= now`).",
+    "Match path prefixes safely: `pathname === prefix || pathname.startsWith(prefix + '/')`, otherwise `/dashboardx` would count as `/dashboard`.",
+    "Order the rules: static assets, then `/login`, then `/api`, then `/admin`, then the other protected pages, then everything else is public. Encode the return path with `encodeURIComponent(pathname + search)`."
+  ],
+  "followUps": [
+    "Why must Next.js middleware avoid heavy work, and what runtime does it run in?",
+    "Redirect, rewrite and 401: when do you choose each one?",
+    "Is checking auth only in middleware enough? Where else must you check?",
+    "How would you verify a signed JWT or session cookie inside middleware?"
+  ]
+}

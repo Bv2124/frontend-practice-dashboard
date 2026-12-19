@@ -1,0 +1,55 @@
+/**
+ * WHAT:  A responsive gallery where every tile keeps its shape, using aspect-ratio.
+ * WHY:   Interviewers ask about aspect-ratio, object-fit and layout shift,
+ *        and whether you still know the old padding-bottom hack.
+ * HOW:   The grid chooses column widths (auto-fill + minmax). Each tile gets
+ *        an aspect-ratio, so the height is calculated from the width.
+ *        Variants only change the ratio (and the column span for .wide).
+ * EDGE CASES: do not set a height as well; content bigger than the ratio makes
+ *        the box grow unless overflow is hidden.
+ */
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.gallery { list-style: none; margin: 0; padding: 0; }
+.tile { background: #e5e7eb; }
+.art { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; font-weight: 600; }
+.art-1 { background: #2563eb; }
+.art-2 { background: #db2777; }
+.art-3 { background: #059669; }
+.art-4 { background: #d97706; }
+.art-5 { background: #7c3aed; }
+.art-6 { background: #0891b2; }
+.photo { display: block; width: 100%; height: 100%; }
+
+/* STEP 1: the grid. As many columns as fit, each at least 160px, sharing the free space. */
+/* Analogy: shelves that add or remove slots depending on the width of the wall. */
+/* dense lets small tiles fill the holes left by .wide and .tall. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+
+/* STEP 2: the default tile. Width comes from the grid, height from the ratio. */
+/* COMMON MISTAKE: also setting height: the ratio is then ignored. */
+/* overflow: hidden makes the rounded corners clip the content. */
+.tile {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* STEP 3: variants. Only the ratio changes (and the span for the wide one). */
+/* INTERVIEW TIP: before aspect-ratio this needed padding-top: 56.25% and an absolute child. */
+.square { aspect-ratio: 1 / 1; }
+.wide { aspect-ratio: 16 / 9; grid-column: span 2; }
+.tall { aspect-ratio: 3 / 4; }
+
+/* STEP 4: media inside a tile. cover fills the box and crops the overflow, no stretching. */
+/* The SVG itself also uses preserveAspectRatio slice; object-fit covers real <img> tags. */
+.photo { object-fit: cover; }
+
+/* STEP 5: safety net. With a single column, a 2 column span would create a hidden extra column. */
+@media (max-width: 360px) {
+  .wide { grid-column: auto; }
+}

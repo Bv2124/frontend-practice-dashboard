@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-25-groupby",
+  "category": "js-implementations",
+  "title": "groupBy",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["arrays", "reduce", "objects", "higher-order-functions"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Start with an empty object and loop over the array once.",
+    "The key comes from `iteratee(item)`. If `iteratee` is a string, treat it as a property name.",
+    "If `result[key]` does not exist yet, create an empty array, then push the item.",
+    "Use `Object.create(null)` or `Object.hasOwn` to avoid trouble with keys like `constructor` or `__proto__`."
+  ],
+  "followUps": [
+    "What is the difference between `Object.groupBy` and `Map.groupBy` in modern JS?",
+    "How would you write it with `reduce`? Is that better or worse for readability?",
+    "How would you handle a key that is `undefined`?"
+  ]
+}

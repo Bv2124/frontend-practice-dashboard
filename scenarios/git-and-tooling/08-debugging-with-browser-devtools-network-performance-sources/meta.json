@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-08-debugging-with-browser-devtools-network-performance-sources",
+  "category": "git-and-tooling",
+  "title": "Debugging with browser DevTools (Network, Performance, Sources)",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["devtools", "debugging", "network", "performance"],
+  "type": "readonly",
+  "hints": [
+    "Pick the panel from the symptom: wrong data or failed request is Network, wrong behaviour is Sources, slow or janky is Performance.",
+    "In Sources use breakpoints, conditional and logpoints rather than console.log everywhere, and check the call stack and scope.",
+    "Reproduce first, change one thing at a time, and measure before and after."
+  ],
+  "followUps": [
+    "How do you find out why a React component re-renders too often?",
+    "What do the Core Web Vitals LCP, INP and CLS measure and how do you see them in DevTools?",
+    "How do you debug an issue that only happens on a slow phone or on a flaky network?",
+    "How would you debug a memory leak with DevTools?"
+  ]
+}

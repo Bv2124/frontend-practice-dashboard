@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Specificity quiz</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Specificity quiz</h1>
+
+      <h2>Part 1: predict the colour</h2>
+      <ol class="cases">
+        <li><p id="c1" class="case warn">Case 1: id against two classes</p></li>
+        <li><p class="case c2">Case 2: same specificity, order matters</p></li>
+        <li><p id="c3" class="case" style="color: orange">Case 3: inline style against an id</p></li>
+        <li><div class="box"><p class="case c4">Case 4: descendant against a lone class</p></div></li>
+        <li><p id="c5" class="case c5">Case 5: !important against an id</p></li>
+        <li><div class="box2"><p class="case c6">Case 6: :where() against a plain class</p></div></li>
+        <li><div class="box3"><em class="case c7">Case 7: inherited against an element selector</em></div></li>
+      </ol>
+
+      <h2>Part 2: fix the losers</h2>
+      <aside id="sidebar" class="panel">
+        <a class="link promo" href="#">F1: this promo link should be green</a>
+      </aside>
+
+      <div class="container panel">
+        <button class="btn btn-primary" type="button">F2: blue primary button</button>
+      </div>
+
+      <div class="panel">
+        <p class="f3" style="color: red">F3: this text should be green</p>
+      </div>
+    </main>
+  </body>
+</html>

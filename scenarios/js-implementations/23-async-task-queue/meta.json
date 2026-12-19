@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-23-async-task-queue",
+  "category": "js-implementations",
+  "title": "Async task queue",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["promises", "queue", "concurrency", "classes"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`add(task)` returns a new promise. Store `{ task, resolve, reject }` in an array and call `#next()`.",
+    "`#next()` starts jobs while `running < concurrency` and the array is not empty.",
+    "When a job settles (use `finally`), decrement `running`, then call `#next()` again so the next job starts.",
+    "For `onIdle()` return a promise that resolves when `running === 0` and nothing is waiting. Keep a list of resolvers."
+  ],
+  "followUps": [
+    "How would you add priorities, or pause and resume?",
+    "Compare this to the promise pool: which one fits a stream of tasks that arrive over time?",
+    "How would you add a per task timeout and retry?"
+  ]
+}

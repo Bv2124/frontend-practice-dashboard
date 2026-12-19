@@ -1,0 +1,22 @@
+{
+  "id": "performance-07-profiler-measurement",
+  "category": "performance",
+  "title": "Profiler measurement",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["Profiler", "measurement", "React.memo", "useMemo"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`<Profiler id=\"Sidebar\" onRender={fn}>` measures everything below it. `onRender(id, phase, actualDuration, baseDuration, startTime, commitTime)` runs after every commit of that subtree.",
+    "Do not call `setState` inside `onRender` (it can cause an endless loop). Push each record into a `useRef` array and show it later, for example from a \"Show report\" button.",
+    "Measure BEFORE you optimise: type a few letters, press Show report, note the numbers. Then fix the slowest part and measure again.",
+    "Two findings are hidden in the app: `Sidebar` re-renders for no reason (`React.memo`) and `Results` recomputes `expensiveStats` on every keystroke (`useMemo`)."
+  ],
+  "followUps": [
+    "What is the difference between `actualDuration` and `baseDuration`?",
+    "How do you use the React DevTools Profiler (flamegraph, ranked chart, why did this render)?",
+    "Why is the Profiler disabled in production builds, and how do you measure production performance?",
+    "What else would you measure for a slow interaction: the browser Performance panel, INP, long tasks?"
+  ]
+}

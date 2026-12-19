@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-04-first-non-repeating-character",
+  "category": "dsa-for-frontend",
+  "title": "First non-repeating character",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "strings",
+    "hash-map",
+    "frequency"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You need to know how many times each character appears before you can decide.",
+    "Two passes: pass 1 counts every character, pass 2 finds the first one with count 1.",
+    "A Map keeps insertion order, but the second pass over the original string is simpler and clearly correct."
+  ],
+  "followUps": [
+    "Can you do it in one pass? What data structure would help?",
+    "How would the solution change for a stream of characters where you must answer after each one?",
+    "Return the index instead of the character: what changes?",
+    "What if the input is only lower case letters (array of 26)?"
+  ]
+}

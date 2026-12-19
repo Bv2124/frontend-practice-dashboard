@@ -1,0 +1,20 @@
+{
+  "id": "behavioural-and-projects-14-how-do-you-learn-new-tech",
+  "category": "behavioural-and-projects",
+  "title": "How do you learn new tech",
+  "difficulty": "easy",
+  "timeMinutes": 8,
+  "tags": ["learning", "growth", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Describe a method with steps, not 'I watch tutorials'.",
+    "Prove it with one concrete technology you learned fast and then used in production.",
+    "Show judgement: how do you decide what is worth learning, and what you skip?"
+  ],
+  "followUps": [
+    "What is the last thing you learned and how did you apply it at work?",
+    "How do you decide whether to adopt a new library in a team project?",
+    "How do you keep up without burning out on every new framework?"
+  ]
+}

@@ -1,0 +1,27 @@
+body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #1f2937; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+h1 { margin: 0 0 16px; }
+.layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filters input, .filters select { padding: 8px 10px; font-size: 15px; border: 1px solid #ccd; border-radius: 8px; background: #fff; }
+.filters input[type="search"] { flex: 1; min-width: 180px; }
+.filters input[type="number"] { width: 110px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 6px; }
+.card h2 { font-size: 16px; margin: 0; }
+.card p { margin: 0; color: #556; font-size: 14px; flex: 1; }
+.badge { font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; align-self: flex-start; }
+.price { font-weight: 700; }
+button { padding: 8px 14px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; font-size: 14px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { background: none; color: #dc2626; padding: 4px 8px; }
+button.small { padding: 2px 9px; }
+aside { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); position: sticky; top: 16px; }
+aside h2 { margin-top: 0; }
+aside ul { list-style: none; padding: 0; margin: 0 0 12px; }
+aside li { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid #eee; }
+.qty { display: flex; align-items: center; gap: 8px; }
+.total { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; }
+.muted { color: #667; }
+.error { color: #b91c1c; background: #fee2e2; padding: 8px 10px; border-radius: 8px; }

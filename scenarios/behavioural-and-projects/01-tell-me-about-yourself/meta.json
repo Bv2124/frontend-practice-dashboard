@@ -1,0 +1,19 @@
+{
+  "id": "behavioural-and-projects-01-tell-me-about-yourself",
+  "category": "behavioural-and-projects",
+  "title": "Tell me about yourself",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": ["intro", "communication", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Aim for 60 to 90 seconds. Present, then past, then future.",
+    "Pick two or three facts that match THIS job. Skip your life story."
+  ],
+  "followUps": [
+    "Can you go deeper on the most recent project you mentioned?",
+    "What is the one thing you are proudest of?",
+    "Why this company and this role?"
+  ]
+}

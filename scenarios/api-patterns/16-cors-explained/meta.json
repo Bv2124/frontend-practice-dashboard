@@ -1,0 +1,19 @@
+{
+  "id": "api-patterns-16-cors-explained",
+  "category": "api-patterns",
+  "title": "CORS explained",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["cors", "security", "http", "browser"],
+  "type": "readonly",
+  "hints": [
+    "Start with the same-origin policy: scheme + host + port must all match. CORS is the browser's controlled exception to that rule.",
+    "CORS is enforced by the BROWSER and configured on the SERVER with response headers. The server never blocks the request because of CORS, the browser hides the response."
+  ],
+  "followUps": [
+    "Why does a request from curl or Postman work but the same call from the browser fails?",
+    "What is a preflight request and which requests trigger it?",
+    "Why can you not use `Access-Control-Allow-Origin: *` together with cookies?",
+    "How do you avoid CORS in development (proxy) and in production (same origin or API gateway)?"
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holy grail layout</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!--
+      WHAT: a page with header, footer, left nav, main content and right aside.
+      WHY: the layout shows semantic landmarks plus a source order that differs from the visual order.
+      HOW: styles.css gives every landmark a grid-area name and draws the page with grid-template-areas.
+      EDGE CASES: little content (footer must stay at the bottom), mobile (single column).
+    -->
+    <!-- STEP 1: each landmark is a direct child of body, so each is a grid item. -->
+    <header class="site-header">
+      <strong>Holy grail</strong> header
+    </header>
+
+    <!-- INTERVIEW TIP: main is FIRST in the source: it is the most important content. -->
+    <main class="site-main">
+      <h1>Main content</h1>
+      <p>
+        This area takes all the width left between the two sidebars. Resize the window
+        to 700px or less to see the one column version.
+      </p>
+      <p>Add more text here and the footer still stays at the bottom of the screen.</p>
+    </main>
+
+    <nav class="site-nav" aria-label="Sections">
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Articles</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <aside class="site-aside">
+      <h2>Aside</h2>
+      <p>Related links, ads or a short bio.</p>
+    </aside>
+
+    <footer class="site-footer">Footer &copy; 2026</footer>
+  </body>
+</html>

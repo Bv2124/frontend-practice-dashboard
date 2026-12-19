@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-25-lifting-state-up",
+  "category": "react-concepts",
+  "title": "Lifting state up",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["state", "lifting-state", "controlled-components", "derived-state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Two components that must stay in sync cannot each own the data. Move the state to their closest common parent.",
+    "Store ONE source of truth: the last typed text and which scale it was typed in. Do not store both temperatures.",
+    "Derive the other value during render with the helper `convert(value, from, to)`. Derived data should not be state.",
+    "`TemperatureInput` becomes a controlled component: it gets `value` and `onChange` as props and has no `useState`."
+  ],
+  "followUps": [
+    "When is lifting state up not enough, and what do you reach for next (Context, a store)?",
+    "Why is storing both Celsius and Fahrenheit in state a bug magnet?",
+    "How do you decide where the state should live?",
+    "What is the difference between a controlled and an uncontrolled component?"
+  ]
+}

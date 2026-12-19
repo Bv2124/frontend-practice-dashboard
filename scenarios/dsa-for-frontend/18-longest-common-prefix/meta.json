@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-18-longest-common-prefix",
+  "category": "dsa-for-frontend",
+  "title": "Longest common prefix",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "strings",
+    "arrays",
+    "vertical-scan"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The prefix can never be longer than the shortest string.",
+    "Vertical scan: compare the character at index 0 of every string, then index 1, and so on. Stop at the first mismatch.",
+    "Horizontal alternative: take the first string as the prefix and shorten it until every other string starts with it."
+  ],
+  "followUps": [
+    "How would you solve it with sorting? (compare only the first and the last string)",
+    "How does a Trie help when you have many queries?",
+    "What is the complexity in terms of the total number of characters?",
+    "How would you find the longest common SUFFIX?"
+  ]
+}

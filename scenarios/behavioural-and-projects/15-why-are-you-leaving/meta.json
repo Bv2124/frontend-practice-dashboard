@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-15-why-are-you-leaving",
+  "category": "behavioural-and-projects",
+  "title": "Why are you leaving",
+  "difficulty": "medium",
+  "timeMinutes": 8,
+  "tags": ["motivation", "communication", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Move toward something, do not run from something. Lead with what you want next.",
+    "Never criticise your current manager, team or company, even if it is true.",
+    "Make the reason match this role so the answer doubles as 'why us'."
+  ],
+  "followUps": [
+    "Have you raised this with your current manager, and what happened?",
+    "What would have made you stay?",
+    "How do we know you will not leave us for the same reason?",
+    "You have changed jobs often. Why?"
+  ]
+}

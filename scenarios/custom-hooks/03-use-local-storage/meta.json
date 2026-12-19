@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-03-use-local-storage",
+  "category": "custom-hooks",
+  "title": "useLocalStorage",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["custom hooks", "localStorage", "useEffect", "useState"],
+  "type": "react",
+  "entry": "useLocalStorage.js",
+  "hints": [
+    "Initialise state lazily: `useState(() => readFromStorage(key, initialValue))`. Parse with `JSON.parse` inside `try/catch`, because storage can be empty, corrupt or blocked.",
+    "Write to storage in the setter (`localStorage.setItem(key, JSON.stringify(value))`), also inside `try/catch`.",
+    "Support updater functions like `useState`: if `typeof next === \"function\"`, call it with the previous value.",
+    "To keep other tabs (and other components using the same key) in sync, listen to the `storage` event (other tabs) and dispatch your own custom event (same tab). Remove both listeners in the effect cleanup."
+  ],
+  "followUps": [
+    "Why does the `storage` event not fire in the tab that made the change?",
+    "How would you avoid a hydration mismatch in Next.js (server has no localStorage)?",
+    "What are the size and security limits of localStorage, and what must you never store there?",
+    "How would you add an expiry time to stored values?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-16-majority-element",
+  "category": "dsa-for-frontend",
+  "title": "Majority element",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "arrays",
+    "hash-map",
+    "boyer-moore"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The majority element appears MORE than n / 2 times. Counting with a Map works in O(n) time and O(n) space.",
+    "Sorting also works: the middle element of the sorted array is always the majority. That costs O(n log n).",
+    "Boyer-Moore voting: keep a candidate and a count. Same value: count++, different value: count--. When count hits 0, pick the next value as the new candidate."
+  ],
+  "followUps": [
+    "Why does Boyer-Moore voting work? What does the count represent?",
+    "When do you need the second verification pass?",
+    "How would you find all elements that appear more than n / 3 times?",
+    "How would you solve it if the data is a stream and you cannot store it?"
+  ]
+}

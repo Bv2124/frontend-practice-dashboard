@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-09-merge-two-unsorted-arrays-and-sort",
+  "category": "dsa-for-frontend",
+  "title": "Merge two unsorted arrays and sort",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "arrays",
+    "sorting",
+    "comparator"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Concatenate first (spread or `concat`), then sort the combined array.",
+    "The default `Array.prototype.sort()` compares items as STRINGS. `[10, 9, 1]` becomes `[1, 10, 9]`.",
+    "Pass a comparator `(x, y) => x - y` for numbers. Sort a copy so you do not mutate the inputs."
+  ],
+  "followUps": [
+    "Why does `[10, 9, 1].sort()` give `[1, 10, 9]`?",
+    "What sorting algorithm does V8 use for `Array.prototype.sort` and is it stable?",
+    "How would you also remove duplicates from the merged result?",
+    "When is it better to sort both arrays and then merge them with two pointers?"
+  ]
+}

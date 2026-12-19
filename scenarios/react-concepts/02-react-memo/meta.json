@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-02-react-memo",
+  "category": "react-concepts",
+  "title": "React.memo",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["memo", "rendering", "performance", "props"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`memo(Component)` makes React skip re-rendering when every prop is equal (`Object.is`) to the previous render.",
+    "Strings and numbers are compared by value, so `name=\"Ada\"` is stable. Objects, arrays and functions created inline are **new every render**.",
+    "After wrapping `Badge` in `memo`, the inline `style={{ color: \"teal\" }}` still breaks it. Hoist the object to module level, or create it with `useMemo`."
+  ],
+  "followUps": [
+    "What does React.memo compare, and how can you pass your own comparison function?",
+    "Why does passing `children` (JSX) to a memoized component break the memo?",
+    "When is React.memo not worth it?",
+    "Does memo stop a component re-rendering when its own state or context changes?"
+  ]
+}

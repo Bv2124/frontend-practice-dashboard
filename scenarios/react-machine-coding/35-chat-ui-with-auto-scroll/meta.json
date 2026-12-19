@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-35-chat-ui-with-auto-scroll",
+  "category": "react-machine-coding",
+  "title": "Chat UI with auto scroll",
+  "difficulty": "medium",
+  "timeMinutes": 40,
+  "tags": ["useRef", "useEffect", "async", "forms", "scroll"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Messages live in state as `{ id, role, text, status }`. Sending appends your message first (optimistic), then awaits `sendMessage` from `fakeApi.js` and appends the reply.",
+    "Put a `ref` on the scrollable list. In a `useEffect` that depends on `messages`, set `el.scrollTop = el.scrollHeight`.",
+    "Do not yank users who scrolled up to read history: remember in a ref whether they were near the bottom (`onScroll`) and only auto scroll then, or when the last message is your own.",
+    "Wrap the call in try/catch. On failure mark your message `failed` and show a Retry button that calls the same send function."
+  ],
+  "followUps": [
+    "How would you show a \"New messages\" button when the user is scrolled up?",
+    "How would you load older messages when scrolling to the top without the scroll position jumping?",
+    "How would you virtualize a chat with 50,000 messages?",
+    "How would you replace the fake API with a WebSocket?"
+  ]
+}

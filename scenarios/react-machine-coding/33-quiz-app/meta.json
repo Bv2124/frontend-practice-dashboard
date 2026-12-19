@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-33-quiz-app",
+  "category": "react-machine-coding",
+  "title": "Quiz app",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["state", "derived-state", "forms", "lists"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State: the current question index and an `answers` array (the chosen option index per question, `null` when unanswered). The score is derived from `answers`.",
+    "Do not store `score` in state. Compute it with `answers.reduce(...)` by comparing each answer with `question.correct`.",
+    "When updating one answer use `answers.map((a, i) => i === current ? choice : a)`. Never assign into the array.",
+    "`finished` can be derived too: it is simply `current === questions.length`. Restart resets `current` and `answers`."
+  ],
+  "followUps": [
+    "How would you add a 20 second timer per question?",
+    "How would you load questions from an API and handle loading and error states?",
+    "How would you shuffle the options without breaking the correct answer index?",
+    "How would you move this state into useReducer?"
+  ]
+}

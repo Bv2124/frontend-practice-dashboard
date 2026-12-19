@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-20-fizzbuzz",
+  "category": "dsa-for-frontend",
+  "title": "FizzBuzz",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "loops",
+    "conditionals",
+    "modulo"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Use the remainder operator: `i % 3 === 0` means i is divisible by 3.",
+    "Check the combined case first. A number divisible by both 3 and 5 is divisible by 15.",
+    "Alternative without a long if chain: start with an empty string, add 'Fizz' for 3, add 'Buzz' for 5, and use the number if the string is still empty."
+  ],
+  "followUps": [
+    "How would you make the rules configurable, for example [[3, 'Fizz'], [5, 'Buzz'], [7, 'Bazz']]?",
+    "How would you avoid the modulo operator?",
+    "Why does the order of the if checks matter?",
+    "How would you write it as a generator for very large n?"
+  ]
+}

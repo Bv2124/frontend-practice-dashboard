@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-21-fibonacci-without-recursion",
+  "category": "dsa-for-frontend",
+  "title": "Fibonacci without recursion",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["fibonacci", "loops", "dynamic-programming", "complexity"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You only ever need the last TWO numbers to build the next one. Do not store the whole list.",
+    "Keep two variables, `prev` and `curr`, and move them forward in a loop: `[prev, curr] = [curr, prev + curr]`.",
+    "Start with `prev = 0` and `curr = 1`. After `n` steps, `prev` is F(n). Handle n = 0 and invalid input (negative, decimal) separately."
+  ],
+  "followUps": [
+    "Why is the naive recursive version O(2^n), and how does memoization fix it?",
+    "What happens to your function for n = 100? How would you fix it?",
+    "Can you compute F(n) in O(log n)? (matrix exponentiation or fast doubling)",
+    "How would you return the first n Fibonacci numbers as an array?"
+  ]
+}

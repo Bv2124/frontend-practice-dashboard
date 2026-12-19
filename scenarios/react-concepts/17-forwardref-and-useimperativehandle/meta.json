@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-17-forwardref-and-useimperativehandle",
+  "category": "react-concepts",
+  "title": "forwardRef and useImperativeHandle",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["refs", "forwardRef", "hooks"],
+  "type": "react",
+  "entry": "FancyInput.js",
+  "hints": [
+    "Function components cannot receive a `ref` as a normal prop in React 18. Wrap the component in `forwardRef((props, ref) => ...)`.",
+    "Keep a private `useRef` for the real `<input>` element. The parent should NOT get that element, only a small API.",
+    "`useImperativeHandle(ref, () => ({ focus, clear, shake }), [])` decides exactly what the parent sees on `ref.current`.",
+    "In `App`, create `const fancy = useRef(null)` and call `fancy.current.focus()` from a button handler."
+  ],
+  "followUps": [
+    "Why is a ref callback or `useImperativeHandle` often better than exposing the raw DOM node?",
+    "How does React 19 change forwardRef (ref as a normal prop)?",
+    "When should you avoid imperative handles and use props and state instead?",
+    "What does the dependency array of useImperativeHandle control?"
+  ]
+}

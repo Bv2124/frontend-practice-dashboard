@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-06-two-sum",
+  "category": "dsa-for-frontend",
+  "title": "Two Sum",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": [
+    "arrays",
+    "hash-map",
+    "complement"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Brute force: check every pair with two loops. That is O(n squared).",
+    "For each number `x`, the partner you need is `target - x` (the complement).",
+    "Walk the array once and store every number you have seen in a Map (value to index). Before storing the current number, check if its complement is already in the Map."
+  ],
+  "followUps": [
+    "What if the array is sorted? Can you do it with O(1) extra space? (two pointers)",
+    "How would you return ALL pairs that add up to the target without duplicates?",
+    "How does Three Sum build on this idea?",
+    "What is the space trade off of the hash map solution versus the brute force one?"
+  ]
+}

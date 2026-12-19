@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-12-promise-all-vs-allsettled-vs-race-vs-any",
+  "category": "js-output-questions",
+  "title": "Promise.all vs allSettled vs race vs any",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "promises",
+    "async",
+    "error-handling"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. all: slow,fast,3\n2. all rejects: bad\n3. allSettled: fulfilled:fine | rejected:nope\n4. race value: fast\n5. race rejects: failed first\n6. any: winner\n7. AggregateError f1,f2",
+  "hints": [
+    "`all` keeps input order, not finishing order.",
+    "`race` takes the first one to settle, even if it rejects.",
+    "`any` ignores rejections until one succeeds; if all fail you get an `AggregateError`."
+  ],
+  "followUps": [
+    "How would you build a timeout with `Promise.race`?",
+    "Implement `Promise.all` yourself.",
+    "What happens to the slower promises after `race` settles?"
+  ]
+}

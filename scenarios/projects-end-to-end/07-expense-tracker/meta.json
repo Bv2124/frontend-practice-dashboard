@@ -1,0 +1,22 @@
+{
+  "id": "projects-end-to-end-07-expense-tracker",
+  "category": "projects-end-to-end",
+  "title": "Expense tracker with charts",
+  "difficulty": "hard",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "svg", "charts", "forms", "fullstack"],
+  "type": "project",
+  "projectDir": "07-expense-tracker",
+  "hints": [
+    "Store money as integer cents (`Math.round(amount * 100)`), never as floats. Convert only at the edges.",
+    "Put the maths (`summarize`, `monthlyTotals`) in pure functions and let the API return ready-to-draw numbers.",
+    "A bar chart in SVG: pick a `viewBox`, scale each value with `(value / max) * plotHeight`, and remember SVG y grows downward.",
+    "A donut without a library: circles with `r = 15.9155` have circumference 100, so each slice is `stroke-dasharray=\"percent rest\"`."
+  ],
+  "followUps": [
+    "How would you make the charts interactive (tooltips, click to filter)?",
+    "When would you switch from hand-rolled SVG to a chart library?",
+    "How would you support several currencies?",
+    "How would you add a monthly budget with a warning when it is exceeded?"
+  ]
+}

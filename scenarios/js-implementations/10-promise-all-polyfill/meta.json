@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-10-promise-all-polyfill",
+  "category": "js-implementations",
+  "title": "Promise.all polyfill",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["promises", "Promise.all", "async", "polyfill"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Return `new Promise((resolve, reject) => ...)`. Turn every input into a promise with `Promise.resolve(item)` so plain values and thenables work too.",
+    "Store each result at its own `index` (not with `push`), because promises finish in any order. Count how many are still pending.",
+    "Reject as soon as one input rejects (pass `reject` as the second argument of `.then`). Resolve with the results when the counter reaches 0. An empty input must resolve with `[]`."
+  ],
+  "followUps": [
+    "How is `Promise.all` different from `Promise.allSettled`, `Promise.race` and `Promise.any`?",
+    "If one promise rejects, do the other promises stop running? What happens to their results?",
+    "How would you limit concurrency so that only N promises run at once?",
+    "Why must results be stored by index and not pushed?"
+  ]
+}

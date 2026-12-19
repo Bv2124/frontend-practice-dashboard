@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-05-debounced-search-with-api",
+  "category": "react-machine-coding",
+  "title": "Debounced search with API",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "debounce", "fetch", "custom-hooks"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Debouncing means: wait until the user **stops typing** for N ms, then act. The input must still update instantly, so keep two values: `query` (instant) and `debouncedQuery` (delayed).",
+    "Write a `useDebounce(value, delay)` hook: `useEffect` starts a `setTimeout` that copies `value` into state, and the cleanup calls `clearTimeout`. The cleanup is what makes it a debounce.",
+    "Run the search in a second effect that depends on `debouncedQuery`, not on `query`. Use an `ignore` flag in its cleanup so a late, old response is dropped.",
+    "An empty (or spaces only) query should reset to the idle state and must not call the API."
+  ],
+  "followUps": [
+    "What is the difference between debounce and throttle, and when would you use each?",
+    "How would you cancel the in flight request with AbortController?",
+    "Why is a debounce written with useEffect cleanup and not with a plain setTimeout in the handler?",
+    "How would you cache results so repeating a query does not hit the API again?"
+  ]
+}

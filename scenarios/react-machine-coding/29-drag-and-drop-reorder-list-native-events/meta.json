@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-29-drag-and-drop-reorder-list-native-events",
+  "category": "react-machine-coding",
+  "title": "Drag-and-drop reorder list (native events)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["events", "state", "drag-and-drop", "accessibility"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Make each `<li>` `draggable`. Track which item is being dragged in state (`dragId`) from `onDragStart`.",
+    "The browser only allows a drop if `onDragOver` calls `event.preventDefault()`. Without it `onDrop` never fires.",
+    "Write a pure helper `moveItem(list, from, to)`: copy the array, `splice` the item out, `splice` it back in at the new index. Never mutate state.",
+    "Do not forget keyboard users: add Move up / Move down buttons that reuse the same helper."
+  ],
+  "followUps": [
+    "Why must you call preventDefault in onDragOver?",
+    "How would you support touch devices, where native drag events do not fire?",
+    "How would you animate the items moving to their new position?",
+    "When would you reach for a library such as dnd-kit instead of native events?"
+  ]
+}

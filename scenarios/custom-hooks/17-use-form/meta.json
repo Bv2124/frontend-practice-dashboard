@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-17-use-form",
+  "category": "custom-hooks",
+  "title": "useForm",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["custom hooks", "forms", "validation", "useState", "controlled inputs"],
+  "type": "react",
+  "entry": "useForm.js",
+  "hints": [
+    "Keep three pieces of state: `values` (object), `touched` (object of booleans) and `isSubmitting`. `errors` can be **derived** by calling `validate(values)` on every render, so it is never out of date.",
+    "One generic `handleChange` serves all inputs: read `name`, `type`, `value` and `checked` from `event.target`, then `setValues(v => ({ ...v, [name]: type === 'checkbox' ? checked : value }))`.",
+    "`handleBlur` marks the field as touched, so errors are only shown after the user has left the field (or tried to submit).",
+    "`handleSubmit` calls `event.preventDefault()`, marks ALL fields touched, returns early if there are errors, otherwise sets `isSubmitting`, awaits `onSubmit(values)` in `try/finally` and resets the flag."
+  ],
+  "followUps": [
+    "Controlled inputs re-render the whole form on each keystroke. How does react-hook-form avoid that?",
+    "How would you support async validation (e.g. 'is this username taken?') with debouncing?",
+    "How would you add schema validation with zod while keeping the hook generic?",
+    "How do you handle nested values like `address.city` or arrays of fields?"
+  ]
+}

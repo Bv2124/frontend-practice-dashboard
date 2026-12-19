@@ -1,0 +1,1906 @@
+{
+ "react-machine-coding": [
+  {
+   "n": "01",
+   "title": "Counter with step and reset",
+   "type": "react"
+  },
+  {
+   "n": "02",
+   "title": "Todo app (local state)",
+   "type": "react"
+  },
+  {
+   "n": "03",
+   "title": "Todo app with API (loading, error, empty states)",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "Search and filter a list",
+   "type": "react"
+  },
+  {
+   "n": "05",
+   "title": "Debounced search with API",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "Autocomplete with request cancellation",
+   "type": "react"
+  },
+  {
+   "n": "07",
+   "title": "Client-side pagination",
+   "type": "react"
+  },
+  {
+   "n": "08",
+   "title": "Server-side pagination",
+   "type": "react"
+  },
+  {
+   "n": "09",
+   "title": "Infinite scroll with IntersectionObserver",
+   "type": "react"
+  },
+  {
+   "n": "10",
+   "title": "Accordion (single and multi open)",
+   "type": "react"
+  },
+  {
+   "n": "11",
+   "title": "Tabs",
+   "type": "react"
+  },
+  {
+   "n": "12",
+   "title": "Modal (portal, Esc to close, focus)",
+   "type": "react"
+  },
+  {
+   "n": "13",
+   "title": "Star rating with hover",
+   "type": "react"
+  },
+  {
+   "n": "14",
+   "title": "Theme toggle with Context and localStorage",
+   "type": "react"
+  },
+  {
+   "n": "15",
+   "title": "Form with validation",
+   "type": "react"
+  },
+  {
+   "n": "16",
+   "title": "Multi-step form wizard",
+   "type": "react"
+  },
+  {
+   "n": "17",
+   "title": "OTP input",
+   "type": "react"
+  },
+  {
+   "n": "18",
+   "title": "Shopping cart with useReducer",
+   "type": "react"
+  },
+  {
+   "n": "19",
+   "title": "Product list with sort, filter and cart",
+   "type": "react"
+  },
+  {
+   "n": "20",
+   "title": "Stopwatch",
+   "type": "react"
+  },
+  {
+   "n": "21",
+   "title": "Countdown timer",
+   "type": "react"
+  },
+  {
+   "n": "22",
+   "title": "Image carousel",
+   "type": "react"
+  },
+  {
+   "n": "23",
+   "title": "Nested comments (recursion)",
+   "type": "react"
+  },
+  {
+   "n": "24",
+   "title": "File explorer tree",
+   "type": "react"
+  },
+  {
+   "n": "25",
+   "title": "Tic-tac-toe",
+   "type": "react"
+  },
+  {
+   "n": "26",
+   "title": "Progress bar and stepper",
+   "type": "react"
+  },
+  {
+   "n": "27",
+   "title": "Like button with optimistic update",
+   "type": "react"
+  },
+  {
+   "n": "28",
+   "title": "Data table with sort, filter and pagination",
+   "type": "react"
+  },
+  {
+   "n": "29",
+   "title": "Drag-and-drop reorder list (native events)",
+   "type": "react"
+  },
+  {
+   "n": "30",
+   "title": "Toast notifications system",
+   "type": "react"
+  },
+  {
+   "n": "31",
+   "title": "Multi-select dropdown with chips",
+   "type": "react"
+  },
+  {
+   "n": "32",
+   "title": "Password strength meter with show/hide",
+   "type": "react"
+  },
+  {
+   "n": "33",
+   "title": "Quiz app",
+   "type": "react"
+  },
+  {
+   "n": "34",
+   "title": "Basic kanban board",
+   "type": "react"
+  },
+  {
+   "n": "35",
+   "title": "Chat UI with auto scroll",
+   "type": "react"
+  },
+  {
+   "n": "36",
+   "title": "Countries list with select filter by capital (REST Countries API, TypeScript)",
+   "type": "react-ts"
+  },
+  {
+   "n": "37",
+   "title": "Copy to clipboard with feedback",
+   "type": "react"
+  },
+  {
+   "n": "38",
+   "title": "Textarea character counter",
+   "type": "react"
+  },
+  {
+   "n": "39",
+   "title": "Todo with localStorage persistence",
+   "type": "react"
+  },
+  {
+   "n": "40",
+   "title": "Dynamic form fields (add and remove rows)",
+   "type": "react"
+  },
+  {
+   "n": "41",
+   "title": "Expense tracker",
+   "type": "react"
+  }
+ ],
+ "custom-hooks": [
+  {
+   "n": "01",
+   "title": "useToggle",
+   "type": "react"
+  },
+  {
+   "n": "02",
+   "title": "useCounter",
+   "type": "react"
+  },
+  {
+   "n": "03",
+   "title": "useLocalStorage",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "useDebounce",
+   "type": "react"
+  },
+  {
+   "n": "05",
+   "title": "useThrottle",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "useFetch (loading, error, abort)",
+   "type": "react"
+  },
+  {
+   "n": "07",
+   "title": "usePrevious",
+   "type": "react"
+  },
+  {
+   "n": "08",
+   "title": "useOnClickOutside",
+   "type": "react"
+  },
+  {
+   "n": "09",
+   "title": "useWindowSize",
+   "type": "react"
+  },
+  {
+   "n": "10",
+   "title": "useInterval",
+   "type": "react"
+  },
+  {
+   "n": "11",
+   "title": "useTimeout",
+   "type": "react"
+  },
+  {
+   "n": "12",
+   "title": "useMediaQuery",
+   "type": "react"
+  },
+  {
+   "n": "13",
+   "title": "useAsync",
+   "type": "react"
+  },
+  {
+   "n": "14",
+   "title": "useIntersectionObserver",
+   "type": "react"
+  },
+  {
+   "n": "15",
+   "title": "useOnlineStatus",
+   "type": "react"
+  },
+  {
+   "n": "16",
+   "title": "useCopyToClipboard",
+   "type": "react"
+  },
+  {
+   "n": "17",
+   "title": "useForm",
+   "type": "react"
+  },
+  {
+   "n": "18",
+   "title": "usePagination",
+   "type": "react"
+  }
+ ],
+ "react-concepts": [
+  {
+   "n": "01",
+   "title": "Parent re-render causes child re-render",
+   "type": "react"
+  },
+  {
+   "n": "02",
+   "title": "React.memo",
+   "type": "react"
+  },
+  {
+   "n": "03",
+   "title": "useCallback with a memoized child",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "useMemo for an expensive calculation",
+   "type": "react"
+  },
+  {
+   "n": "05",
+   "title": "Index as key bug",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "Stale closure in setInterval",
+   "type": "react"
+  },
+  {
+   "n": "07",
+   "title": "Functional setState",
+   "type": "react"
+  },
+  {
+   "n": "08",
+   "title": "Automatic batching and flushSync",
+   "type": "react"
+  },
+  {
+   "n": "09",
+   "title": "Effect cleanup",
+   "type": "react"
+  },
+  {
+   "n": "10",
+   "title": "Missing dependency causing an infinite loop",
+   "type": "react"
+  },
+  {
+   "n": "11",
+   "title": "StrictMode double effect",
+   "type": "react"
+  },
+  {
+   "n": "12",
+   "title": "useRef vs useState",
+   "type": "react"
+  },
+  {
+   "n": "13",
+   "title": "useLayoutEffect vs useEffect",
+   "type": "react"
+  },
+  {
+   "n": "14",
+   "title": "Controlled vs uncontrolled inputs",
+   "type": "react"
+  },
+  {
+   "n": "15",
+   "title": "Context re-render problem and splitting contexts",
+   "type": "react"
+  },
+  {
+   "n": "16",
+   "title": "useReducer",
+   "type": "react"
+  },
+  {
+   "n": "17",
+   "title": "forwardRef and useImperativeHandle",
+   "type": "react"
+  },
+  {
+   "n": "18",
+   "title": "Portals",
+   "type": "react"
+  },
+  {
+   "n": "19",
+   "title": "Error boundary (class and react-error-boundary)",
+   "type": "react"
+  },
+  {
+   "n": "20",
+   "title": "lazy and Suspense",
+   "type": "react"
+  },
+  {
+   "n": "21",
+   "title": "HOC (withAuth, withLoading) as the decorator equivalent",
+   "type": "react"
+  },
+  {
+   "n": "22",
+   "title": "Render props",
+   "type": "react"
+  },
+  {
+   "n": "23",
+   "title": "Compound components",
+   "type": "react"
+  },
+  {
+   "n": "24",
+   "title": "Composition with children",
+   "type": "react"
+  },
+  {
+   "n": "25",
+   "title": "Lifting state up",
+   "type": "react"
+  },
+  {
+   "n": "26",
+   "title": "Prop drilling vs Context",
+   "type": "react"
+  },
+  {
+   "n": "27",
+   "title": "useTransition and useDeferredValue",
+   "type": "react"
+  },
+  {
+   "n": "28",
+   "title": "useId",
+   "type": "react"
+  },
+  {
+   "n": "29",
+   "title": "Race condition in a fetch effect and its fix",
+   "type": "react"
+  },
+  {
+   "n": "30",
+   "title": "Hydration mismatch",
+   "type": "readonly"
+  },
+  {
+   "n": "31",
+   "title": "React 19 use(), useActionState, useOptimistic",
+   "type": "react"
+  },
+  {
+   "n": "32",
+   "title": "React DevTools Profiler walkthrough",
+   "type": "readonly"
+  }
+ ],
+ "nextjs": [
+  {
+   "n": "01",
+   "title": "Route handler CRUD (GET, POST, PUT, DELETE) with in-memory data",
+   "type": "api"
+  },
+  {
+   "n": "02",
+   "title": "Dynamic route handler with params",
+   "type": "api"
+  },
+  {
+   "n": "03",
+   "title": "Validation and correct status codes 400 / 401 / 403 / 404 / 409 / 500",
+   "type": "api"
+  },
+  {
+   "n": "04",
+   "title": "Query params for search and pagination",
+   "type": "api"
+  },
+  {
+   "n": "05",
+   "title": "Middleware auth check as a pure function",
+   "type": "node"
+  },
+  {
+   "n": "06",
+   "title": "Server vs client components with a decision table",
+   "type": "readonly"
+  },
+  {
+   "n": "07",
+   "title": "Data fetching and cache options force-cache, no-store, revalidate",
+   "type": "readonly"
+  },
+  {
+   "n": "08",
+   "title": "ISR with revalidate",
+   "type": "readonly"
+  },
+  {
+   "n": "09",
+   "title": "generateMetadata for SEO",
+   "type": "readonly"
+  },
+  {
+   "n": "10",
+   "title": "loading.js, error.js, not-found.js",
+   "type": "readonly"
+  },
+  {
+   "n": "11",
+   "title": "Streaming with Suspense",
+   "type": "readonly"
+  },
+  {
+   "n": "12",
+   "title": "Server Actions with a form",
+   "type": "readonly"
+  },
+  {
+   "n": "13",
+   "title": "next/image and next/font",
+   "type": "readonly"
+  },
+  {
+   "n": "14",
+   "title": "Env variables and NEXT_PUBLIC_",
+   "type": "readonly"
+  },
+  {
+   "n": "15",
+   "title": "SSR vs SSG vs ISR vs CSR comparison table",
+   "type": "readonly"
+  },
+  {
+   "n": "16",
+   "title": "Protected route pattern",
+   "type": "node"
+  },
+  {
+   "n": "17",
+   "title": "Rate limiting in a handler",
+   "type": "api"
+  },
+  {
+   "n": "18",
+   "title": "CORS headers",
+   "type": "api"
+  },
+  {
+   "n": "19",
+   "title": "Set cookie and read JWT in a handler",
+   "type": "api"
+  },
+  {
+   "n": "20",
+   "title": "App Router folder structure question",
+   "type": "readonly"
+  },
+  {
+   "n": "21",
+   "title": "Pages Router vs App Router",
+   "type": "readonly"
+  },
+  {
+   "n": "22",
+   "title": "Hydration and why mismatch errors happen",
+   "type": "readonly"
+  }
+ ],
+ "js-output-questions": [
+  {
+   "n": "01",
+   "title": "var in a loop with setTimeout",
+   "type": "node"
+  },
+  {
+   "n": "02",
+   "title": "let in a loop (and for...of) with closures",
+   "type": "node"
+  },
+  {
+   "n": "03",
+   "title": "var and function hoisting",
+   "type": "node"
+  },
+  {
+   "n": "04",
+   "title": "TDZ with let and const",
+   "type": "node"
+  },
+  {
+   "n": "05",
+   "title": "Closure counter",
+   "type": "node"
+  },
+  {
+   "n": "06",
+   "title": "this in an object method, arrow function and extracted method",
+   "type": "node"
+  },
+  {
+   "n": "07",
+   "title": "call, apply and bind",
+   "type": "node"
+  },
+  {
+   "n": "08",
+   "title": "Event loop order (sync, microtask, macrotask)",
+   "type": "node"
+  },
+  {
+   "n": "09",
+   "title": "Promise chain order",
+   "type": "node"
+  },
+  {
+   "n": "10",
+   "title": "async / await order",
+   "type": "node"
+  },
+  {
+   "n": "11",
+   "title": "Promise error handling (then / catch / finally)",
+   "type": "node"
+  },
+  {
+   "n": "12",
+   "title": "Promise.all vs allSettled vs race vs any",
+   "type": "node"
+  },
+  {
+   "n": "13",
+   "title": "[] + [], [] + {}, {} + []",
+   "type": "node"
+  },
+  {
+   "n": "14",
+   "title": "== coercion table",
+   "type": "node"
+  },
+  {
+   "n": "15",
+   "title": "typeof null and NaN",
+   "type": "node"
+  },
+  {
+   "n": "16",
+   "title": "0.1 + 0.2",
+   "type": "node"
+  },
+  {
+   "n": "17",
+   "title": "Array mutation vs non-mutation methods",
+   "type": "node"
+  },
+  {
+   "n": "18",
+   "title": "Spread shallow copy trap",
+   "type": "node"
+  },
+  {
+   "n": "19",
+   "title": "Object.freeze is shallow",
+   "type": "node"
+  },
+  {
+   "n": "20",
+   "title": "delete and the in operator",
+   "type": "node"
+  },
+  {
+   "n": "21",
+   "title": "Prototype chain",
+   "type": "node"
+  },
+  {
+   "n": "22",
+   "title": "class vs constructor function",
+   "type": "node"
+  },
+  {
+   "n": "23",
+   "title": "Getters and setters",
+   "type": "node"
+  },
+  {
+   "n": "24",
+   "title": "Destructuring defaults",
+   "type": "node"
+  },
+  {
+   "n": "25",
+   "title": "?. and ?? vs ||",
+   "type": "node"
+  },
+  {
+   "n": "26",
+   "title": "Default sort() is lexicographic",
+   "type": "node"
+  },
+  {
+   "n": "27",
+   "title": "[\"1\",\"2\",\"3\"].map(parseInt)",
+   "type": "node"
+  },
+  {
+   "n": "28",
+   "title": "Array(3) holes",
+   "type": "node"
+  },
+  {
+   "n": "29",
+   "title": "IIFE closure",
+   "type": "node"
+  },
+  {
+   "n": "30",
+   "title": "Currying output",
+   "type": "node"
+  },
+  {
+   "n": "31",
+   "title": "Generators",
+   "type": "node"
+  },
+  {
+   "n": "32",
+   "title": "Symbol",
+   "type": "node"
+  },
+  {
+   "n": "33",
+   "title": "WeakMap",
+   "type": "node"
+  },
+  {
+   "n": "34",
+   "title": "arguments object",
+   "type": "node"
+  },
+  {
+   "n": "35",
+   "title": "new keyword steps",
+   "type": "node"
+  },
+  {
+   "n": "36",
+   "title": "instanceof",
+   "type": "node"
+  },
+  {
+   "n": "37",
+   "title": "Set and Map for dedupe",
+   "type": "node"
+  },
+  {
+   "n": "38",
+   "title": "JSON.stringify quirks",
+   "type": "node"
+  },
+  {
+   "n": "39",
+   "title": "Date gotchas",
+   "type": "node"
+  },
+  {
+   "n": "40",
+   "title": "arr.length = 0",
+   "type": "node"
+  },
+  {
+   "n": "41",
+   "title": "Error thrown inside .then",
+   "type": "node"
+  },
+  {
+   "n": "42",
+   "title": "async function return values",
+   "type": "node"
+  },
+  {
+   "n": "43",
+   "title": "finally return override",
+   "type": "node"
+  },
+  {
+   "n": "44",
+   "title": "Labelled output with setTimeout(0) vs setImmediate vs process.nextTick",
+   "type": "node"
+  }
+ ],
+ "js-implementations": [
+  {
+   "n": "01",
+   "title": "debounce (leading, trailing, cancel)",
+   "type": "node"
+  },
+  {
+   "n": "02",
+   "title": "throttle",
+   "type": "node"
+  },
+  {
+   "n": "03",
+   "title": "curry",
+   "type": "node"
+  },
+  {
+   "n": "04",
+   "title": "compose and pipe",
+   "type": "node"
+  },
+  {
+   "n": "05",
+   "title": "memoize",
+   "type": "node"
+  },
+  {
+   "n": "06",
+   "title": "deepClone (circular safe)",
+   "type": "node"
+  },
+  {
+   "n": "07",
+   "title": "deepEqual",
+   "type": "node"
+  },
+  {
+   "n": "08",
+   "title": "flatten array",
+   "type": "node"
+  },
+  {
+   "n": "09",
+   "title": "flatten object",
+   "type": "node"
+  },
+  {
+   "n": "10",
+   "title": "Promise.all polyfill",
+   "type": "node"
+  },
+  {
+   "n": "11",
+   "title": "Promise.allSettled polyfill",
+   "type": "node"
+  },
+  {
+   "n": "12",
+   "title": "Promise.race polyfill",
+   "type": "node"
+  },
+  {
+   "n": "13",
+   "title": "Custom Promise class (simplified)",
+   "type": "node"
+  },
+  {
+   "n": "14",
+   "title": "bind / call / apply polyfills",
+   "type": "node"
+  },
+  {
+   "n": "15",
+   "title": "map / filter / reduce polyfills",
+   "type": "node"
+  },
+  {
+   "n": "16",
+   "title": "new operator polyfill",
+   "type": "node"
+  },
+  {
+   "n": "17",
+   "title": "instanceof polyfill",
+   "type": "node"
+  },
+  {
+   "n": "18",
+   "title": "EventEmitter",
+   "type": "node"
+  },
+  {
+   "n": "19",
+   "title": "once",
+   "type": "node"
+  },
+  {
+   "n": "20",
+   "title": "retry with exponential backoff",
+   "type": "node"
+  },
+  {
+   "n": "21",
+   "title": "sleep",
+   "type": "node"
+  },
+  {
+   "n": "22",
+   "title": "Promise pool with concurrency limit",
+   "type": "node"
+  },
+  {
+   "n": "23",
+   "title": "Async task queue",
+   "type": "node"
+  },
+  {
+   "n": "24",
+   "title": "LRU cache",
+   "type": "node"
+  },
+  {
+   "n": "25",
+   "title": "groupBy",
+   "type": "node"
+  },
+  {
+   "n": "26",
+   "title": "chunk",
+   "type": "node"
+  },
+  {
+   "n": "27",
+   "title": "unique",
+   "type": "node"
+  },
+  {
+   "n": "28",
+   "title": "sum(1)(2)(3)()",
+   "type": "node"
+  },
+  {
+   "n": "29",
+   "title": "pub / sub",
+   "type": "node"
+  },
+  {
+   "n": "30",
+   "title": "Simple observable",
+   "type": "node"
+  },
+  {
+   "n": "31",
+   "title": "lodash get by path",
+   "type": "node"
+  },
+  {
+   "n": "32",
+   "title": "Series and parallel task runners",
+   "type": "node"
+  },
+  {
+   "n": "33",
+   "title": "Function decorators withLogging, withTiming, withRetry, withCache (the JS equivalent of Python decorators)",
+   "type": "node"
+  },
+  {
+   "n": "34",
+   "title": "Object.create and prototype inheritance",
+   "type": "node"
+  }
+ ],
+ "dsa-for-frontend": [
+  {
+   "n": "01",
+   "title": "Reverse a string",
+   "type": "node"
+  },
+  {
+   "n": "02",
+   "title": "Palindrome",
+   "type": "node"
+  },
+  {
+   "n": "03",
+   "title": "Anagram check",
+   "type": "node"
+  },
+  {
+   "n": "04",
+   "title": "First non-repeating character",
+   "type": "node"
+  },
+  {
+   "n": "05",
+   "title": "Second largest number",
+   "type": "node"
+  },
+  {
+   "n": "06",
+   "title": "Two Sum",
+   "type": "node"
+  },
+  {
+   "n": "07",
+   "title": "Valid parentheses",
+   "type": "node"
+  },
+  {
+   "n": "08",
+   "title": "Merge two sorted arrays",
+   "type": "node"
+  },
+  {
+   "n": "09",
+   "title": "Merge two unsorted arrays and sort",
+   "type": "node"
+  },
+  {
+   "n": "10",
+   "title": "Remove duplicates",
+   "type": "node"
+  },
+  {
+   "n": "11",
+   "title": "Move zeros",
+   "type": "node"
+  },
+  {
+   "n": "12",
+   "title": "Rotate array by k",
+   "type": "node"
+  },
+  {
+   "n": "13",
+   "title": "Kadane max subarray",
+   "type": "node"
+  },
+  {
+   "n": "14",
+   "title": "Max consecutive ones",
+   "type": "node"
+  },
+  {
+   "n": "15",
+   "title": "Missing number",
+   "type": "node"
+  },
+  {
+   "n": "16",
+   "title": "Majority element",
+   "type": "node"
+  },
+  {
+   "n": "17",
+   "title": "Longest substring without repeating characters",
+   "type": "node"
+  },
+  {
+   "n": "18",
+   "title": "Longest common prefix",
+   "type": "node"
+  },
+  {
+   "n": "19",
+   "title": "Group anagrams",
+   "type": "node"
+  },
+  {
+   "n": "20",
+   "title": "FizzBuzz",
+   "type": "node"
+  },
+  {
+   "n": "21",
+   "title": "Fibonacci without recursion",
+   "type": "node"
+  },
+  {
+   "n": "22",
+   "title": "Factorial",
+   "type": "node"
+  },
+  {
+   "n": "23",
+   "title": "Prime check and primes up to N",
+   "type": "node"
+  },
+  {
+   "n": "24",
+   "title": "Count vowels",
+   "type": "node"
+  },
+  {
+   "n": "25",
+   "title": "String compression",
+   "type": "node"
+  },
+  {
+   "n": "26",
+   "title": "Binary search",
+   "type": "node"
+  },
+  {
+   "n": "27",
+   "title": "First occurrence with binary search",
+   "type": "node"
+  },
+  {
+   "n": "28",
+   "title": "Reverse linked list",
+   "type": "node"
+  },
+  {
+   "n": "29",
+   "title": "Detect cycle in a linked list",
+   "type": "node"
+  },
+  {
+   "n": "30",
+   "title": "Flatten nested array",
+   "type": "node"
+  },
+  {
+   "n": "31",
+   "title": "Matrix transpose and rotate",
+   "type": "node"
+  },
+  {
+   "n": "32",
+   "title": "Spiral matrix",
+   "type": "node"
+  },
+  {
+   "n": "33",
+   "title": "Pascal's triangle",
+   "type": "node"
+  },
+  {
+   "n": "34",
+   "title": "Character frequency",
+   "type": "node"
+  },
+  {
+   "n": "35",
+   "title": "Capitalize words",
+   "type": "node"
+  },
+  {
+   "n": "36",
+   "title": "Top K frequent elements",
+   "type": "node"
+  },
+  {
+   "n": "37",
+   "title": "Best time to buy and sell stock",
+   "type": "node"
+  },
+  {
+   "n": "38",
+   "title": "Sort 0s, 1s and 2s",
+   "type": "node"
+  },
+  {
+   "n": "39",
+   "title": "Sum of digits and Armstrong number",
+   "type": "node"
+  },
+  {
+   "n": "40",
+   "title": "Custom comparator sort of objects",
+   "type": "node"
+  }
+ ],
+ "css-html": [
+  {
+   "n": "01",
+   "title": "Center a div (5 ways)",
+   "type": "static"
+  },
+  {
+   "n": "02",
+   "title": "Flex navbar",
+   "type": "static"
+  },
+  {
+   "n": "03",
+   "title": "Responsive card grid with auto-fit minmax",
+   "type": "static"
+  },
+  {
+   "n": "04",
+   "title": "Holy grail layout",
+   "type": "static"
+  },
+  {
+   "n": "05",
+   "title": "Sticky header",
+   "type": "static"
+  },
+  {
+   "n": "06",
+   "title": "Sticky footer",
+   "type": "static"
+  },
+  {
+   "n": "07",
+   "title": "Dark mode with CSS variables",
+   "type": "static"
+  },
+  {
+   "n": "08",
+   "title": "Pure CSS accordion with details",
+   "type": "static"
+  },
+  {
+   "n": "09",
+   "title": "CSS tooltip",
+   "type": "static"
+  },
+  {
+   "n": "10",
+   "title": "Loader spinner",
+   "type": "static"
+  },
+  {
+   "n": "11",
+   "title": "Skeleton shimmer",
+   "type": "static"
+  },
+  {
+   "n": "12",
+   "title": "Responsive hamburger menu",
+   "type": "static"
+  },
+  {
+   "n": "13",
+   "title": "Card hover animation",
+   "type": "static"
+  },
+  {
+   "n": "14",
+   "title": "CSS-only modal",
+   "type": "static"
+  },
+  {
+   "n": "15",
+   "title": "Specificity quiz",
+   "type": "static"
+  },
+  {
+   "n": "16",
+   "title": "position relative / absolute / fixed / sticky demo",
+   "type": "static"
+  },
+  {
+   "n": "17",
+   "title": "box-sizing",
+   "type": "static"
+  },
+  {
+   "n": "18",
+   "title": "em vs rem vs px",
+   "type": "static"
+  },
+  {
+   "n": "19",
+   "title": "Text ellipsis truncation (single and multi line)",
+   "type": "static"
+  },
+  {
+   "n": "20",
+   "title": "aspect-ratio gallery",
+   "type": "static"
+  },
+  {
+   "n": "21",
+   "title": "Form focus and error states",
+   "type": "static"
+  },
+  {
+   "n": "22",
+   "title": "Semantic HTML page",
+   "type": "static"
+  },
+  {
+   "n": "23",
+   "title": "Accessible button, label and image alt",
+   "type": "static"
+  },
+  {
+   "n": "24",
+   "title": "Media query breakpoints",
+   "type": "static"
+  },
+  {
+   "n": "25",
+   "title": "Flexbox vs Grid decision",
+   "type": "readonly"
+  },
+  {
+   "n": "26",
+   "title": "CSS Modules vs Tailwind vs styled-components",
+   "type": "readonly"
+  }
+ ],
+ "typescript": [
+  {
+   "n": "01",
+   "title": "Typing props",
+   "type": "react-ts"
+  },
+  {
+   "n": "02",
+   "title": "Generic function",
+   "type": "node-ts"
+  },
+  {
+   "n": "03",
+   "title": "Generic useFetch<T>",
+   "type": "react-ts"
+  },
+  {
+   "n": "04",
+   "title": "Partial, Pick, Omit, Record",
+   "type": "node-ts"
+  },
+  {
+   "n": "05",
+   "title": "Union types and narrowing",
+   "type": "node-ts"
+  },
+  {
+   "n": "06",
+   "title": "Discriminated union reducer",
+   "type": "node-ts"
+  },
+  {
+   "n": "07",
+   "title": "interface vs type",
+   "type": "node-ts"
+  },
+  {
+   "n": "08",
+   "title": "Enum vs union of literals",
+   "type": "node-ts"
+  },
+  {
+   "n": "09",
+   "title": "unknown vs any",
+   "type": "node-ts"
+  },
+  {
+   "n": "10",
+   "title": "Typing events",
+   "type": "react-ts"
+  },
+  {
+   "n": "11",
+   "title": "Typing Context",
+   "type": "react-ts"
+  },
+  {
+   "n": "12",
+   "title": "Typing custom hooks",
+   "type": "react-ts"
+  },
+  {
+   "n": "13",
+   "title": "as const and satisfies",
+   "type": "node-ts"
+  },
+  {
+   "n": "14",
+   "title": "Mapped types",
+   "type": "node-ts"
+  },
+  {
+   "n": "15",
+   "title": "readonly",
+   "type": "node-ts"
+  },
+  {
+   "n": "16",
+   "title": "Type guards",
+   "type": "node-ts"
+  }
+ ],
+ "performance": [
+  {
+   "n": "01",
+   "title": "Virtualised list of 10,000 rows (manual windowing)",
+   "type": "react"
+  },
+  {
+   "n": "02",
+   "title": "React.memo list items",
+   "type": "react"
+  },
+  {
+   "n": "03",
+   "title": "Code splitting with lazy",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "Lazy-load images",
+   "type": "react"
+  },
+  {
+   "n": "05",
+   "title": "Avoid inline objects and functions as props",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "Stable keys",
+   "type": "react"
+  },
+  {
+   "n": "07",
+   "title": "Profiler measurement",
+   "type": "react"
+  },
+  {
+   "n": "08",
+   "title": "useTransition for a heavy filter",
+   "type": "react"
+  },
+  {
+   "n": "09",
+   "title": "Web Worker for heavy calculation",
+   "type": "static"
+  },
+  {
+   "n": "10",
+   "title": "Pagination vs virtualisation",
+   "type": "readonly"
+  },
+  {
+   "n": "11",
+   "title": "Core Web Vitals LCP / CLS / INP",
+   "type": "readonly"
+  },
+  {
+   "n": "12",
+   "title": "Bundle size analysis steps",
+   "type": "readonly"
+  }
+ ],
+ "api-patterns": [
+  {
+   "n": "01",
+   "title": "Parallel calls with Promise.all",
+   "type": "node"
+  },
+  {
+   "n": "02",
+   "title": "Sequential dependent calls",
+   "type": "node"
+  },
+  {
+   "n": "03",
+   "title": "Cancel request on unmount",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "Retry with backoff",
+   "type": "node"
+  },
+  {
+   "n": "05",
+   "title": "Fix race condition in search",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "Fetch wrapper with interceptors",
+   "type": "node"
+  },
+  {
+   "n": "07",
+   "title": "Token refresh flow (simulated)",
+   "type": "node"
+  },
+  {
+   "n": "08",
+   "title": "Optimistic update with rollback",
+   "type": "react"
+  },
+  {
+   "n": "09",
+   "title": "Polling",
+   "type": "react"
+  },
+  {
+   "n": "10",
+   "title": "Request dedupe and simple cache",
+   "type": "node"
+  },
+  {
+   "n": "11",
+   "title": "Cursor pagination",
+   "type": "node"
+  },
+  {
+   "n": "12",
+   "title": "Reusable loading / empty / error component",
+   "type": "react"
+  },
+  {
+   "n": "13",
+   "title": "Login form with fake auth",
+   "type": "react"
+  },
+  {
+   "n": "14",
+   "title": "Protected routes (React Router in Sandpack)",
+   "type": "react"
+  },
+  {
+   "n": "15",
+   "title": "File upload with progress (simulated)",
+   "type": "react"
+  },
+  {
+   "n": "16",
+   "title": "CORS explained",
+   "type": "readonly"
+  },
+  {
+   "n": "17",
+   "title": "JWT vs cookies and XSS / CSRF",
+   "type": "readonly"
+  },
+  {
+   "n": "18",
+   "title": "REST status codes cheat sheet",
+   "type": "readonly"
+  }
+ ],
+ "state-management": [
+  {
+   "n": "01",
+   "title": "Context + useReducer app",
+   "type": "react"
+  },
+  {
+   "n": "02",
+   "title": "Redux Toolkit slice (counter and todos)",
+   "type": "react"
+  },
+  {
+   "n": "03",
+   "title": "RTK Query fetch with caching",
+   "type": "react"
+  },
+  {
+   "n": "04",
+   "title": "Zustand store",
+   "type": "react"
+  },
+  {
+   "n": "05",
+   "title": "TanStack Query useQuery and useMutation with invalidation",
+   "type": "react"
+  },
+  {
+   "n": "06",
+   "title": "react-hook-form + zod",
+   "type": "react"
+  },
+  {
+   "n": "07",
+   "title": "URL as state with search params",
+   "type": "react"
+  },
+  {
+   "n": "08",
+   "title": "Server state vs client state",
+   "type": "readonly"
+  },
+  {
+   "n": "09",
+   "title": "When do you need a state library",
+   "type": "readonly"
+  }
+ ],
+ "testing": [
+  {
+   "n": "01",
+   "title": "Test a Counter with React Testing Library",
+   "type": "test"
+  },
+  {
+   "n": "02",
+   "title": "Test a form with validation",
+   "type": "test"
+  },
+  {
+   "n": "03",
+   "title": "Test async fetch with a mocked fetch",
+   "type": "test"
+  },
+  {
+   "n": "04",
+   "title": "Test a custom hook",
+   "type": "test"
+  },
+  {
+   "n": "05",
+   "title": "Test debounce with fake timers",
+   "type": "test"
+  },
+  {
+   "n": "06",
+   "title": "Unit test a pure function",
+   "type": "test"
+  },
+  {
+   "n": "07",
+   "title": "Mocking modules",
+   "type": "test"
+  },
+  {
+   "n": "08",
+   "title": "Playwright E2E example",
+   "type": "readonly"
+  }
+ ],
+ "projects-end-to-end": [
+  {
+   "n": "01",
+   "title": "Full-stack Todo (Next.js + route handlers + JSON file storage)",
+   "type": "project"
+  },
+  {
+   "n": "02",
+   "title": "Product catalogue with search, filter and cart",
+   "type": "project"
+  },
+  {
+   "n": "03",
+   "title": "Blog with dynamic routes and markdown",
+   "type": "project"
+  },
+  {
+   "n": "04",
+   "title": "Login with cookie session and a protected page",
+   "type": "project"
+  },
+  {
+   "n": "05",
+   "title": "Kanban board",
+   "type": "project"
+  },
+  {
+   "n": "06",
+   "title": "Notes app with search and tags",
+   "type": "project"
+  },
+  {
+   "n": "07",
+   "title": "Expense tracker with charts",
+   "type": "project"
+  },
+  {
+   "n": "08",
+   "title": "Movie or countries explorer with debounce search and pagination",
+   "type": "project"
+  }
+ ],
+ "behavioural-and-projects": [
+  {
+   "n": "01",
+   "title": "Tell me about yourself",
+   "type": "readonly"
+  },
+  {
+   "n": "02",
+   "title": "Walk me through your latest project",
+   "type": "readonly"
+  },
+  {
+   "n": "03",
+   "title": "What are your accomplishments (and follow-ups on each)",
+   "type": "readonly"
+  },
+  {
+   "n": "04",
+   "title": "Hardest bug you fixed",
+   "type": "readonly"
+  },
+  {
+   "n": "05",
+   "title": "Biggest performance win",
+   "type": "readonly"
+  },
+  {
+   "n": "06",
+   "title": "A time you disagreed with a teammate or lead",
+   "type": "readonly"
+  },
+  {
+   "n": "07",
+   "title": "Missing a deadline",
+   "type": "readonly"
+  },
+  {
+   "n": "08",
+   "title": "Working with unclear requirements",
+   "type": "readonly"
+  },
+  {
+   "n": "09",
+   "title": "A production issue you handled",
+   "type": "readonly"
+  },
+  {
+   "n": "10",
+   "title": "Mentoring or helping a teammate",
+   "type": "readonly"
+  },
+  {
+   "n": "11",
+   "title": "Why did you choose this tech stack",
+   "type": "readonly"
+  },
+  {
+   "n": "12",
+   "title": "What would you do differently",
+   "type": "readonly"
+  },
+  {
+   "n": "13",
+   "title": "How do you review code",
+   "type": "readonly"
+  },
+  {
+   "n": "14",
+   "title": "How do you learn new tech",
+   "type": "readonly"
+  },
+  {
+   "n": "15",
+   "title": "Why are you leaving",
+   "type": "readonly"
+  },
+  {
+   "n": "16",
+   "title": "Strengths and weaknesses",
+   "type": "readonly"
+  },
+  {
+   "n": "17",
+   "title": "Where do you see yourself in 3 years",
+   "type": "readonly"
+  },
+  {
+   "n": "18",
+   "title": "Working with remote or overseas clients",
+   "type": "readonly"
+  },
+  {
+   "n": "19",
+   "title": "Handling feedback",
+   "type": "readonly"
+  },
+  {
+   "n": "20",
+   "title": "Explaining a technical topic to a non-technical person",
+   "type": "readonly"
+  },
+  {
+   "n": "21",
+   "title": "Questions to ask the interviewer",
+   "type": "readonly"
+  },
+  {
+   "n": "22",
+   "title": "Salary expectation approach (generic guidance only)",
+   "type": "readonly"
+  }
+ ],
+ "frontend-system-design": [
+  {
+   "n": "01",
+   "title": "Design autocomplete",
+   "type": "readonly"
+  },
+  {
+   "n": "02",
+   "title": "Design an infinite feed",
+   "type": "readonly"
+  },
+  {
+   "n": "03",
+   "title": "Design a realtime dashboard",
+   "type": "readonly"
+  },
+  {
+   "n": "04",
+   "title": "Design an image gallery",
+   "type": "readonly"
+  },
+  {
+   "n": "05",
+   "title": "Design a form builder",
+   "type": "readonly"
+  },
+  {
+   "n": "06",
+   "title": "Design a notification system",
+   "type": "readonly"
+  },
+  {
+   "n": "07",
+   "title": "Design a chat app",
+   "type": "readonly"
+  },
+  {
+   "n": "08",
+   "title": "Micro-frontends",
+   "type": "readonly"
+  },
+  {
+   "n": "09",
+   "title": "Choosing state management",
+   "type": "readonly"
+  },
+  {
+   "n": "10",
+   "title": "Folder structure for a scalable React app",
+   "type": "readonly"
+  },
+  {
+   "n": "11",
+   "title": "CI/CD and how to minimise pipeline failures",
+   "type": "readonly"
+  },
+  {
+   "n": "12",
+   "title": "Environments (Dev, SIT, UAT, Prod) and what each is for",
+   "type": "readonly"
+  },
+  {
+   "n": "13",
+   "title": "Frontend security (XSS, CSRF, CSP, secrets)",
+   "type": "readonly"
+  },
+  {
+   "n": "14",
+   "title": "Accessibility checklist",
+   "type": "readonly"
+  },
+  {
+   "n": "15",
+   "title": "Internationalisation",
+   "type": "readonly"
+  },
+  {
+   "n": "16",
+   "title": "SEO and caching strategy",
+   "type": "readonly"
+  }
+ ],
+ "git-and-tooling": [
+  {
+   "n": "01",
+   "title": "Merge vs rebase",
+   "type": "readonly"
+  },
+  {
+   "n": "02",
+   "title": "Resolving conflicts",
+   "type": "readonly"
+  },
+  {
+   "n": "03",
+   "title": "Branching strategy",
+   "type": "readonly"
+  },
+  {
+   "n": "04",
+   "title": "Vite vs Webpack",
+   "type": "readonly"
+  },
+  {
+   "n": "05",
+   "title": "ESLint and Prettier",
+   "type": "readonly"
+  },
+  {
+   "n": "06",
+   "title": "npm scripts and semver",
+   "type": "readonly"
+  },
+  {
+   "n": "07",
+   "title": "package-lock and why it matters",
+   "type": "readonly"
+  },
+  {
+   "n": "08",
+   "title": "Debugging with browser DevTools (Network, Performance, Sources)",
+   "type": "readonly"
+  }
+ ]
+}

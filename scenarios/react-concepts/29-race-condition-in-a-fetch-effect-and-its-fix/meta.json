@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-29-race-condition-in-a-fetch-effect-and-its-fix",
+  "category": "react-concepts",
+  "title": "Race condition in a fetch effect and its fix",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["useEffect", "race-condition", "AbortController", "async"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Click **Type \"react\" fast** and watch: the first request (for `r`) is the SLOWEST in this fake API, so it can finish last and overwrite the correct results.",
+    "Every effect run can return a cleanup function. React runs it before the next run (and on unmount). Use it to mark the old request as stale.",
+    "Declare `let ignore = false;` inside the effect, check `if (!ignore)` before every setState after an `await`, and set `ignore = true` in the cleanup.",
+    "Better still, cancel the work: create an `AbortController`, pass `controller.signal` to the request and call `controller.abort()` in the cleanup. Ignore the resulting `AbortError`."
+  ],
+  "followUps": [
+    "Why does the ignore flag work, and why does AbortController alone not always protect you?",
+    "How do React Query, SWR or `use()` solve this problem for you?",
+    "What happens in StrictMode with this effect, and why is that a feature?",
+    "How would debouncing help, and why is it not a fix for the race itself?"
+  ]
+}

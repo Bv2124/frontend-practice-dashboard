@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-05-use-throttle",
+  "category": "custom-hooks",
+  "title": "useThrottle",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["custom hooks", "useEffect", "useRef", "timers", "throttle"],
+  "type": "react",
+  "entry": "useThrottle.js",
+  "hints": [
+    "Keep a `throttled` state and a `lastRun` ref (a ref does not cause re-renders) that stores when the value was last released.",
+    "In an effect on `[value, interval]` compute `elapsed = Date.now() - lastRun.current`. If `elapsed >= interval`, release now.",
+    "Otherwise schedule `setTimeout(release, interval - elapsed)` so the latest value is released as soon as the window ends (trailing edge).",
+    "Return `() => clearTimeout(id)` from the effect so a newer value replaces the pending one and nothing fires after unmount."
+  ],
+  "followUps": [
+    "Explain debounce vs throttle with a scroll handler example.",
+    "What is leading versus trailing edge, and which does your hook implement?",
+    "Why a ref for `lastRun` and not state?",
+    "How would you throttle an event handler instead of a value?"
+  ]
+}

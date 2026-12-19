@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-24-composition-with-children",
+  "category": "react-concepts",
+  "title": "Composition with children",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["composition", "children", "re-renders", "patterns"],
+  "type": "react",
+  "entry": "Card.js",
+  "hints": [
+    "Instead of a prop for every piece of content (`title`, `text`, `buttonLabel`...), let the parent pass elements: `children`, or named slots like `header` and `footer`.",
+    "A slot is just a prop that holds JSX: `<Card header={<h3>Hi</h3>} footer={<button>OK</button>}>body</Card>`.",
+    "In `ColorScope`, accept `children` and render `{children}`. The elements were created by `App`, so when `ColorScope` re-renders for its own state change, React sees the SAME element objects and skips them.",
+    "Check the render counters on screen: `SlowTree` should stay at the same count when you change the colour."
+  ],
+  "followUps": [
+    "Why does passing children as a prop avoid a re-render when the wrapper state changes?",
+    "When would you use `React.memo` instead of the children trick?",
+    "What is the difference between composition and inheritance in React?",
+    "How does composition remove prop drilling?"
+  ]
+}

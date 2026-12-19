@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-02-throttle",
+  "category": "js-implementations",
+  "title": "throttle",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["throttle", "closures", "timers", "this"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Throttle keeps a timestamp (or a timer) in a closure. If less than `wait` ms passed since the last run, do not run now.",
+    "Leading runs on the first call of a window. Trailing means: if calls were ignored during the window, run once with the LAST args when the window ends.",
+    "Use one timer for the trailing call. Reuse it instead of creating a timer for every ignored call. Remember `this` and the latest args."
+  ],
+  "followUps": [
+    "Throttle vs debounce: which one for scroll, resize, typing and button clicks?",
+    "How would you throttle with `requestAnimationFrame` instead of `setTimeout`?",
+    "Why can `Date.now()` be a poor clock for throttle, and what is the alternative?",
+    "How would you implement throttle using debounce with `maxWait`?"
+  ]
+}

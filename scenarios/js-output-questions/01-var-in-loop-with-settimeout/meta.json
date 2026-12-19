@@ -1,0 +1,21 @@
+{
+  "id": "js-output-questions-01-var-in-loop-with-settimeout",
+  "category": "js-output-questions",
+  "title": "var in a loop with setTimeout",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": ["closures", "var-let", "event-loop", "scope"],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "var loop: 3\nvar loop: 3\nvar loop: 3\nlet loop: 0\nlet loop: 1\nlet loop: 2",
+  "hints": [
+    "`var` is function scoped: there is only ONE `i` for the whole loop.",
+    "`setTimeout` callbacks run after the loop has finished.",
+    "`let` creates a new binding for every loop iteration."
+  ],
+  "followUps": [
+    "How did people fix this before `let` existed?",
+    "What would the output be with a delay of 1000 ms? Does the delay change anything?",
+    "Explain it using the word 'closure'."
+  ]
+}

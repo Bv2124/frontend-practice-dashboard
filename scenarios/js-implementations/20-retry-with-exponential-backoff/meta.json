@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-20-retry-with-exponential-backoff",
+  "category": "js-implementations",
+  "title": "retry with exponential backoff",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["promises", "async-await", "retry", "timers"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Write a loop from attempt 0 up to `retries`. Inside, `try { return await fn(attempt) } catch (err) { ... }`.",
+    "If this was the last attempt, rethrow the error. Otherwise wait before the next try.",
+    "The delay doubles each time: `baseDelay * 2 ** attempt`. Cap it with `maxDelay`.",
+    "Make the waiting function injectable (`options.sleep`) so tests do not need real time."
+  ],
+  "followUps": [
+    "Why add random jitter to the delay? What problem does it solve?",
+    "Which errors should NOT be retried (e.g. HTTP 400 vs 503)?",
+    "How would you support cancellation with an AbortSignal?"
+  ]
+}

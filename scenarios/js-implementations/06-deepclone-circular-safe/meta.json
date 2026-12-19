@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-06-deepclone-circular-safe",
+  "category": "js-implementations",
+  "title": "deepClone (circular safe)",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["deepClone", "recursion", "WeakMap", "references"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Primitives and functions are returned as they are. Only objects need copying.",
+    "Handle special objects first: `Date`, `RegExp`, `Map`, `Set`. Arrays and plain objects come last.",
+    "Keep a `WeakMap` from original to clone. Register the clone BEFORE you copy its children, then circular references and shared references are found in the map instead of looping forever."
+  ],
+  "followUps": [
+    "What are the limits of `JSON.parse(JSON.stringify(x))`?",
+    "What does the built in `structuredClone` do, and what can it not clone?",
+    "Why a `WeakMap` and not a `Map` for the visited objects?",
+    "How would you clone class instances (prototype) and getters / setters?"
+  ]
+}

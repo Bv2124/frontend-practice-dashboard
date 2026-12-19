@@ -1,0 +1,23 @@
+{
+  "id": "css-html-12-responsive-hamburger-menu",
+  "category": "css-html",
+  "title": "Responsive hamburger menu",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["media-queries", "flexbox", "navigation", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Mobile first: write the small screen styles with no media query, then `@media (min-width: 48rem)` for the desktop layout.",
+    "On mobile the menu is hidden: `.menu { display: none; }`. The script toggles `aria-expanded=\"true\"` on the button, so open it with `.nav-toggle[aria-expanded=\"true\"] + .menu { display: flex; }` (the menu must be the button's next sibling).",
+    "Desktop: hide the button (`display: none`) and force the menu visible as a row (`display: flex; flex-direction: row`) inside the media query.",
+    "The three-bar icon is one `span` with `::before` and `::after` as the top and bottom bars. When expanded: middle bar `background: transparent`, top and bottom rotate 45deg and -45deg into an X.",
+    "Always give the toggle button a visible focus style and keep it a real `<button>`."
+  ],
+  "followUps": [
+    "Why mobile first (min-width) rather than desktop first (max-width)?",
+    "Why is a real <button> with aria-expanded better than a checkbox hack?",
+    "How would you close the menu on Escape or when a link is clicked?",
+    "How would you animate the menu sliding down instead of just appearing?"
+  ]
+}

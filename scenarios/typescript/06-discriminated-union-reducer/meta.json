@@ -1,0 +1,28 @@
+{
+  "id": "typescript-06-discriminated-union-reducer",
+  "category": "typescript",
+  "title": "Discriminated union reducer",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": [
+    "discriminated-union",
+    "reducer",
+    "never",
+    "exhaustiveness"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. after add + toggle: [\n  { id: 1, text: 'Learn unions', done: true },\n  { id: 2, text: 'Write a reducer', done: false }\n]\n2. after remove: [ { id: 1, text: 'Learn unions', done: true } ]\n3. after clear-done: []\n4. unknown id keeps state: []",
+  "hints": [
+    "Give every action a literal `type` field. That shared field is the discriminant: `{ type: \"add\"; text: string } | { type: \"toggle\"; id: number } | ...`.",
+    "Inside `switch (action.type)` each `case` narrows `action` to exactly one member, so `action.text` only exists in the `\"add\"` case.",
+    "Never mutate `state`. Return a new array with `map`, `filter` or a spread.",
+    "Add a `default` branch that assigns `action` to a variable of type `never`. If you forget a case, the compiler errors."
+  ],
+  "followUps": [
+    "Why is `{ type: string; payload?: any }` a worse action type?",
+    "What happens at compile time when you add a new action type but forget to handle it?",
+    "How would you use this reducer with React's `useReducer`?",
+    "How would you type action creators so `dispatch` cannot be called with a wrong payload?"
+  ]
+}

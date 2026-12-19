@@ -1,0 +1,22 @@
+{
+  "id": "css-html-19-text-ellipsis-truncation-single-and-multi-line",
+  "category": "css-html",
+  "title": "Text ellipsis truncation (single and multi line)",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["text-overflow", "line-clamp", "flexbox", "overflow"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Single line needs three properties together: `overflow: hidden; white-space: nowrap; text-overflow: ellipsis;` and the element needs a limited width.",
+    "Multi line: `display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;`. Add the standard `line-clamp: 3` for future proofing.",
+    "In a flex row the text child needs `min-width: 0` (and `flex: 1`), otherwise it refuses to shrink below its content width and the ellipsis never appears.",
+    "To show the full text on hover, add a `title` attribute or expand on `:hover` by removing the clamp."
+  ],
+  "followUps": [
+    "Why does `text-overflow: ellipsis` not work on a flex child without `min-width: 0`?",
+    "Why does `line-clamp` need `-webkit-box`, and is there a standard version?",
+    "How do you make truncated text accessible (full text for screen readers and keyboard users)?",
+    "How would you truncate in the middle of a file name?"
+  ]
+}

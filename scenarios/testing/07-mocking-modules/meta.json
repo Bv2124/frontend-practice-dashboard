@@ -1,0 +1,23 @@
+{
+  "id": "testing-07-mocking-modules",
+  "category": "testing",
+  "title": "Mocking modules",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["vitest", "mocking", "vi.mock", "react-testing-library"],
+  "type": "test",
+  "entry": "Profile.test.jsx",
+  "hints": [
+    "Add `vi.mock(\"./userService\");` at the top level of the test file. Every export of that module becomes a `vi.fn()` that returns `undefined`.",
+    "Set the answer per test: `vi.mocked(fetchUser).mockResolvedValue({ id: 1, name: \"Ada\", role: \"Engineer\" })`, or `mockRejectedValue(new Error(\"HTTP 500\"))`.",
+    "For analytics use a partial mock so `EVENTS` stays real: `vi.mock(\"./analytics\", async (importOriginal) => ({ ...(await importOriginal()), track: vi.fn() }))`.",
+    "Assert how the dependency was used: `expect(fetchUser).toHaveBeenCalledWith(42)`, `expect(track).toHaveBeenCalledWith(EVENTS.PROFILE_VIEWED, { userId: 1 })`, `expect(track).not.toHaveBeenCalled()`.",
+    "For a prop change: `const { rerender } = render(<Profile userId={1} />)`, then `rerender(<Profile userId={2} />)`. Queue answers with `mockResolvedValueOnce` twice."
+  ],
+  "followUps": [
+    "What is the difference between vi.mock, vi.spyOn and vi.fn?",
+    "Why is vi.mock hoisted, and what problem does that cause with variables in the factory?",
+    "What is the difference between clearAllMocks, resetAllMocks and restoreAllMocks?",
+    "When is mocking a module a bad idea? (Mocking what you own, over mocking, tests that only mirror the code.)"
+  ]
+}

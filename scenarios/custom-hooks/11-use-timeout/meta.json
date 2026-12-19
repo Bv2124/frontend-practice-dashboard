@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-11-use-timeout",
+  "category": "custom-hooks",
+  "title": "useTimeout",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "useEffect", "useRef", "closures", "timers"],
+  "type": "react",
+  "entry": "useTimeout.js",
+  "hints": [
+    "Same trap as `setInterval`: the callback changes every render. Keep the latest one in a ref and call `savedCallback.current()` when the timer fires.",
+    "Store the timer id in a ref (`timeoutRef`) so that `clear` and `reset` can reach it from outside the effect.",
+    "`reset` = clear the old timer, then start a new one with the current delay. Build it with `useCallback` so its identity is stable, and run it from an effect on mount.",
+    "Return the cleanup `clear` from the effect so the timer dies on unmount. Treat `delay === null` as 'disabled'."
+  ],
+  "followUps": [
+    "What is the difference between a timeout that is cleared and one that has already fired?",
+    "How would you pause and resume the timer, remembering the remaining time?",
+    "Why do you return `{ reset, clear }` instead of a plain value?",
+    "How would you make a toast stay open while the mouse hovers over it?"
+  ]
+}

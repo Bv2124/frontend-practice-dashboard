@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-06-a-time-you-disagreed-with-a-teammate-or-lead",
+  "category": "behavioural-and-projects",
+  "title": "A time you disagreed with a teammate or lead",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["conflict", "star", "collaboration", "communication"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Choose a real technical or priority disagreement, not a personality clash.",
+    "Show that you listened first, used data or a small experiment, and respected the final decision.",
+    "Never make the other person the villain. Describe their reasoning fairly."
+  ],
+  "followUps": [
+    "What did the other person think, in their own words?",
+    "What if you had been overruled and still believed you were right?",
+    "Did the relationship change afterwards?",
+    "Looking back, was your position actually correct?"
+  ]
+}

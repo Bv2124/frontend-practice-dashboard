@@ -1,0 +1,20 @@
+/* This CSS already targets semantic tags. It does not need to change. */
+body { font-family: system-ui, sans-serif; margin: 0; color: #111827; line-height: 1.5; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #1e3a8a; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+nav ul { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; max-width: 900px; margin: 24px auto; padding: 0 20px; }
+article h2 { margin-top: 0; }
+article section { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d5db; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; height: auto; border-radius: 6px; }
+figcaption { font-size: 0.875rem; color: #4b5563; }
+aside { padding: 12px 16px; background: #f3f4f6; border-radius: 8px; align-self: start; }
+aside h2 { margin-top: 0; font-size: 1.1rem; }
+aside ul { margin: 0; padding-left: 18px; }
+
+footer { padding: 16px 20px; background: #f3f4f6; text-align: center; color: #4b5563; }

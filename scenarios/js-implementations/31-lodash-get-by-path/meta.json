@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-31-lodash-get-by-path",
+  "category": "js-implementations",
+  "title": "lodash get by path",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["objects", "strings", "regex", "optional-chaining"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "First turn the path into an array of keys. For a string like `a[0].b.c`, extract the keys with `path.match(/[^.[\\]]+/g)`.",
+    "If `path` is already an array, use it as is.",
+    "Walk the keys with a loop. If the current value is `null` or `undefined`, stop and return the default value.",
+    "Return the default only when the final value is `undefined`. A found `null`, `0` or `false` is a real value."
+  ],
+  "followUps": [
+    "How would you implement `set(obj, path, value)` that creates missing objects and arrays?",
+    "How do you handle keys that contain dots, like `{ 'a.b': 1 }`?",
+    "How is this different from optional chaining `obj?.a?.[0]?.b`?"
+  ]
+}

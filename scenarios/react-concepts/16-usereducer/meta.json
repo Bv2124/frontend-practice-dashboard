@@ -1,0 +1,23 @@
+{
+  "id": "react-concepts-16-usereducer",
+  "category": "react-concepts",
+  "title": "useReducer",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["useReducer", "state", "reducer", "forms", "state-machine"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "A reducer is a pure function `(state, action) => newState`. No fetch, no timers, no `Math.random()`, no mutation of `state`. Return a NEW object for every change.",
+    "Write a `switch (action.type)` with one case per thing that can happen: `change`, `submit`, `success`, `failure`, `reset`. Return `state` unchanged for invalid transitions (for example `submit` while already submitting).",
+    "Put the side effect (the fake network call) in the event handler, and `dispatch` events as it progresses: `submit` before, `success` or `failure` after.",
+    "Use the third argument of `useReducer(reducer, initialValues, init)` for lazy initial state, and export the pure reducer so you can test it without React.",
+    "End the switch with `default: throw new Error(\"Unknown action\")` so a typo in an action type fails loudly instead of silently doing nothing."
+  ],
+  "followUps": [
+    "When is useReducer better than several useState calls, and when is it overkill?",
+    "Why must a reducer be pure? What does StrictMode do to prove it?",
+    "How do you combine useReducer with Context to build a mini Redux?",
+    "Why is `dispatch` stable and does that help with `useEffect` dependencies and `React.memo`?"
+  ]
+}

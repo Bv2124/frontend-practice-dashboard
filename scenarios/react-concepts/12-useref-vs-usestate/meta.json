@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-12-useref-vs-usestate",
+  "category": "react-concepts",
+  "title": "useRef vs useState",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["useRef", "useState", "rendering", "DOM"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Rule of thumb: if the value is shown on screen, it is **state**. If it is only used by your code (timer ids, DOM nodes, previous values, flags), it can be a **ref**.",
+    "Changing `ref.current` does not trigger a re-render. The screen only shows the new number the next time something else re-renders the component.",
+    "A plain `let` variable in the component body is recreated on every render, so it forgets its value. A ref keeps the same object for the whole life of the component.",
+    "For the focus button, attach `ref={inputRef}` to the `<input>` and call `inputRef.current.focus()`."
+  ],
+  "followUps": [
+    "Why must you not read or write `ref.current` during render (except for lazy init)?",
+    "How do refs let you reach DOM elements, and what is a callback ref?",
+    "How would you implement usePrevious with a ref?",
+    "Can you use a ref as a dependency of useEffect?"
+  ]
+}

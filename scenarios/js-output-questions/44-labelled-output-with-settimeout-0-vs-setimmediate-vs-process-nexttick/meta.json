@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-44-labelled-output-with-settimeout-0-vs-setimmediate-vs-process-nexttick",
+  "category": "js-output-questions",
+  "title": "Labelled output with setTimeout(0) vs setImmediate vs process.nextTick",
+  "difficulty": "hard",
+  "timeMinutes": 10,
+  "tags": [
+    "event-loop",
+    "nodejs",
+    "microtasks",
+    "timers"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. sync start\n2. sync end of main module\n3. nextTick in main module\n4. promise microtask in main module\n5. readFile callback (I/O phase)\n6. end of readFile callback (sync)\n7. nextTick inside callback\n8. promise microtask inside callback\n9. setImmediate (check phase)\n10. setTimeout 0 (next timers phase)",
+  "hints": [
+    "Order of priority: synchronous code, then `process.nextTick`, then promise microtasks, then the event loop phases.",
+    "Inside an I/O callback, the check phase (`setImmediate`) comes before the next timers phase (`setTimeout`).",
+    "In the main module, `setTimeout(0)` vs `setImmediate` is NOT guaranteed: that is why this demo runs them inside `fs.readFile`."
+  ],
+  "followUps": [
+    "Why is the order of `setTimeout(0)` and `setImmediate` unpredictable in the main module?",
+    "Why can too many `process.nextTick` calls starve the I/O?",
+    "How does this differ from the browser event loop?"
+  ]
+}

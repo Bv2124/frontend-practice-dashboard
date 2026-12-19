@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-08-micro-frontends",
+  "category": "frontend-system-design",
+  "title": "Micro-frontends",
+  "difficulty": "hard",
+  "timeMinutes": 45,
+  "tags": ["system-design", "micro-frontends", "module-federation", "architecture", "performance"],
+  "type": "readonly",
+  "hints": [
+    "Start from the organisation problem (many teams, one release train), not from the technology.",
+    "Compare integration options: build-time packages, server side composition, iframes, and runtime module loading (Module Federation).",
+    "Shared dependencies, shared state and a consistent design system are where micro-frontends hurt, so say how you contain them."
+  ],
+  "followUps": [
+    "When would you advise a team NOT to use micro-frontends?",
+    "How do two micro-frontends communicate without tight coupling?",
+    "How would you share React and a design system without duplicating them or locking versions?",
+    "How would you handle authentication and routing across micro-frontends?"
+  ]
+}

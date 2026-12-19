@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-21-sleep",
+  "category": "js-implementations",
+  "title": "sleep",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["promises", "timers", "async-await"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`setTimeout` takes a callback, but `await` needs a promise. Wrap the timer in `new Promise`.",
+    "Call `resolve` from inside the timer callback. `resolve` itself can be passed to `setTimeout`.",
+    "For the bonus `timeout(promise, ms)`, use `Promise.race` between your promise and a promise that rejects after `ms`.",
+    "Clear the timer in the race when the real promise wins, otherwise it keeps the process alive."
+  ],
+  "followUps": [
+    "Does `sleep(100)` guarantee exactly 100 ms? Why or why not?",
+    "How would you make `sleep` cancellable with an AbortSignal?",
+    "Why is `await sleep()` inside `array.forEach(async ...)` not waiting for the loop?"
+  ]
+}

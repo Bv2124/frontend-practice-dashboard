@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-10-async-await-order",
+  "category": "js-output-questions",
+  "title": "async / await order",
+  "difficulty": "hard",
+  "timeMinutes": 5,
+  "tags": [
+    "async-await",
+    "promises",
+    "event-loop",
+    "microtasks"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. script start\n2. async1 start\n3. async2\n4. promise executor\n7. script end\n5. async1 end\n6. promise then\n8. setTimeout",
+  "hints": [
+    "Everything up to the first `await` in `async1` is synchronous, including `async2()`.",
+    "The continuation after `await` is a microtask.",
+    "Two microtasks: the `await` continuation was queued before the `.then` callback."
+  ],
+  "followUps": [
+    "What changes if `async2` returns a non-native thenable?",
+    "How would the output change if you wrote `await` inside a `for` loop?",
+    "What does an unhandled rejection in an async function do in Node?"
+  ]
+}

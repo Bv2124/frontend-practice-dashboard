@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text ellipsis</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>Text ellipsis</h1>
+
+    <h2>1. Single line</h2>
+    <p class="title">A very long article title that does not fit in a box that is only two hundred and eighty pixels wide</p>
+
+    <h2>2. Multi line (3 lines)</h2>
+    <p class="excerpt">
+      Truncating long text is something every product needs: cards, search results, tables and notifications.
+      A good truncation keeps the layout stable, keeps the full text in the DOM for screen readers, and gives
+      the user a way to read the rest. This paragraph is intentionally long so that it needs more than three
+      lines in a narrow box, which is exactly when the clamp must cut it with an ellipsis at the end.
+    </p>
+
+    <h2>3. Inside a flex row</h2>
+    <div class="row">
+      <div class="avatar" aria-hidden="true">A</div>
+      <span class="name">Alexandria Montgomery-Featherstonehaugh the Third of Westminster</span>
+      <button class="follow" type="button">Follow</button>
+    </div>
+  </body>
+</html>

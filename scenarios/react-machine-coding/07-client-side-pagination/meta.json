@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-07-client-side-pagination",
+  "category": "react-machine-coding",
+  "title": "Client-side pagination",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["useState", "lists", "pagination", "derived-state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State is just `page` (1 based) and `pageSize`. Everything else (total pages, the slice to show, the \"Showing 11-20\" text) is derived.",
+    "`totalPages = Math.max(1, Math.ceil(total / pageSize))` and the visible items are `EMPLOYEES.slice((page - 1) * pageSize, page * pageSize)`.",
+    "Changing the page size must reset the page to 1 (otherwise you can end up on a page that no longer exists). Do it in the same event handler.",
+    "Disable **Prev** on page 1 and **Next** on the last page. Mark the current page button with `aria-current=\"page\"`."
+  ],
+  "followUps": [
+    "What breaks if the list can shrink while the user is on the last page?",
+    "How would you show a window of page numbers (1 ... 4 5 6 ... 20) for 500 pages?",
+    "When should you move from client side to server side pagination?",
+    "How would you keep the current page in the URL?"
+  ]
+}

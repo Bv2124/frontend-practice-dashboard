@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-06-stale-closure-in-setinterval",
+  "category": "react-concepts",
+  "title": "Stale closure in setInterval",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["closures", "useEffect", "setInterval", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "The effect has `[]` as dependencies, so it runs once, on the first render. The function passed to `setInterval` remembers `count` from **that** render: `0`. Forever.",
+    "You do not need to read `count` to increase it. Use a functional update: `setCount(c => c + 1)`.",
+    "If the interval must *read* the latest value (for example to log it), keep it in a ref that you update after every render, or re-create the interval when the value changes (and clean up).",
+    "Do not lie to the dependency array. Adding `count` to `[]` is a valid fix, but it re-creates the interval every second."
+  ],
+  "followUps": [
+    "Why does the closure capture the value from the first render and not the latest one?",
+    "What are the three ways to fix a stale closure and when would you choose each?",
+    "Does the same problem happen with event listeners added in an effect?",
+    "How does the exhaustive-deps lint rule help here?"
+  ]
+}

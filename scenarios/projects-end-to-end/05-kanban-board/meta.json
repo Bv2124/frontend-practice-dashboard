@@ -1,0 +1,22 @@
+{
+  "id": "projects-end-to-end-05-kanban-board",
+  "category": "projects-end-to-end",
+  "title": "Kanban board",
+  "difficulty": "hard",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "drag-and-drop", "optimistic-ui", "state", "fullstack"],
+  "type": "project",
+  "projectDir": "05-kanban-board",
+  "hints": [
+    "Keep ONE flat array of cards, each with a `column` id. Derive each column with `filter`. Do not store the same card in two places.",
+    "Build the left / right move buttons first. They prove your move logic without any drag and drop events.",
+    "For native drag and drop, `onDragOver` must call `event.preventDefault()`, or the browser never lets you drop.",
+    "Optimistic update: keep the previous array, set the new one, call the API, and put the previous array back if the call fails."
+  ],
+  "followUps": [
+    "How would you store card order in a real database so a move touches one row, not the whole column?",
+    "How would you make the board update live for several users at once?",
+    "How would you support touch screens and screen readers for drag and drop?",
+    "How would you add undo for a move?"
+  ]
+}

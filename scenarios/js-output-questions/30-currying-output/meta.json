@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-30-currying-output",
+  "category": "js-output-questions",
+  "title": "Currying output",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "currying",
+    "closures",
+    "functions",
+    "higher-order"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. 6\n2. function 1\n3. 6\n4. 6 6 6 6\n5. 1 0\n6. outer runs, a = 1\n7. between the two calls\n8. inner runs, b = 2\n9. result: 3",
+  "hints": [
+    "Each call in `add(1)(2)(3)` returns a new function until the last one returns a value.",
+    "`fn.length` is the number of declared parameters before the first default or rest parameter.",
+    "Code between the calls runs between the stages: look at the order of the logs."
+  ],
+  "followUps": [
+    "How would you write a generic `curry` that also accepts `c(1, 2)(3)`?",
+    "What is the difference between currying and partial application?",
+    "Where is currying useful in real front-end code?"
+  ]
+}

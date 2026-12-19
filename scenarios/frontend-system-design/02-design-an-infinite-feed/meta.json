@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-02-design-an-infinite-feed",
+  "category": "frontend-system-design",
+  "title": "Design an infinite feed",
+  "difficulty": "medium",
+  "timeMinutes": 45,
+  "tags": ["system-design", "infinite-scroll", "virtualisation", "pagination", "performance"],
+  "type": "readonly",
+  "hints": [
+    "Choose the pagination strategy first: offset or cursor. Think about what happens when new posts arrive while the user scrolls.",
+    "Trigger loading with an IntersectionObserver on a sentinel element, not a scroll listener.",
+    "A feed with thousands of items needs windowing, and variable item heights make that the hard part."
+  ],
+  "followUps": [
+    "How would you restore the scroll position when the user comes back from a post detail page?",
+    "How would you show a 'new posts' pill without shifting the content under the user?",
+    "How would you support a mix of text, image and video posts with autoplay?",
+    "How would you make the feed accessible to keyboard and screen reader users?"
+  ]
+}

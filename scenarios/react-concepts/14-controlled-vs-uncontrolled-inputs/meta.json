@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-14-controlled-vs-uncontrolled-inputs",
+  "category": "react-concepts",
+  "title": "Controlled vs uncontrolled inputs",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["forms", "controlled", "uncontrolled", "refs", "useState"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "**Controlled**: React state is the single source of truth. `value={state}` and `onChange` updates the state, so the component re-renders on every keystroke.",
+    "**Uncontrolled**: the DOM keeps the value. Give the initial value with `defaultValue`, read it later with a `ref` (`ref.current.value`) or with `new FormData(form)`.",
+    "On submit: name from state, email from `emailRef.current.value`, city from `new FormData(event.currentTarget)`. Call `event.preventDefault()` first.",
+    "Reset: controlled input -> `setName(\"\")`. Uncontrolled inputs -> `event.currentTarget.reset()` (or `form.reset()`)."
+  ],
+  "followUps": [
+    "What warning appears if you pass `value` without `onChange`?",
+    "Why does switching an input from uncontrolled to controlled print a warning?",
+    "When would you prefer uncontrolled inputs (large forms, file inputs, performance)?",
+    "How do libraries like React Hook Form reduce re-renders?"
+  ]
+}

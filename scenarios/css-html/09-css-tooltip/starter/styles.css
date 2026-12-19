@@ -1,0 +1,28 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.6; }
+.page { max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 3rem 0; justify-content: center; }
+.btn { padding: 0.6rem 1rem; border: 0; border-radius: 0.4rem; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+.term { border-bottom: 1px dotted #2563eb; cursor: help; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: the trigger. [data-tooltip] needs position: relative (and for inline spans, display stays inline). */
+
+/* TODO 2: the bubble. [data-tooltip]::after { content: attr(data-tooltip); position: absolute; ...
+   bottom: 100% + margin-bottom, left: 50%, transform: translateX(-50%), dark background, white text,
+   padding, border-radius, font-size, white-space: nowrap, z-index }.
+   Hidden by default: opacity 0, visibility hidden, pointer-events none, transition 150ms. */
+
+/* TODO 3: the arrow. [data-tooltip]::before with content: "", position: absolute, a 0 x 0 box and
+   border: 6px solid transparent; border-top-color: #111827 (the arrow points DOWN at the trigger).
+   Place it just above the trigger centred, same hidden defaults as the bubble. */
+
+/* TODO 4: show both on [data-tooltip]:hover::after, :hover::before, :focus-visible::after, :focus-visible::before
+   (opacity 1, visibility visible). Spans need tabindex="0" to be focusable: the HTML already has it. */
+
+/* TODO 5: variants for [data-position="bottom"], "left" and "right". Change which side
+   the bubble is on and rotate the arrow colour to the matching border. */
+
+/* TODO 6: [data-wrap]::after { white-space: normal; width: 14rem; } so long text wraps. */

@@ -1,0 +1,107 @@
+/**
+ * WHAT:  Three CSS-only loading indicators: a ring spinner, bouncing dots, and an indeterminate bar.
+ * WHY:   Checks @keyframes, animation shorthand, timing functions, GPU friendly properties,
+ *        reduced motion and accessible status text.
+ * HOW:   1. Each loader is a plain element plus one infinite @keyframes animation.
+ *        2. The ring rotates a bordered circle; the dots reuse one animation with different delays;
+ *           the bar slides a child inside an overflow: hidden track.
+ *        3. Only transform and opacity are animated.
+ * EDGE CASES: prefers-reduced-motion, screen reader text, box-sizing, hiding the loader when done.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 32rem; margin: 0 auto; padding: 1.5rem; }
+.demo { padding: 1rem 0; border-bottom: 1px solid #e5e7eb; }
+.demo h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+/* Visually hidden but still read by screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* STEP 1: the ring. A circle with a grey border where ONE side is blue.
+   Analogy: a clock face with one blue hand-shaped arc; turning the clock makes the arc travel round.
+   COMMON MISTAKE: ease timing. A spinner must use linear or it speeds up and slows down each turn. */
+.loader-ring {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+/* STEP 2: the keyframes. Only the end state is needed; the start state is the element's own. */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* STEP 3: three dots, ONE animation. The stagger comes from animation-delay.
+   INTERVIEW TIP: any "wave" effect is one keyframe plus incremental delays. */
+.loader-dots {
+  display: flex;
+  gap: 8px;
+  height: 28px;
+  align-items: flex-end; /* leaves headroom for the bounce so nothing clips */
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2563eb;
+  animation: bounce 0.9s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-10px); }
+}
+
+/* STEP 4: the indeterminate bar. The track clips the moving segment (overflow: hidden).
+   COMMON MISTAKE: animating left or width. That recalculates layout every frame.
+   translateX only moves pixels on the compositor. Percentages refer to the element's own width,
+   so 250% of a 40% wide bar lands past the end of the track. */
+.loader-bar {
+  position: relative;
+  width: 200px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0; /* top 0, right auto, bottom 0, left 0 */
+  width: 40%;
+  border-radius: 999px;
+  background: #2563eb;
+  animation: slide 1.2s ease-in-out infinite;
+}
+@keyframes slide {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(250%); }
+}
+
+/* STEP 5: reduced motion. We replace movement with a slow fade, so the loader is still visible
+   and recognisable, but nothing travels across the screen.
+   The bar is parked at the start (not mid slide) and pulses in place. */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring,
+  .dot,
+  .bar {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .dot { transform: none; }
+  .loader-ring { border-color: #2563eb; } /* full ring so a pulsing circle still reads as a loader */
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+}
+
+/* INTERVIEW TIP: the circles mean nothing to a screen reader. role="status" in the HTML plus the
+   .sr-only "Loading" text announces it politely. Remove the loader from the DOM when data arrives. */

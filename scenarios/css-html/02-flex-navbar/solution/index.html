@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flex navbar</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!--
+      WHAT: a semantic navbar: a header with a logo, a nav landmark and an action button.
+      WHY: interviewers use it to check Flexbox basics and semantic HTML.
+      HOW: styles.css makes .navbar a flex row; the ul inside nav is a second flex row.
+      EDGE CASES: narrow screens (button is hidden under 480px).
+    -->
+    <!-- STEP 1: header is the page banner landmark. It is the flex container. -->
+    <header class="navbar">
+      <!-- Flex item 1: the logo -->
+      <a class="logo" href="#">⚡ Acme</a>
+
+      <!-- Flex item 2: nav landmark. INTERVIEW TIP: a list of links is the correct semantic structure. -->
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <!-- aria-current tells screen readers which page we are on, not only colour. -->
+          <li><a href="#" class="active" aria-current="page">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Flex item 3: pushed to the far right with margin-left: auto in the CSS -->
+      <a class="btn" href="#">Sign up</a>
+    </header>
+
+    <main class="content">
+      <h1>Welcome</h1>
+      <p>Resize the window: the button stays on the right, and disappears under 480px.</p>
+    </main>
+  </body>
+</html>

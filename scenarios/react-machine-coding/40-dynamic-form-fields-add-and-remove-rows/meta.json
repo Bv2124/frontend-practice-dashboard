@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-40-dynamic-form-fields-add-and-remove-rows",
+  "category": "react-machine-coding",
+  "title": "Dynamic form fields (add and remove rows)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["forms", "state", "lists", "validation", "controlled-inputs"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State is an array of rows `{ id, name, email }`. Give each row a stable `id` (counter in a `useRef`). NEVER use the index as the key: removing a middle row would move the wrong input state.",
+    "Update one field with a single handler: `rows.map(r => r.id === id ? { ...r, [field]: value } : r)`. Use the input's `name` attribute for `field`.",
+    "Add appends a new empty row (stop at `MAX_ROWS`). Remove filters by id and is disabled when only one row is left.",
+    "Validate on submit with a pure `validate(rows)` that returns an errors object keyed by row id. Show messages under the inputs and link them with `aria-describedby`."
+  ],
+  "followUps": [
+    "Why is key={index} a bug here? Show a way to reproduce it.",
+    "How would you do this with react-hook-form's useFieldArray?",
+    "How would you validate that emails are unique across rows?",
+    "How would you move focus to the new row after Add?"
+  ]
+}

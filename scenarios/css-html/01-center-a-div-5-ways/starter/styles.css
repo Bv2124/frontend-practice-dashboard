@@ -1,0 +1,22 @@
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.grid-of-boxes { display: flex; flex-wrap: wrap; gap: 12px; }
+.box { width: 160px; height: 160px; background: #e5e7eb; border-radius: 8px; }
+.dot { width: 50px; height: 50px; background: #2563eb; color: #fff; display: grid; place-items: center; border-radius: 6px; }
+
+/* TODO: Box 1 - use flexbox on the parent */
+.box-1 {}
+
+/* TODO: Box 2 - use grid + place-items */
+.box-2 {}
+
+/* TODO: Box 3 - absolute + transform (the parent needs position: relative) */
+.box-3 {}
+.box-3 .dot {}
+
+/* TODO: Box 4 - absolute + inset: 0 + margin: auto */
+.box-4 {}
+.box-4 .dot {}
+
+/* TODO: Box 5 - flex container, then margin: auto on the child */
+.box-5 {}
+.box-5 .dot {}

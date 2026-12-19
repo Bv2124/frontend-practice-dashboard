@@ -1,0 +1,19 @@
+{
+  "id": "api-patterns-18-rest-status-codes-cheat-sheet",
+  "category": "api-patterns",
+  "title": "REST status codes cheat sheet",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["http", "rest", "status-codes", "api-design"],
+  "type": "readonly",
+  "hints": [
+    "Learn the families first: 2xx success, 3xx redirect or cache, 4xx the client did something wrong, 5xx the server failed.",
+    "Most questions are about pairs that sound similar: 401 vs 403, 400 vs 422, 200 vs 201 vs 204, PUT vs PATCH, 404 vs 410."
+  ],
+  "followUps": [
+    "When would you return 401 and when 403? What about hiding a resource with 404?",
+    "What is the difference between 400 and 422 for validation errors?",
+    "Which codes should a client retry and which should it never retry?",
+    "How does `fetch` treat a 404 or 500, and what must you check?"
+  ]
+}

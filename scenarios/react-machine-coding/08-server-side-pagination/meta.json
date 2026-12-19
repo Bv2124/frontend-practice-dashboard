@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-08-server-side-pagination",
+  "category": "react-machine-coding",
+  "title": "Server-side pagination",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "fetch", "pagination", "async"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State: `page` (what the user asked for) and `data` (the last response: `items`, `total`, `totalPages`). Fetch in an effect that depends on `page`.",
+    "Click Next quickly three times: the responses can arrive in any order. Use an `ignore` flag in the effect cleanup so only the response for the latest page is applied.",
+    "Do not clear the list while loading the next page. Keep showing the previous page (slightly faded) and set a `loading` flag. This avoids a flash of empty content (the idea behind React Query's `keepPreviousData`).",
+    "Before the first response you do not know `totalPages`. Disable Next until `data` exists and while `page >= data.totalPages`."
+  ],
+  "followUps": [
+    "How would you prefetch the next page to make Next feel instant?",
+    "Offset pagination versus cursor pagination: what are the trade offs?",
+    "How would you keep the page in the URL so a refresh keeps the position?",
+    "How would React Query simplify this component?"
+  ]
+}

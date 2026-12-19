@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form states</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Create account</h1>
+      <form>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="name-error" />
+          <p class="error" id="name-error">Enter at least 2 characters.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-error" />
+          <p class="error" id="email-error">Enter a valid email like name@example.com.</p>
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="18" max="99" required aria-describedby="age-error" />
+          <p class="error" id="age-error">Age must be between 18 and 99.</p>
+        </div>
+
+        <div class="field">
+          <label for="plan">Plan (locked)</label>
+          <input id="plan" name="plan" type="text" value="Free" disabled />
+        </div>
+
+        <button class="submit" type="submit">Sign up</button>
+      </form>
+    </main>
+  </body>
+</html>

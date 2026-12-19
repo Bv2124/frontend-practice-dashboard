@@ -1,0 +1,35 @@
+/**
+ * WHAT:  Three small demos that show when to use px, rem and em.
+ * WHY:   Interviewers ask "em vs rem vs px?" to check you understand relative
+ *        units, nesting and accessibility (users who raise their font size).
+ * HOW:   rem list = fixed size at any depth. em list = compounds per level.
+ *        Buttons use em padding so they scale with their own text.
+ *        The divider uses px because a hairline should stay 1px.
+ * EDGE CASES: nested em compounds (1.25^3 = 1.95); never fix html in px.
+ */
+
+/* STEP 1: leave the root at 100% so 1rem follows the user's browser setting. */
+/* COMMON MISTAKE: html { font-size: 10px } ignores a user who set a bigger default. */
+html { font-size: 100%; }
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.columns { display: flex; gap: 32px; flex-wrap: wrap; }
+ul { margin: 0; padding-left: 1.25rem; }
+
+/* STEP 2: rem list. rem always looks at html, so level 1, 2 and 3 are all 1.25rem (20px). */
+/* Analogy: one house unit defined once for the whole building. */
+.rem-list li { font-size: 1.25rem; }
+
+/* STEP 3: em list. em for font-size looks at the PARENT, so it multiplies at each level. */
+/* Level 1 = 1.25em, level 2 = 1.5625em, level 3 = about 1.95em of the base size. */
+/* INTERVIEW TIP: this is why I avoid em for font-size in nested components. */
+/* Analogy: each person is 25% taller than the one next to them. */
+.em-list li { font-size: 1.25em; }
+
+/* STEP 4: buttons. em padding uses the element's OWN font-size, so it scales with the text. */
+.btn { background: #2563eb; color: #fff; border: 0; border-radius: 0.4em; cursor: pointer; font-size: 1rem; }
+.btn { padding: 0.6em 1.2em; }
+/* Only the font-size changes here, padding and radius follow automatically. */
+.btn-large { font-size: 1.5rem; }
+
+/* STEP 5: px for hairlines. A border should stay thin, whatever the font size is. */
+.divider { border: 0; border-top: 1px solid #9ca3af; }

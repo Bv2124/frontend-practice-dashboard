@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1d2433; }
+.page { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+.sim { display: block; margin-bottom: 12px; }
+.panel { background: #fff; border-radius: 12px; padding: 12px 20px 20px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.panel h2 { font-size: 18px; margin: 8px 0; }
+ul { padding-left: 20px; margin: 0; }
+li { margin: 4px 0; }
+.muted { color: #667; }
+button { padding: 6px 14px; font-size: 14px; border-radius: 8px; border: 1px solid #ccd; background: #eef; cursor: pointer; }
+.loading { display: flex; align-items: center; gap: 10px; color: #445; padding: 8px 0; }
+.spinner { width: 18px; height: 18px; border: 3px solid #ccd; border-top-color: #4455cc; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-box { background: #fdecec; border: 1px solid #f0b4b4; color: #8a1f1f; border-radius: 8px; padding: 10px 12px; }
+.error-box p { margin: 0 0 8px; }
+.empty { text-align: center; padding: 16px 0; color: #556; }
+.empty h3 { margin: 0 0 4px; font-size: 16px; }
+.empty p { margin: 0; }

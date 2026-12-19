@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skeleton shimmer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Skeleton shimmer</h1>
+
+      <h2>Loading state</h2>
+      <!-- aria-busy tells assistive tech the region is updating. The blocks are decoration only. -->
+      <article class="card" aria-busy="true">
+        <div class="card-head">
+          <div class="skeleton skeleton-avatar" aria-hidden="true"></div>
+          <div class="card-titles">
+            <div class="skeleton skeleton-line skeleton-title" aria-hidden="true"></div>
+            <div class="skeleton skeleton-line skeleton-subtitle" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="skeleton skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton skeleton-line skeleton-last" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <h2>Loaded state (for size comparison)</h2>
+      <article class="card">
+        <div class="card-head">
+          <div class="avatar" aria-hidden="true">GH</div>
+          <div class="card-titles">
+            <h3 class="title">Grace Hopper</h3>
+            <p class="subtitle">Compiler pioneer</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="text">Wrote one of the first compilers and helped popularise machine independent programming languages.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

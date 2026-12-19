@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-21-prototype-chain",
+  "category": "js-output-questions",
+  "title": "Prototype chain",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "prototype",
+    "inheritance",
+    "objects",
+    "this"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. rex.speak(): Rex barks\n2. parent speak: Rex makes a sound\n3. own name: true | own speak: false\n4. legs from Animal.prototype: 4\n5. after change: 3 | missing key: undefined\n6. chain: rex -> Dog.prototype -> Animal.prototype -> Object.prototype -> null\n7. shadowed: own function\n8. after delete: Rex barks | true",
+  "hints": [
+    "The chain for `rex` is: rex, Dog.prototype, Animal.prototype, Object.prototype, null.",
+    "The first object in the chain that has the property wins.",
+    "Prototype objects are shared and live, not copied."
+  ],
+  "followUps": [
+    "What does `new` do step by step?",
+    "How does `class ... extends` map to this code?",
+    "What is the difference between `__proto__` and `prototype`?"
+  ]
+}

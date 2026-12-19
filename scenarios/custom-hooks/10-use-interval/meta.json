@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-10-use-interval",
+  "category": "custom-hooks",
+  "title": "useInterval",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "useEffect", "useRef", "closures", "timers"],
+  "type": "react",
+  "entry": "useInterval.js",
+  "hints": [
+    "`setInterval` inside `useEffect` is easy. The hard part is that the callback you pass changes on every render, so a naive `useEffect(..., [])` keeps calling the FIRST version of it (a stale closure).",
+    "Do not put `callback` in the dependency array of the interval effect, or you will restart the timer on every render. Store the latest callback in a ref instead: `const saved = useRef(callback)`.",
+    "Use two effects. Effect A: `saved.current = callback` (runs after every callback change). Effect B: `setInterval(() => saved.current(), delay)` with `[delay]` as the only dependency, and `return () => clearInterval(id)`.",
+    "Treat `delay === null` as 'paused': return early from effect B without creating a timer."
+  ],
+  "followUps": [
+    "Why not just put `callback` in the dependency array of the effect?",
+    "How would you add a `immediate` option that fires the callback once right away?",
+    "setInterval drifts and is throttled in background tabs. How would you build an accurate countdown?",
+    "How would you write a test for this hook with fake timers?"
+  ]
+}

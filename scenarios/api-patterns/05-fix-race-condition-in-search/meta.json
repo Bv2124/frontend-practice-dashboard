@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-05-fix-race-condition-in-search",
+  "category": "api-patterns",
+  "title": "Fix race condition in search",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useEffect", "AbortController", "race-condition", "fetch"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "The bug: requests are fired in order but answered out of order. A slow answer for \"a\" can arrive after the fast answer for \"app\" and overwrite it.",
+    "Inside the effect create `const controller = new AbortController()` and pass `{ signal: controller.signal }` to `searchFruits`. Return `() => controller.abort()` from the effect.",
+    "An aborted request rejects with `err.name === \"AbortError\"`. Return early in `.catch` for it, so it does not become an error message.",
+    "Add `let ignore = false;` before the request, set `ignore = true` in the cleanup and check it in `.then`. This protects you even when the API cannot be aborted."
+  ],
+  "followUps": [
+    "How is debouncing different from fixing a race condition? Do you need both?",
+    "Can you fix this without AbortController? What does the `ignore` flag do?",
+    "What would you store to detect a stale response if there were no effect cleanup (request id counter)?",
+    "How do React Query or SWR avoid this problem for you?"
+  ]
+}

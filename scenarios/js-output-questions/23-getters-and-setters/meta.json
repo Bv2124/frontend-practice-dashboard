@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-23-getters-and-setters",
+  "category": "js-output-questions",
+  "title": "Getters and setters",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "objects",
+    "getters-setters",
+    "classes",
+    "properties"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. get: Ada Lovelace\n2. after set: Grace | Hopper\n3. keys: first,last,fullName\n4. JSON: {\"first\":\"Grace\",\"last\":\"Hopper\",\"fullName\":\"Grace Hopper\"}\n5. descriptor: get,set,enumerable,configurable\n6. getter only: 42\n7. celsius: 100 | fahrenheit: 212\n8. own keys: 0 | on prototype: true\n9. TypeError: number expected\n10. TypeError: Cannot set property celsius of #<Temperature> which has only a getter",
+  "hints": [
+    "The getter runs on every read and the setter on every assignment.",
+    "Look at where the accessor lives: on the object itself or on the prototype?",
+    "A property with only `get` ignores assignment in sloppy mode."
+  ],
+  "followUps": [
+    "What does `Object.getOwnPropertyDescriptor` return for an accessor?",
+    "How would you cache the result of an expensive getter?",
+    "How do getters and setters interact with `Object.defineProperty`?"
+  ]
+}

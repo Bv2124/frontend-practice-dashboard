@@ -1,0 +1,20 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f4f5f7; color: #222; }
+.card { background: #fff; padding: 20px 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); max-width: 520px; margin: 0 auto 16px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+button { padding: 6px 14px; font-size: 15px; border-radius: 8px; border: 1px solid #ccd; background: #eef; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+input, select { padding: 6px 8px; font-size: 15px; border: 1px solid #bbc; border-radius: 6px; }
+.muted { color: #667; font-size: 14px; }
+.error { color: #b00020; }
+.ok { color: #0a7a2f; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #e6e8ff; font-size: 13px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; }
+.modal { background: #fff; padding: 20px 24px; border-radius: 12px; min-width: 260px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid #ccd; }
+.tab { border-radius: 8px 8px 0 0; background: #f0f0f5; }
+.tab[aria-selected="true"] { background: #dde; font-weight: 700; }
+.panel { padding: 12px 4px; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.field { display: grid; gap: 4px; margin: 10px 0; }
+.clip { overflow: hidden; height: 60px; border: 2px dashed #99a; padding: 8px; position: relative; }

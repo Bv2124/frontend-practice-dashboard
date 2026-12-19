@@ -1,0 +1,22 @@
+{
+  "id": "js-implementations-33-function-decorators-withlogging-withtiming-withretry-withcache",
+  "category": "js-implementations",
+  "title": "Function decorators withLogging, withTiming, withRetry, withCache (the JS equivalent of Python decorators)",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["higher-order-functions", "closures", "promises", "caching", "decorators"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A decorator is a function that takes a function and returns a NEW function with the same signature plus extra behaviour: `const withX = (fn) => function (...args) { ... fn.apply(this, args) ... }`.",
+    "`withLogging` and `withTiming`: call `fn`, and if the result is a promise, log in `.finally` / after it settles, otherwise log right away. Take the logger as an option so output can be captured.",
+    "`withRetry`: an async wrapper with a loop that awaits `fn(...args)` and retries on failure up to `retries` times, then rethrows the last error.",
+    "`withCache`: a `Map` from a key (default `JSON.stringify(args)`) to the result. For async functions cache the PROMISE, and delete it if it rejects.",
+    "Decorators stack: `withLogging(withCache(fn))`. A small `compose` helper applies them from the inside out."
+  ],
+  "followUps": [
+    "How do Python decorators (`@decorator` syntax) map to this? What is `functools.wraps` in JavaScript terms?",
+    "How would you preserve the original function's `name` and `length` on the wrapper?",
+    "Why does the order matter when you stack `withRetry` and `withCache`?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-02-palindrome",
+  "category": "dsa-for-frontend",
+  "title": "Palindrome",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "strings",
+    "two-pointers",
+    "regex"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "First decide what to compare: only letters and digits, ignoring case.",
+    "Two pointers from both ends. Skip characters that are not letters or digits.",
+    "Do not build a cleaned copy if you want O(1) space: move the pointers past punctuation inside the loop."
+  ],
+  "followUps": [
+    "How would you make it O(1) extra space?",
+    "How would you check if a string can become a palindrome after deleting at most one character?",
+    "How does your solution treat accented letters such as 'é'?",
+    "How would you find the longest palindromic substring?"
+  ]
+}

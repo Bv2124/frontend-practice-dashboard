@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-42-async-function-return-values",
+  "category": "js-output-questions",
+  "title": "async function return values",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "async-await",
+    "promises",
+    "event-loop",
+    "error-handling"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. true\n2. Promise { 1 }\n3. Promise { <pending> }\n4. Promise { undefined }\n5. [ 1, 2, undefined ]\n6. c failed\n7. rejected outside: c failed\n8. caught locally\n9. inside, before await\n10. after calling order()\n11. inside, after await\n12. done",
+  "hints": [
+    "An `async` function ALWAYS returns a promise, whatever you `return`.",
+    "Returning a promise from an async function makes the outer promise follow it (it does not nest).",
+    "`return promise` inside `try` skips the `catch`; `return await promise` does not."
+  ],
+  "followUps": [
+    "What is the difference between `return p` and `return await p` inside `try/catch`?",
+    "Does `await` on a non-promise value still pause the function?",
+    "How would you run several async functions in parallel and keep all results?"
+  ]
+}

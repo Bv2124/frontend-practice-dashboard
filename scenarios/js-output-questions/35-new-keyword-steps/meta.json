@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-35-new-keyword-steps",
+  "category": "js-output-questions",
+  "title": "new keyword steps",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "new",
+    "prototype",
+    "constructors",
+    "this"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "A. this is a Person: true\n1. hi Ada true\n2. { b: 2 }\n3. ReturnsPrimitive { a: 1 }\n4. TypeError\nA. this is a Person: true\n5. Person { name: 'Bob' } true hi Bob",
+  "hints": [
+    "`new` creates an empty object whose prototype is `Constructor.prototype`, then runs the constructor with `this` set to it.",
+    "If the constructor returns an OBJECT, that object replaces the new one; returning a primitive is ignored.",
+    "Forgetting `new` in strict mode leaves `this` as `undefined`."
+  ],
+  "followUps": [
+    "How do ES6 classes protect you from forgetting `new`?",
+    "What is `new.target`?",
+    "What does `Object.create(proto)` do compared to `new`?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-12-promise-race-polyfill",
+  "category": "js-implementations",
+  "title": "Promise.race polyfill",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["promises", "Promise.race", "async", "polyfill", "timeout"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The first input that settles decides the result, fulfilled or rejected.",
+    "Attach `resolve` and `reject` of the new promise directly to every input: `Promise.resolve(item).then(resolve, reject)`. A promise can only settle once, so later results are ignored.",
+    "An empty iterable never settles (the promise stays pending forever). That is the native behaviour, do not \"fix\" it."
+  ],
+  "followUps": [
+    "How do you use `Promise.race` to add a timeout to a fetch?",
+    "Does `race` cancel the losing promises? How would you cancel a fetch (AbortController)?",
+    "What is the difference between `race` and `Promise.any`?",
+    "What happens with `Promise.race([])`?"
+  ]
+}

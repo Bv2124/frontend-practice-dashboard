@@ -1,0 +1,23 @@
+{
+  "id": "css-html-11-skeleton-shimmer",
+  "category": "css-html",
+  "title": "Skeleton shimmer",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["animation", "gradients", "css-variables", "loading-states"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "A skeleton block is a grey rounded box. Make one reusable class: `.skeleton { background: #e5e7eb; border-radius: 6px; }` and size the variants (`.skeleton-avatar`, `.skeleton-line`).",
+    "Shimmer = a light highlight sliding across. Use `background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%); background-size: 200% 100%;`.",
+    "Animate `background-position` from `200% 0` to `-200% 0` with `@keyframes shimmer`, `1.4s linear infinite`.",
+    "Layout shift: give the skeleton the same dimensions as the real content (avatar 48px, line heights), so nothing jumps when real data arrives.",
+    "Mark the loading region with `aria-busy=\"true\"` and hide the placeholder blocks from assistive tech (`aria-hidden=\"true\"`)."
+  ],
+  "followUps": [
+    "Skeleton or spinner: when would you choose each?",
+    "How do you avoid layout shift when the real content replaces the skeleton?",
+    "Why is animating background-position not the cheapest option, and what is a GPU friendly alternative?",
+    "How do you make a skeleton accessible?"
+  ]
+}

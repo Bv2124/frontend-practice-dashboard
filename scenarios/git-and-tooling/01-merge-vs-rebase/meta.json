@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-01-merge-vs-rebase",
+  "category": "git-and-tooling",
+  "title": "Merge vs rebase",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["git", "merge", "rebase", "history"],
+  "type": "readonly",
+  "hints": [
+    "Think about what each command does to the commit graph: one adds a new commit, the other rewrites commits.",
+    "Ask who else has the commits. Rewritten history is only safe on commits nobody else has pulled.",
+    "A common team rule: rebase your own local feature branch onto main, then merge (or squash merge) it into main."
+  ],
+  "followUps": [
+    "What does git pull --rebase do and why would a team set it as the default?",
+    "You rebased a branch that was already pushed. How do you push it safely, and what can go wrong?",
+    "What is a squash merge and how does it compare with a rebase followed by a merge?",
+    "How do you undo a rebase that went wrong?"
+  ]
+}

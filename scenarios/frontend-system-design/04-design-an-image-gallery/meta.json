@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-04-design-an-image-gallery",
+  "category": "frontend-system-design",
+  "title": "Design an image gallery",
+  "difficulty": "medium",
+  "timeMinutes": 45,
+  "tags": ["system-design", "images", "lazy-loading", "virtualisation", "accessibility"],
+  "type": "readonly",
+  "hints": [
+    "Images dominate the page weight. Start with formats, responsive sizes, and a CDN that resizes on the fly.",
+    "A justified or masonry layout needs each image's aspect ratio before the image loads, otherwise the layout shifts.",
+    "The lightbox is a dialog: focus trap, Escape, arrow keys, and preloading the neighbours."
+  ],
+  "followUps": [
+    "How would you implement drag and drop upload with progress and resumable uploads?",
+    "How would you do a masonry layout without layout shift?",
+    "How would you support pinch zoom and pan in the lightbox on touch devices?",
+    "How would you share a deep link to a specific photo in the lightbox?"
+  ]
+}

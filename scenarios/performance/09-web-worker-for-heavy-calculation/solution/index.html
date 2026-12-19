@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Worker demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Count primes</h1>
+      <p class="hint">The spinner is a CSS animation. If it freezes, the main thread is blocked.</p>
+      <div class="row"><div class="spinner" aria-hidden="true"></div><span id="status">Idle</span></div>
+
+      <label>
+        Count primes below
+        <input id="limit" type="number" value="3000000" min="1" step="100000" />
+      </label>
+
+      <div class="row">
+        <button id="run-main">Run on main thread</button>
+        <button id="run-worker">Run in Web Worker</button>
+        <button id="cancel" disabled>Cancel</button>
+      </div>
+
+      <div id="result" aria-live="polite">Result will appear here</div>
+    </main>
+    <script src="/index.js"></script>
+  </body>
+</html>

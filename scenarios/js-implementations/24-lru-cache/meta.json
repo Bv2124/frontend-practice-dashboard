@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-24-lru-cache",
+  "category": "js-implementations",
+  "title": "LRU cache",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["cache", "map", "data-structures", "classes"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You need O(1) lookup AND a way to know which key is oldest. A JavaScript `Map` remembers insertion order.",
+    "To mark a key as 'recently used', delete it and set it again. It moves to the end of the Map.",
+    "The least recently used key is the FIRST key: `map.keys().next().value`.",
+    "In `put`, update an existing key (and refresh it) before checking the capacity."
+  ],
+  "followUps": [
+    "How would you implement it without relying on Map insertion order (hash map plus doubly linked list)?",
+    "How would you add a TTL (time to live) per entry?",
+    "What are the alternatives to LRU (LFU, FIFO) and when would you pick them?"
+  ]
+}

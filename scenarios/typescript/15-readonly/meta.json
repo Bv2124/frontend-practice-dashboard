@@ -1,0 +1,28 @@
+{
+  "id": "typescript-15-readonly",
+  "category": "typescript",
+  "title": "readonly",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "readonly",
+    "immutability",
+    "arrays",
+    "utility-types"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. point: { x: 1, y: 2 }\n2. sum: 6 9\n3. addTag: [ 'a', 'b' ] original: [ 'a' ]\n4. shallow age: 31 deep: 30\n5. sorted: [ 1, 2, 3 ] original: [ 3, 1, 2 ]\n6. frozen level: 1",
+  "hints": [
+    "`readonly` on a property blocks assignment. `readonly string[]` (same as `ReadonlyArray<string>`) removes `push`, `pop`, `sort` and index assignment.",
+    "A function that only reads an array should take `readonly T[]`. Then callers can pass both mutable and readonly arrays, and the function cannot mutate them.",
+    "`Readonly<T>` is SHALLOW: nested objects and arrays stay mutable. Write a recursive `DeepReadonly<T>` for nested data.",
+    "Return new arrays and objects (`[...items, item]`, `{ ...user, name }`) instead of mutating. Use `toSorted` or `[...items].sort(...)` rather than `items.sort(...)`."
+  ],
+  "followUps": [
+    "`readonly` is compile-time only. How do you enforce immutability at runtime?",
+    "Why can you assign a `string[]` to a `readonly string[]` but not the reverse?",
+    "Why is `Readonly<T>` shallow, and how do you make it deep?",
+    "What is the difference between `const x = ...` and a `readonly` property?"
+  ]
+}

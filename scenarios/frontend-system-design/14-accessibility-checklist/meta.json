@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-14-accessibility-checklist",
+  "category": "frontend-system-design",
+  "title": "Accessibility checklist",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["a11y", "aria", "keyboard", "wcag"],
+  "type": "readonly",
+  "hints": [
+    "Structure your answer around the POUR principles: Perceivable, Operable, Understandable, Robust.",
+    "Native HTML elements give you keyboard support, roles and focus for free. ARIA is for what HTML cannot express, and no ARIA is better than bad ARIA."
+  ],
+  "followUps": [
+    "How do you make a custom modal dialog accessible?",
+    "How do you announce an async search result count to a screen reader?",
+    "What do automated tools like axe catch, and what do they miss?",
+    "How do you stop accessibility regressions after you fix them once?"
+  ]
+}

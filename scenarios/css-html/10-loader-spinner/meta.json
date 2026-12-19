@@ -1,0 +1,23 @@
+{
+  "id": "css-html-10-loader-spinner",
+  "category": "css-html",
+  "title": "Loader spinner",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["animation", "keyframes", "transform", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Ring spinner: a square with `border: 4px solid #e5e7eb; border-top-color: #2563eb; border-radius: 50%;` then `animation: spin 0.8s linear infinite;`.",
+    "`@keyframes spin { to { transform: rotate(360deg); } }`. Use `linear` timing, otherwise the spinner speeds up and slows down every turn.",
+    "Bouncing dots: three spans with the same animation and `animation-delay` of `0s`, `0.15s`, `0.3s`.",
+    "Indeterminate bar: a child bar that slides with `transform: translateX(-100%)` to `translateX(100%)`, clipped by the parent with `overflow: hidden`.",
+    "Animate only `transform` and `opacity`. They run on the compositor and do not trigger layout."
+  ],
+  "followUps": [
+    "Why animate transform and opacity instead of width or left?",
+    "Why linear for a spinner and ease for a hover?",
+    "How do you respect prefers-reduced-motion for a loader?",
+    "What ARIA attributes does a loading indicator need?"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-04-tdz-with-let-and-const",
+  "category": "js-output-questions",
+  "title": "TDZ with let and const",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "hoisting",
+    "tdz",
+    "var-let",
+    "scope"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. ReferenceError: Cannot access 'early' before initialization\n2. after declaration: now initialised\n3. ReferenceError: Cannot access 'level' before initialization\n4. after inner declaration: inner\n5. typeof missing: undefined\n6. ReferenceError: Cannot access 'late' before initialization\n7. ReferenceError: Cannot access 'b' before initialization\n8. pair(1): 1,2",
+  "hints": [
+    "The inner `let` is hoisted to the top of its block, but it is not initialised yet.",
+    "That inner binding hides the outer one for the entire block, even above its line.",
+    "`typeof undeclaredName` is fine, but `typeof` of a name in the TDZ throws."
+  ],
+  "followUps": [
+    "Why was the TDZ introduced instead of making `let` behave like `var`?",
+    "Does `class` have a TDZ?",
+    "How does a transpiler (Babel) emulate the TDZ?"
+  ]
+}

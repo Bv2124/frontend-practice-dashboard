@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-07-package-lock-and-why-it-matters",
+  "category": "git-and-tooling",
+  "title": "package-lock and why it matters",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["npm", "package-lock", "dependencies", "reproducibility"],
+  "type": "readonly",
+  "hints": [
+    "package.json holds ranges. The lock file holds the exact versions that were actually installed.",
+    "Think about two developers and CI installing on different days. What decides if they get the same tree?",
+    "npm ci reads the lock file and fails if it disagrees with package.json. npm install may rewrite it."
+  ],
+  "followUps": [
+    "Should you commit package-lock.json for a library you publish to npm? For an application?",
+    "How do you resolve a merge conflict in package-lock.json?",
+    "What is the lock file integrity field and what attack does it help against?",
+    "What are the equivalents in yarn and pnpm?"
+  ]
+}

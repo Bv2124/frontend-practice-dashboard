@@ -1,0 +1,22 @@
+{
+  "id": "css-html-18-em-vs-rem-vs-px",
+  "category": "css-html",
+  "title": "em vs rem vs px",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["units", "rem", "em", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "`rem` is relative to the root (`html`) font size, so it never compounds. `em` is relative to the element's own (parent's, for font-size) font size, so nesting compounds.",
+    "For the nested list: with `font-size: 1.25em` on every `li`, each level is 1.25 times its parent. With `1.25rem` every level is the same size.",
+    "For padding in `em`, the padding scales with the element's own font-size. That is great for buttons: bigger text gives bigger padding.",
+    "Do not set `html { font-size: 10px }`. Use `62.5%` at most, or better leave 100% so the user's browser setting is respected."
+  ],
+  "followUps": [
+    "Why is setting the root font size in px an accessibility problem?",
+    "What does `em` refer to when used for `font-size` vs for `padding` or `width`?",
+    "When would you still use `px`?",
+    "What is the difference between `rem` and `%` for font sizes?"
+  ]
+}

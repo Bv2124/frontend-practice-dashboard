@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-30-toast-notifications-system",
+  "category": "react-machine-coding",
+  "title": "Toast notifications system",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["context", "useEffect", "custom-hooks", "accessibility"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Keep the list of toasts in a provider component and expose `addToast` and `removeToast` through context. Wrap the demo content with the provider.",
+    "Give every toast a unique id (a `useRef` counter is enough). Remove by id with `filter`, add with a new array.",
+    "Auto dismiss belongs inside the `Toast` component: `useEffect` with `setTimeout`, and return `() => clearTimeout(timer)`.",
+    "The container should be an `aria-live=\"polite\"` region so screen readers announce new toasts."
+  ],
+  "followUps": [
+    "How would you pause the timer while the user hovers a toast?",
+    "How would you limit the stack to 3 visible toasts?",
+    "Why use context here instead of passing props down?",
+    "How would you let non-React code (an Axios interceptor) show a toast?"
+  ]
+}

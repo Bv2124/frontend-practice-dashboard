@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-19-object-freeze-is-shallow",
+  "category": "js-output-questions",
+  "title": "Object.freeze is shallow",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "objects",
+    "immutability",
+    "freeze",
+    "strict-mode"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. top level: 80 undefined\n2. nested: remote 1,2\n3. frozen? true false\n4. TypeError: Cannot assign to read only property 'port' of object '#<Object>'\n5. TypeError: Cannot add property 1, object is not extensible\n6. deep frozen host: localhost",
+  "hints": [
+    "Ask for each write: is it on the frozen object itself, or on something nested inside it?",
+    "Sloppy mode ignores the blocked write. Strict mode throws.",
+    "`push` on a frozen array throws a TypeError even in sloppy mode."
+  ],
+  "followUps": [
+    "Write a `deepFreeze` function.",
+    "What is the difference between `Object.freeze`, `Object.seal` and `Object.preventExtensions`?",
+    "Does freezing hurt performance? How do libraries like Immer help?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-04-hardest-bug-you-fixed",
+  "category": "behavioural-and-projects",
+  "title": "Hardest bug you fixed",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["debugging", "star", "problem-solving"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Pick a bug where the cause was not obvious: intermittent, environment specific or timing related.",
+    "Tell the investigation as a story of hypotheses: what you suspected, how you tested it, what you ruled out.",
+    "Finish with the fix AND the prevention (test, lint rule, monitoring)."
+  ],
+  "followUps": [
+    "How did you reproduce it?",
+    "What tools did you use to find the root cause?",
+    "How did you make sure it would not come back?",
+    "Did anyone else help, and how did you ask for help?"
+  ]
+}

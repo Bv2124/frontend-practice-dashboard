@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-39-date-gotchas",
+  "category": "js-output-questions",
+  "title": "Date gotchas",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "date",
+    "time",
+    "mutation",
+    "gotchas"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. 2024-01-31T12:00:00.000Z\n2. 0\n3. 3 2024 31\n4. 2024-03-02T12:00:00.000Z\n5. 2024-01-01T00:00:00.000Z\n6. 29\n7. 2021-01-01T00:00:00.000Z\n8. false false true true\n9. 3000\n10. NaN Invalid Date true\n11. 1999\n12. 2024-03-10T00:00:00.000Z",
+  "hints": [
+    "Months are zero based (0 = January) but days of the month start at 1.",
+    "`setMonth`, `setDate` and the constructor roll over: February 31 becomes March 2 or 3.",
+    "`Date` objects are mutable and compared by reference; compare with `getTime()`."
+  ],
+  "followUps": [
+    "Why is `new Date('2024-03-10')` different from `new Date('2024-03-10T00:00:00')`?",
+    "How do you avoid time zone bugs when working with dates?",
+    "What would you use instead of `Date` today (Temporal, date-fns, Intl)?"
+  ]
+}

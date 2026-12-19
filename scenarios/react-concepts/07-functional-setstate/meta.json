@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-07-functional-setstate",
+  "category": "react-concepts",
+  "title": "Functional setState",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["useState", "state", "closures", "batching"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`setCount(count + 1)` uses the `count` of the **current render**. Three calls in one handler all use the same old number, so they all set the same value.",
+    "`setCount(c => c + 1)` gives you the latest queued state. Each updater runs on the result of the previous one.",
+    "Use the functional form whenever the new state is based on the previous state: counters, toggles, appending to arrays, updating objects (`setUser(u => ({ ...u, age: u.age + 1 }))`)."
+  ],
+  "followUps": [
+    "What does React do with a queue of updater functions?",
+    "Does `setCount(5)` followed by `setCount(c => c + 1)` give 6?",
+    "Why does the delayed (setTimeout) case also break with the direct form?",
+    "When is the direct form `setX(value)` perfectly fine?"
+  ]
+}

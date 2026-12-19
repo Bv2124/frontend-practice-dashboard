@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive hamburger menu</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#">Acme</a>
+
+      <!-- The button and the nav MUST be siblings, button first: the CSS uses the + selector. -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="main-menu" class="menu" aria-label="Primary">
+        <ul>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="page">
+      <h1>Resize me</h1>
+      <p>Below 768px the links hide behind the button. At 768px and up they sit in a row.</p>
+    </main>
+
+    <script src="/index.js"></script>
+  </body>
+</html>

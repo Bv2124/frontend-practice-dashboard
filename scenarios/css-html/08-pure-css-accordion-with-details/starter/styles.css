@@ -1,0 +1,25 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; background: #f3f4f6; }
+.page { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+.accordion { display: grid; gap: 0.5rem; }
+details { background: #fff; border: 1px solid #d1d5db; border-radius: 0.6rem; overflow: hidden; }
+.panel p { margin: 0; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: style the summary: display: block (or flex), padding, font-weight, cursor: pointer,
+   position: relative. Hide the default marker:
+   list-style: none;  and  summary::-webkit-details-marker { display: none; } */
+summary {}
+
+/* TODO 2: draw the icon with summary::after: content "+", positioned on the right (absolute or flex),
+   big and in a blue accent colour. */
+
+/* TODO 3: open state. details[open] gets a blue border; details[open] summary::after shows "\2212" (a minus)
+   or rotates. Put a border-top on .panel and give it padding. */
+
+/* TODO 4: keyboard focus. summary:focus-visible { outline: 3px solid ...; outline-offset: -3px; } */
+
+/* TODO 5: fade in the panel when it opens with a @keyframes fade (opacity 0 to 1) applied to
+   details[open] .panel. Disable it inside @media (prefers-reduced-motion: reduce). */

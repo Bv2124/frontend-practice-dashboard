@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-36-instanceof",
+  "category": "js-output-questions",
+  "title": "instanceof",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "instanceof",
+    "prototype",
+    "classes",
+    "objects"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. true true true\n2. true true object\n3. false true\n4. true true true\n5. false\n6. false\n7. true false\n8. false\n9. TypeError",
+  "hints": [
+    "`x instanceof C` walks the prototype chain of `x` looking for `C.prototype`.",
+    "Primitives are never instances of their wrapper classes, but wrapper objects are.",
+    "The check is dynamic: replacing `C.prototype` later can break it."
+  ],
+  "followUps": [
+    "How does `Symbol.hasInstance` customise `instanceof`?",
+    "Why is `Array.isArray` safer than `instanceof Array` across iframes?",
+    "What is the difference between `instanceof` and `typeof`?"
+  ]
+}

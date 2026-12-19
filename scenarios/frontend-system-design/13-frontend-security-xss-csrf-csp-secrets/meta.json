@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-13-frontend-security-xss-csrf-csp-secrets",
+  "category": "frontend-system-design",
+  "title": "Frontend security (XSS, CSRF, CSP, secrets)",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["security", "xss", "csrf", "csp", "auth"],
+  "type": "readonly",
+  "hints": [
+    "Think in layers: prevent the bug (escaping), limit the damage (CSP, HttpOnly cookies), and detect it (reporting, monitoring).",
+    "Anything shipped to the browser is public. A secret in frontend code or a NEXT_PUBLIC_ variable is not a secret."
+  ],
+  "followUps": [
+    "Where would you store a JWT and why?",
+    "Does React protect you from XSS completely? Where does it not?",
+    "How does SameSite change your CSRF defence?",
+    "How would you roll out a strict CSP to an existing app without breaking it?"
+  ]
+}

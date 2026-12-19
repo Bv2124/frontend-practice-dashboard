@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-24-file-explorer-tree",
+  "category": "react-machine-coding",
+  "title": "File explorer tree",
+  "difficulty": "hard",
+  "timeMinutes": 45,
+  "tags": ["recursion", "immutability", "state", "a11y"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "A node is `{ id, name, type: \"file\" | \"folder\", children? }`. Render with a recursive `TreeNode`: a file renders a row, a folder renders a row plus a nested list of `TreeNode`s.",
+    "Open / closed is per-folder UI state: keep `open` in `useState` INSIDE `TreeNode`. The selected file is shared, so `selectedId` lives in `App` and is passed down.",
+    "Add and delete are pure recursive functions over the tree: `addNode(node, parentId, newNode)` and `removeNode(node, id)`. Return new objects with `map` / `filter`, never `push`.",
+    "Sort at render time (folders first, then A to Z) on a COPY: `[...children].sort(...)`. Reject duplicate names inside the same folder before adding. Add `role=\"tree\"`, `role=\"treeitem\"` and `aria-expanded` for accessibility."
+  ],
+  "followUps": [
+    "How would you add full keyboard navigation (Up, Down, Left, Right, Home, End) like the WAI-ARIA tree pattern?",
+    "How would you rename a node inline, and what has to change in the recursive update helper?",
+    "How would you load folder contents lazily from an API only when a folder is first opened?",
+    "How would you support drag and drop to move nodes between folders?"
+  ]
+}

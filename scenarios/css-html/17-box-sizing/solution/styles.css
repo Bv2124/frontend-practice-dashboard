@@ -1,0 +1,39 @@
+/**
+ * WHAT:  A three column row and a fixed width box that stay the size we declare,
+ *        thanks to a global box-sizing: border-box reset.
+ * WHY:   "What is box-sizing?" is a classic. It tests that you know the box model:
+ *        width + padding + border (content-box) vs width includes them (border-box).
+ * HOW:   One rule on *, *::before, *::after switches every box to border-box.
+ *        No widths or paddings are changed.
+ * EDGE CASES: margin is never included; pseudo elements need the reset too;
+ *        flex-wrap means an oversized column wraps instead of shrinking.
+ */
+
+/* STEP 1: the global reset. Put it first so every other rule builds on it. */
+/* Analogy: you now give the size of the whole parcel, not just of the item inside. */
+/* INTERVIEW TIP: say that this is why 33.33% + padding no longer overflows. */
+/* COMMON MISTAKE: using only * and forgetting ::before and ::after. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body { font-family: system-ui, sans-serif; margin: 16px; }
+
+/* STEP 2: the row. Columns are 33.33% each, and with border-box that is the TOTAL width. */
+.row { display: flex; flex-wrap: wrap; width: 100%; background: #e5e7eb; }
+.col {
+  width: 33.33%;
+  padding: 16px;
+  border: 4px solid #2563eb;
+  background: #dbeafe;
+}
+
+/* STEP 3: the fixed box. Total width stays 200px; the content area is 200 - 40 - 4 = 156px. */
+.demo-content {
+  width: 200px;
+  padding: 20px;
+  border: 2px solid #059669;
+  background: #d1fae5;
+}

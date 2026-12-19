@@ -1,0 +1,29 @@
+{
+  "id": "typescript-04-partial-pick-omit-record",
+  "category": "typescript",
+  "title": "Partial, Pick, Omit, Record",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": [
+    "utility-types",
+    "partial",
+    "pick",
+    "omit",
+    "record"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. updated: { id: 1, name: 'Asha K', email: 'asha@example.com', role: 'admin' }\n2. preview: { id: 2, name: 'Ben' }\n3. created: { id: 3, name: 'Cara', email: 'cara@example.com', role: 'member' }\n4. counts: { admin: 1, member: 2 }\n5. bad is only here so TypeScript checks it: object",
+  "hints": [
+    "Do not copy and paste the `User` fields into new interfaces. Derive each new type from `User` with a utility type.",
+    "`Pick<User, \"id\" | \"name\">` keeps only those keys. `Omit<User, \"id\">` keeps everything except those keys. `Partial<T>` makes every field optional.",
+    "You can combine them: a patch should not be able to change the id, so use `Partial<Omit<User, \"id\">>`.",
+    "`Record<K, V>` builds an object type from a union of keys: `Record<User[\"role\"], number>` forces you to list every role."
+  ],
+  "followUps": [
+    "How would you write `Partial` yourself with a mapped type?",
+    "What is the difference between `Omit` and `Exclude`?",
+    "When would you choose `Record<string, T>` over an index signature or a `Map`?",
+    "How do `Required<T>` and `Readonly<T>` fit in?"
+  ]
+}

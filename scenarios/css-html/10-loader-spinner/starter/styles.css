@@ -1,0 +1,34 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 32rem; margin: 0 auto; padding: 1.5rem; }
+.demo { padding: 1rem 0; border-bottom: 1px solid #e5e7eb; }
+.demo h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+/* Visually hidden but still read by screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: .loader-ring is a 48px square circle: width/height 48px, border 4px solid #e5e7eb,
+   border-top-color #2563eb, border-radius 50%, and animation: spin 0.8s linear infinite. */
+.loader-ring {}
+
+/* TODO 2: define @keyframes spin that rotates from 0 to 360deg (a single `to` block is enough). */
+
+/* TODO 3: .loader-dots is a flex row with gap 8px. Each .dot is a 12px blue circle with
+   animation: bounce 0.9s ease-in-out infinite. Stagger with .dot:nth-child(2) and (3)
+   animation-delay (0.15s, 0.3s). Write @keyframes bounce (0%, 80%, 100% translateY(0) / 40% translateY(-10px)). */
+.loader-dots {}
+.dot {}
+
+/* TODO 4: .loader-bar is a 200px x 6px grey track (background #e5e7eb, border-radius 999px,
+   overflow hidden, position relative). .bar is a blue segment 40% wide and full height that
+   animates with @keyframes slide from translateX(-100%) to translateX(250%). */
+.loader-bar {}
+.bar {}
+
+/* TODO 5: inside @media (prefers-reduced-motion: reduce) replace the spinning with a gentle
+   pulse (animation: pulse 1.6s ease-in-out infinite, opacity 1 to 0.4) for all three loaders. */

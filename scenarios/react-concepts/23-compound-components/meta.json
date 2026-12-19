@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-23-compound-components",
+  "category": "react-concepts",
+  "title": "Compound components",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["compound-components", "context", "patterns", "a11y"],
+  "type": "react",
+  "entry": "Tabs.js",
+  "hints": [
+    "The parent `Tabs` owns the state (`activeValue`) and shares it through a Context. The sub-components read the context instead of getting props.",
+    "Create `TabsContext = createContext(null)`. In `Tabs`, provide `{ active, setActive }`. Write a `useTabs()` hook that throws a clear error when used outside `<Tabs>`.",
+    "`Tab` renders a button with `role=\"tab\"` and `aria-selected={active === value}`; `Panel` renders its children only when `active === value`.",
+    "Attach the children as static properties so the API reads well: `Tabs.List = TabList; Tabs.Tab = Tab; Tabs.Panel = Panel;`."
+  ],
+  "followUps": [
+    "How would you make it work as controlled and uncontrolled (value / defaultValue / onChange)?",
+    "How does this differ from passing `tabs=[{label, content}]` as a prop?",
+    "How would you add keyboard navigation (arrow keys) and roving tabindex?",
+    "What are the downsides of using Context for this (re-renders, children must be direct)?"
+  ]
+}

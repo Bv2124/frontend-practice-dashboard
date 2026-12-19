@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-40-arr-length-0",
+  "category": "js-output-questions",
+  "title": "arr.length = 0",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "arrays",
+    "references",
+    "mutation"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ 1, 2 ]\n2. [ 1, 2, <2 empty items> ]\n3. [] true []\n4. [ 1, 2, 3 ] []\n5. []\n6. 6 [ 1, 2, 3, <2 empty items>, 6 ]\n7. RangeError\n8. [] [ 1, 2, 3 ]",
+  "hints": [
+    "`length` is writable: shrinking it deletes elements, growing it creates holes.",
+    "`arr = []` makes a NEW array; `arr.length = 0` empties the SAME array.",
+    "Other variables that point to the same array see the change only with `length = 0`."
+  ],
+  "followUps": [
+    "Which way of clearing an array is right for a `const` array shared between modules?",
+    "What does `arr.splice(0)` return and how does it differ from `length = 0`?",
+    "How would you clear an array stored in React state?"
+  ]
+}

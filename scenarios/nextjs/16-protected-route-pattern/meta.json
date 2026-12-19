@@ -1,0 +1,22 @@
+{
+  "id": "nextjs-16-protected-route-pattern",
+  "category": "nextjs",
+  "title": "Protected route pattern",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["middleware", "auth", "redirect", "roles"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Keep the decision in one pure function: `guard(request, session, now)` returns a plain object such as `{ action: \"redirect\", location }`. The real middleware only turns it into a `NextResponse`.",
+    "Match prefixes on segment boundaries: `/admin` and `/admin/users` are protected, `/administrator` is not.",
+    "Send logged out users to `/login?next=<original path>` and encode the value with `encodeURIComponent`.",
+    "Never redirect to a `next` value you did not check. Only accept paths that start with a single `/`, otherwise `//evil.com` becomes an open redirect."
+  ],
+  "followUps": [
+    "Why is a middleware check not enough on its own? Where else must you check authorization?",
+    "What is an open redirect and how does the `next` parameter create one?",
+    "How would you verify a signed session cookie inside middleware running on the Edge runtime?",
+    "How do you avoid a redirect loop between `/login` and a protected page?"
+  ]
+}

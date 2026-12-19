@@ -1,0 +1,22 @@
+{
+  "id": "css-html-08-pure-css-accordion-with-details",
+  "category": "css-html",
+  "title": "Pure CSS accordion with details",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["details", "accessibility", "pseudo-classes", "transitions"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "The HTML is already a proper accordion: each item is `<details>` with a `<summary>` and a body. The browser handles open and close, keyboard and screen readers for you.",
+    "Hide the default triangle: `summary { list-style: none; }` and `summary::-webkit-details-marker { display: none; }`. Then draw your own icon with `summary::after`.",
+    "Style the open state with the attribute selector: `details[open] summary::after { transform: rotate(180deg); }`.",
+    "For \"only one open at a time\" you need no JavaScript: give every `<details>` the same `name=\"faq\"` attribute (already in the HTML)."
+  ],
+  "followUps": [
+    "Why is <details> better than a div with a click handler?",
+    "How do you make only one panel open at a time without JS?",
+    "How would you animate the height, and why was that hard for years?",
+    "What ARIA do you need to add to a native details element?"
+  ]
+}

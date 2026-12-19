@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-10-mentoring-or-helping-a-teammate",
+  "category": "behavioural-and-projects",
+  "title": "Mentoring or helping a teammate",
+  "difficulty": "easy",
+  "timeMinutes": 8,
+  "tags": ["mentoring", "star", "teamwork", "leadership"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Show you helped them become independent, not that you did their work.",
+    "Give a specific before and after for the teammate, and say what you did differently from just answering questions.",
+    "Mention what you learned yourself. Good mentoring is two directional."
+  ],
+  "followUps": [
+    "How did you adapt your approach to that person?",
+    "What do you do when someone does not take your advice?",
+    "How do you give feedback that is hard to hear?",
+    "How do you balance mentoring with your own deadlines?"
+  ]
+}

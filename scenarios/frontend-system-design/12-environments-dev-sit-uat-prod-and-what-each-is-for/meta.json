@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-12-environments-dev-sit-uat-prod-and-what-each-is-for",
+  "category": "frontend-system-design",
+  "title": "Environments (Dev, SIT, UAT, Prod) and what each is for",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["environments", "config", "deployment", "testing"],
+  "type": "readonly",
+  "hints": [
+    "Describe each environment by its purpose, who uses it, what data it holds and how often it changes.",
+    "The same build artifact should move through the environments. Only configuration differs."
+  ],
+  "followUps": [
+    "How does the frontend know which API URL to call in each environment?",
+    "Why must UAT be as close to production as possible?",
+    "Where do you test a bug that only happens with production-sized data?",
+    "How do preview deployments fit into this model?"
+  ]
+}

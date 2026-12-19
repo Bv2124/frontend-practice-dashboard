@@ -1,0 +1,41 @@
+/**
+ * WHAT:  A demo page for the four non-static position values:
+ *        relative, absolute, sticky and fixed.
+ * WHY:   Interviewers ask "what is the difference between relative, absolute,
+ *        fixed and sticky?" and then ask why sticky or a badge does not work.
+ * HOW:   Each demo changes one position value on one element.
+ *        relative nudges, absolute anchors to a relative parent,
+ *        sticky follows the scroll container, fixed follows the viewport.
+ * EDGE CASES: absolute without a positioned parent jumps to the page corner;
+ *        sticky needs a threshold (top) and no overflow on ancestors.
+ */
+body { font-family: system-ui, sans-serif; margin: 16px; line-height: 1.5; }
+.demo { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+.filler { height: 220px; }
+
+.card { width: 260px; padding: 16px; background: #eef2ff; border-radius: 8px; }
+.badge { background: #dc2626; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+
+.scroll-area { height: 140px; overflow: auto; background: #f3f4f6; padding: 0 12px; border-radius: 6px; }
+.sticky-title { margin: 0; padding: 8px 0; background: #111827; color: #fff; }
+
+.back-to-top { background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; }
+
+/* STEP 1: relative. The box is shifted visually but its old space stays reserved. */
+/* Analogy: a note nudged on the board; the empty slot is still taken. */
+/* INTERVIEW TIP: relative does not affect the neighbours, so the next paragraph does not move. */
+.nudge { position: relative; top: 12px; left: 20px; }
+
+/* STEP 2: absolute. First make the card the anchor, then pin the badge inside it. */
+/* COMMON MISTAKE: forgetting position: relative here. The badge would jump to the page corner. */
+.card { position: relative; }
+.badge { position: absolute; top: 8px; right: 8px; }
+
+/* STEP 3: sticky. It scrolls normally until it reaches top: 0 of the scroll area, then it sticks. */
+/* COMMON MISTAKE: sticky with no top value does nothing. */
+/* INTERVIEW TIP: sticky only works inside its parent and breaks if an ancestor clips with overflow. */
+.sticky-title { position: sticky; top: 0; }
+
+/* STEP 4: fixed. Measured from the viewport, so it stays put while the page scrolls. */
+/* z-index keeps the button above the content that scrolls under it. */
+.back-to-top { position: fixed; right: 16px; bottom: 16px; z-index: 10; }

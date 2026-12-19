@@ -1,0 +1,34 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 40rem; margin: 0 auto; padding: 1.5rem; }
+.open-btn, .close-btn {
+  display: inline-block; padding: 0.55rem 1rem; border-radius: 0.4rem;
+  background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; font-size: 1rem;
+}
+.close-btn { background: #374151; }
+.modal-dialog { background: #fff; padding: 1.5rem; border-radius: 0.75rem; width: min(24rem, 90vw); }
+.modal-dialog h2 { margin-top: 0; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: make .modal a full-screen overlay: position fixed, inset 0, dark translucent background,
+   and centre .modal-dialog with display: grid; place-items: center. */
+.modal {}
+
+/* TODO 2: hide the modals by default: opacity 0 and visibility hidden, plus a 200ms transition
+   on both properties. (Hint: do not use display: none, it cannot fade.) */
+
+/* TODO 3: open state. Show .modal on :target and also when the checkbox is checked
+   (.modal-toggle:checked ~ .modal). One grouped rule is enough. */
+
+/* TODO 4: .modal-backdrop must fill the overlay (position absolute, inset 0) and sit UNDER the dialog.
+   Give .modal-dialog position: relative so it paints above the backdrop. */
+.modal-backdrop {}
+
+/* TODO 5: visually hide .modal-toggle but keep it focusable (position absolute, opacity 0, 1px size).
+   Then show a focus ring: .modal-toggle:focus-visible + .open-btn { outline: ... } */
+.modal-toggle {}
+
+/* TODO 6: lock page scroll while a modal is open using :has() on body
+   (overflow: hidden when .modal:target exists or .modal-toggle is checked). */

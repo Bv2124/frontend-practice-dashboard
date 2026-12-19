@@ -1,0 +1,23 @@
+{
+  "id": "css-html-13-card-hover-animation",
+  "category": "css-html",
+  "title": "Card hover animation",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["transitions", "transform", "hover", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Put the `transition` on the **base** state (`.card { transition: transform 250ms ease, box-shadow 250ms ease; }`), not only on `:hover`, so it animates both in and out.",
+    "Lift: `.card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgb(0 0 0 / 0.15); }`.",
+    "Image zoom without changing the layout: `overflow: hidden` on the image wrapper and `transform: scale(1.08)` on the image inside.",
+    "The details panel slides up: start it at `transform: translateY(100%)` (clipped by the card) and move it to `translateY(0)` on hover.",
+    "Do the same for keyboard users with `:focus-within` (or `:focus-visible` on the link), and wrap hover-only motion in `@media (hover: hover)`."
+  ],
+  "followUps": [
+    "Why transform and box-shadow instead of margin-top?",
+    "What is :focus-within and why use it here?",
+    "Why wrap hover effects in @media (hover: hover)?",
+    "How do you animate a box-shadow cheaply?"
+  ]
+}

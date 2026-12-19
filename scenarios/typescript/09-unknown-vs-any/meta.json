@@ -1,0 +1,28 @@
+{
+  "id": "typescript-09-unknown-vs-any",
+  "category": "typescript",
+  "title": "unknown vs any",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "unknown",
+    "any",
+    "type-guards",
+    "json"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. valid json: { id: 1 }\n2. invalid json: null\n3. isUser: true false\n4. loadUser ok: { id: 1, name: 'Asha', tags: [ 'a' ] }\n4. caught: Invalid user\n5. errorMessage: boom | text | 404\n6. any on a number: undefined\n7. unknown on a number: 0",
+  "hints": [
+    "`any` switches the type checker off for that value. `unknown` means \"I do not know yet\": you must check it before you use it.",
+    "`JSON.parse` returns `any`. Immediately assign it to `unknown` and validate it.",
+    "Narrow an `unknown` with `typeof`, `Array.isArray`, `instanceof` and `in`, or with your own type guard function returning `value is User`.",
+    "In a `catch` block the error is `unknown` (with `strict`). Use `err instanceof Error ? err.message : String(err)`."
+  ],
+  "followUps": [
+    "Why is `catch (err)` typed as `unknown` under `strict`?",
+    "How is `unknown` different from `never` and from `object`?",
+    "When is `any` acceptable (if ever)?",
+    "How would zod replace the hand-written type guard here?"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-06-npm-scripts-and-semver",
+  "category": "git-and-tooling",
+  "title": "npm scripts and semver",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["npm", "semver", "package.json", "dependencies"],
+  "type": "readonly",
+  "hints": [
+    "Semver is MAJOR.MINOR.PATCH. Say what each number promises, then what the caret and the tilde allow.",
+    "0.x versions are special: the caret is much stricter because anything may break.",
+    "Lifecycle scripts (pre and post) and the PATH trick (node_modules/.bin) are what make npm scripts handy."
+  ],
+  "followUps": [
+    "What does ^1.2.3 allow, what does ~1.2.3 allow and what does ^0.2.3 allow?",
+    "What is the difference between dependencies, devDependencies and peerDependencies?",
+    "What is the difference between npm install, npm ci and npx?",
+    "How do you safely update dependencies in a large project?"
+  ]
+}

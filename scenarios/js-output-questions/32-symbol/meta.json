@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-32-symbol",
+  "category": "js-output-questions",
+  "title": "Symbol",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "symbol",
+    "objects",
+    "es6",
+    "iterators"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. false\n2. true\n3. [ 'name' ]\n4. {\"name\":\"Ada\"}\n5. 123\n6. 1\n7. Symbol(id) id\n8. symbol\n9. [ Symbol(id) ]\n10. TypeError\n11. [ 1, 2 ]",
+  "hints": [
+    "Every `Symbol()` call returns a unique value, even with the same description.",
+    "`Symbol.for(key)` uses a global registry, so the same key gives the same symbol.",
+    "Symbol keys are skipped by `Object.keys`, `for...in` and `JSON.stringify`."
+  ],
+  "followUps": [
+    "What are well-known symbols such as `Symbol.iterator` used for?",
+    "Why can't you do `'' + sym` but `String(sym)` works?",
+    "How do you read symbol keys from an object?"
+  ]
+}

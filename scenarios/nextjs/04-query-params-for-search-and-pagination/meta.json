@@ -1,0 +1,34 @@
+{
+  "id": "nextjs-04-query-params-for-search-and-pagination",
+  "category": "nextjs",
+  "title": "Query params for search and pagination",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["route-handlers", "query-params", "pagination", "validation"],
+  "type": "api",
+  "entry": "books/route.ts",
+  "requests": [
+    { "label": "defaults (page 1, limit 5)", "method": "GET", "path": "/api/books", "file": "books/route.ts" },
+    { "label": "search q=react (case insensitive, title or author)", "method": "GET", "path": "/api/books?q=REACT", "file": "books/route.ts" },
+    { "label": "filter genre + sort by year desc", "method": "GET", "path": "/api/books?genre=web&sort=year&order=desc", "file": "books/route.ts" },
+    { "label": "page 2, limit 4", "method": "GET", "path": "/api/books?page=2&limit=4", "file": "books/route.ts" },
+    { "label": "page past the end -> empty data, still 200", "method": "GET", "path": "/api/books?page=99", "file": "books/route.ts" },
+    { "label": "no matches", "method": "GET", "path": "/api/books?q=cooking", "file": "books/route.ts" },
+    { "label": "400: page=0", "method": "GET", "path": "/api/books?page=0", "file": "books/route.ts" },
+    { "label": "400: limit=abc", "method": "GET", "path": "/api/books?limit=abc", "file": "books/route.ts" },
+    { "label": "400: limit above the maximum", "method": "GET", "path": "/api/books?limit=50", "file": "books/route.ts" },
+    { "label": "400: unknown sort field", "method": "GET", "path": "/api/books?sort=price", "file": "books/route.ts" }
+  ],
+  "hints": [
+    "In a Route Handler use `req.nextUrl.searchParams` (or `new URL(req.url).searchParams`). `get('x')` returns `string | null`.",
+    "Order of work: filter (q, genre), then sort, then count `total`, then slice the page. Never paginate before you filter.",
+    "Slice with `items.slice((page - 1) * limit, page * limit)` and compute `totalPages = Math.ceil(total / limit)`.",
+    "Validate numbers with `Number.isInteger`. `Number(null)` is `0` and `Number('abc')` is `NaN`, so handle the missing case before converting."
+  ],
+  "followUps": [
+    "Offset pagination versus cursor pagination: when would you switch and why?",
+    "How would you keep the filters in the URL of a page so it can be shared and bookmarked?",
+    "What happens to page numbers when rows are inserted while the user paginates?",
+    "How would you cache this response (Cache-Control, revalidate) without serving the wrong page?"
+  ]
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS-only modal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>CSS-only modal</h1>
+      <p>No JavaScript on this page. Open each modal and close it in two ways.</p>
+
+      <!-- Modal A: opened by the URL fragment (:target) -->
+      <!-- HOW: clicking this link sets the URL to #modal-terms, so the element with that id matches :target. -->
+      <p><a class="open-btn" href="#modal-terms">Open terms (:target)</a></p>
+
+      <!-- Modal B: opened by a hidden checkbox (:checked) -->
+      <!-- COMMON MISTAKE: the checkbox must come BEFORE the modal, or the ~ sibling selector cannot match. -->
+      <input type="checkbox" id="modal-toggle-b" class="modal-toggle" />
+      <label class="open-btn" for="modal-toggle-b">Open settings (checkbox)</label>
+
+      <p class="filler">Filler text so the page can scroll. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="filler">Filler text so the page can scroll. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="filler">Filler text so the page can scroll. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p class="filler">Filler text so the page can scroll. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="filler">Filler text so the page can scroll. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+      <p class="filler">Filler text so the page can scroll. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+    </main>
+
+    <!-- Modal A -->
+    <!-- The backdrop is a link to a fragment that matches nothing (#close). It closes the modal
+         without the jump-to-top that href="#" causes. -->
+    <div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
+      <a class="modal-backdrop" href="#close" aria-label="Close dialog"></a>
+      <div class="modal-dialog">
+        <h2 id="modal-terms-title">Terms of use</h2>
+        <p>Be kind, keep your password safe and do not paste secrets into the page.</p>
+        <a class="close-btn" href="#close">Close</a>
+      </div>
+    </div>
+
+    <!-- Modal B: same markup, but the close controls are labels for the checkbox -->
+    <div class="modal modal-b" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+      <label class="modal-backdrop" for="modal-toggle-b" aria-label="Close dialog"></label>
+      <div class="modal-dialog">
+        <h2 id="modal-settings-title">Settings</h2>
+        <p>Pretend settings live here. The checkbox decides if this dialog is open.</p>
+        <label class="close-btn" for="modal-toggle-b">Close</label>
+      </div>
+    </div>
+  </body>
+</html>

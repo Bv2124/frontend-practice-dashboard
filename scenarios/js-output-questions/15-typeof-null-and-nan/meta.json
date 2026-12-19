@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-15-typeof-null-and-nan",
+  "category": "js-output-questions",
+  "title": "typeof null and NaN",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "types",
+    "typeof",
+    "NaN",
+    "null"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. typeof null: object\n2. typeof undefined: undefined\n3. typeof NaN: number\n4. typeof []: object\n5. typeof class: function\n6. typeof notDeclared: undefined\n7. typeof typeof 1: string\n8. NaN === NaN: false\n9. 0 / 0: NaN and NaN\n10. isNaN('abc'): true\n11. Number.isNaN('abc'): false\n12. Number.isNaN(NaN): true | Object.is: true\n13. includes vs indexOf: true -1\n14. is null: true | is array: true\n15. is object (wrong): true",
+  "hints": [
+    "`typeof null` is a famous historical mistake.",
+    "`NaN` is still a number type, but it is not equal to anything.",
+    "Global `isNaN` converts its argument first; `Number.isNaN` does not."
+  ],
+  "followUps": [
+    "How do you check for a plain object (not null, not an array)?",
+    "What is the difference between `null` and `undefined`?",
+    "`[NaN].includes(NaN)` vs `[NaN].indexOf(NaN)`: what happens and why?"
+  ]
+}

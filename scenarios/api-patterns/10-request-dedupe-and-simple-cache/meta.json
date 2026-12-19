@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-10-request-dedupe-and-simple-cache",
+  "category": "api-patterns",
+  "title": "Request dedupe and simple cache",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["promises", "cache", "dedupe", "async-await"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Keep two `Map`s keyed by the request key: `inflight` (key -> Promise) and `cache` (key -> { value, expiresAt }).",
+    "Dedupe means storing the **promise itself**, not the result. A second caller with the same key gets the same promise back, so the fetcher runs once.",
+    "In a `finally` (or after settling) delete the key from `inflight`. Only store a value in `cache` when the fetch succeeded, so errors are never cached.",
+    "Read the clock through an injectable `now()` function so you can test the TTL without waiting. A cache hit is valid while `now() < expiresAt`."
+  ],
+  "followUps": [
+    "How would you cache stale data and refresh it in the background (stale-while-revalidate)?",
+    "How do you stop the cache from growing forever (max size, LRU eviction)?",
+    "What happens if one of the deduped callers wants to cancel with an AbortSignal?",
+    "How is this different from what React Query or SWR do for you?"
+  ]
+}

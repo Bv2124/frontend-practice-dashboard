@@ -1,0 +1,22 @@
+{
+  "id": "projects-end-to-end-08-countries-explorer",
+  "category": "projects-end-to-end",
+  "title": "Movie or countries explorer with debounce search and pagination",
+  "difficulty": "medium",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "debounce", "pagination", "useEffect", "fullstack"],
+  "type": "project",
+  "projectDir": "08-countries-explorer",
+  "hints": [
+    "Write the paging as one pure function: filter, sort a COPY, clamp the page, then `slice((page - 1) * size, page * size)`.",
+    "Debounce with a custom hook: `useEffect` starts a `setTimeout`, and its cleanup clears it. Use the debounced value in the fetch effect.",
+    "Abort the previous request in the fetch effect cleanup (`AbortController`), or a slow old response can overwrite a newer one.",
+    "Changing the search, region or sort must put you back on page 1, otherwise you can end up on page 5 of 2."
+  ],
+  "followUps": [
+    "How would you keep the search and page in the URL so it can be shared and survives refresh?",
+    "When would you use cursor pagination instead of page numbers?",
+    "How would you cache results so going back to a page is instant?",
+    "How would you do infinite scroll instead of page buttons?"
+  ]
+}

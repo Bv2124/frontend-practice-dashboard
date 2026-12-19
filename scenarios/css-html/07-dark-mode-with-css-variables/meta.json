@@ -1,0 +1,22 @@
+{
+  "id": "css-html-07-dark-mode-with-css-variables",
+  "category": "css-html",
+  "title": "Dark mode with CSS variables",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["css-variables", "theming", "media-query", "dark-mode"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Define colours once as custom properties on `:root` (`--bg`, `--text`, `--card`, `--border`, `--accent`) and use `var(--bg)` everywhere. No hard-coded colours in components.",
+    "Dark theme = the same variable names with different values: `:root[data-theme=\"dark\"] { --bg: #0f172a; ... }`. Components never change.",
+    "Follow the OS by default: `@media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) { ...dark values... } }`. An explicit user choice (the data attribute) must win over the OS.",
+    "Add `color-scheme: light dark` (or `dark` in the dark block) so scrollbars and form controls are themed too."
+  ],
+  "followUps": [
+    "How do you avoid the white flash on page load when the saved theme is dark?",
+    "Why use CSS variables instead of two separate stylesheets?",
+    "How would you support a third \"system\" choice in the toggle?",
+    "What does the color-scheme property do and why is it needed?"
+  ]
+}

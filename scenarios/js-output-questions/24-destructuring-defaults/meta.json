@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-24-destructuring-defaults",
+  "category": "js-output-questions",
+  "title": "Destructuring defaults",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "destructuring",
+    "default-values",
+    "es6"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. a: 1\n2. b: null\n3. c: 0\n4. d: 4\n5. 10 null 30\n6. guest (undefined)\n7. guest (5)\n8. lazy defaults: 2 1 1 2",
+  "hints": [
+    "A default value is used only when the value is exactly `undefined`.",
+    "`null`, `0`, `''` and `false` are real values, so they do NOT trigger a default.",
+    "Defaults are evaluated lazily: the expression runs only if it is needed."
+  ],
+  "followUps": [
+    "How is a destructuring default different from `||`?",
+    "What does `function f({ a } = {})` protect you from?",
+    "Can a default value refer to an earlier destructured variable?"
+  ]
+}

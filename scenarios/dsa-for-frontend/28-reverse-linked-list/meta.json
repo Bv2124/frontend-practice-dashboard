@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-28-reverse-linked-list",
+  "category": "dsa-for-frontend",
+  "title": "Reverse linked list",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["linked-list", "pointers", "iteration", "recursion"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You need three references while walking: `prev` (already reversed part), `curr` (node you are fixing) and `next` (so you do not lose the rest).",
+    "For each node: save `curr.next`, point `curr.next` back to `prev`, then move `prev` and `curr` one step forward.",
+    "When the loop ends `curr` is `null` and `prev` is the new head. Return `prev`. An empty list returns `null` for free."
+  ],
+  "followUps": [
+    "Write the recursive version. What is its space cost?",
+    "How would you reverse only the nodes between positions m and n?",
+    "How would you check if a linked list is a palindrome using this function?",
+    "How would you reverse a doubly linked list?"
+  ]
+}

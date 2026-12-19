@@ -1,0 +1,25 @@
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.gallery { list-style: none; margin: 0; padding: 0; }
+.tile { background: #e5e7eb; }
+.art { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; font-weight: 600; }
+.art-1 { background: #2563eb; }
+.art-2 { background: #db2777; }
+.art-3 { background: #059669; }
+.art-4 { background: #d97706; }
+.art-5 { background: #7c3aed; }
+.art-6 { background: #0891b2; }
+.photo { display: block; width: 100%; height: 100%; }
+
+/* TODO: make .gallery a grid: columns repeat(auto-fill, minmax(160px, 1fr)) with a 12px gap. */
+.gallery {}
+
+/* TODO: default tile: aspect-ratio 4 / 3, radius 8px, overflow hidden. */
+.tile {}
+
+/* TODO: variants. square = 1 / 1. wide = 16 / 9 and grid-column: span 2. tall = 3 / 4. */
+.square {}
+.wide {}
+.tall {}
+
+/* TODO: the SVG photo must be cropped to fill its tile, not stretched (object-fit: cover). */
+.photo {}

@@ -1,0 +1,19 @@
+{
+  "id": "css-html-25-flexbox-vs-grid-decision",
+  "category": "css-html",
+  "title": "Flexbox vs Grid decision",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["flexbox", "grid", "layout"],
+  "type": "readonly",
+  "hints": [
+    "Think in dimensions: flexbox lays out in ONE dimension (a row or a column), grid in TWO (rows and columns together).",
+    "Content first or layout first? Flexbox: the content decides the sizes. Grid: the container's tracks decide the sizes."
+  ],
+  "followUps": [
+    "Can you nest a grid inside a flex item, and when is that useful?",
+    "What does `subgrid` solve?",
+    "How do `auto-fit` and `auto-fill` differ in `repeat()`?",
+    "Why do you sometimes see a flex row wrap leave an uneven last row, and how does grid avoid that?"
+  ]
+}

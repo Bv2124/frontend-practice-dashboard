@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-31-matrix-transpose-and-rotate",
+  "category": "dsa-for-frontend",
+  "title": "Matrix transpose and rotate",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["matrix", "arrays", "in-place", "2d-array"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Transpose swaps rows and columns: the value at `[row][col]` moves to `[col][row]`. For a `rows x cols` matrix the result is `cols x rows`.",
+    "Rotating 90 degrees clockwise = transpose, then reverse every row. Counter clockwise = transpose, then reverse the order of the rows.",
+    "For the in place square version, swap `m[i][j]` with `m[j][i]` only for `j > i` (otherwise you swap twice and undo it), then reverse each row."
+  ],
+  "followUps": [
+    "How would you rotate 180 degrees? (rotate twice, or reverse rows and each row)",
+    "Why does the in place version only work for square matrices?",
+    "What is the time and space complexity of each version?",
+    "Where do you meet matrix rotation in frontend work? (image or canvas manipulation, game boards)"
+  ]
+}

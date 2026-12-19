@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-28-array-3-holes",
+  "category": "js-output-questions",
+  "title": "Array(3) holes",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "arrays",
+    "sparse-arrays",
+    "map",
+    "fill"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ <3 empty items> ]\n2. 3\n3. [ <3 empty items> ]\n4. [ 0, 1, 2 ]\n5. [ 0, 1, 2 ]\n6. [ 0, 0, 0 ]\n7. visited: 2\n8. false\n9. [ '0', '2' ]\n10. --\n11. [ [ 'x' ], [ 'x' ] ]\n12. [ [ 'x' ], [] ]",
+  "hints": [
+    "`Array(3)` creates 3 empty slots (holes), not 3 `undefined` values.",
+    "`map`, `forEach` and `filter` skip holes; `Array.from` and spread do not.",
+    "`fill` puts the SAME value (same reference for objects) in every slot."
+  ],
+  "followUps": [
+    "How do you create an array of 5 independent empty arrays?",
+    "What is the difference between a hole and an `undefined` value?",
+    "How would you create `[0, 1, 2, 3, 4]` without a loop?"
+  ]
+}

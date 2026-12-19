@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-03-cancel-request-on-unmount",
+  "category": "api-patterns",
+  "title": "Cancel request on unmount",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useEffect", "AbortController", "fetch", "cleanup"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Create `const controller = new AbortController()` inside the effect and pass `{ signal: controller.signal }` to `fetchProfile`.",
+    "Return `() => controller.abort()` from the effect. React runs it on unmount and before the effect runs again for a new `userId`.",
+    "An aborted request rejects with an error whose `name` is `\"AbortError\"`. Return early in `.catch` for that case so it is not shown as a failure.",
+    "Reset to a loading state at the start of the effect so the previous user's profile is not shown while the next one loads."
+  ],
+  "followUps": [
+    "Does aborting a fetch stop the server from doing the work? What does it really cancel?",
+    "Why do you see a request, an abort and another request in development with StrictMode?",
+    "What is the difference between an `ignore` flag and an AbortController?",
+    "How does React Query or SWR handle cancellation for you?"
+  ]
+}

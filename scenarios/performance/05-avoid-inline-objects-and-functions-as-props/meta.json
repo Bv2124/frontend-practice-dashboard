@@ -1,0 +1,22 @@
+{
+  "id": "performance-05-avoid-inline-objects-and-functions-as-props",
+  "category": "performance",
+  "title": "Avoid inline objects and functions as props",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["React.memo", "useMemo", "useCallback", "re-renders"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`{}`, `[]` and `() => {}` written inside JSX or the component body are NEW references on every render, so `memo` thinks the prop changed.",
+    "A value that never changes (a fixed style object) can live at MODULE level, outside the component. It is created once.",
+    "A value that depends on state (`{ sortBy, dir }`) needs `useMemo(() => ({ sortBy, dir }), [sortBy, dir])`. A function needs `useCallback(fn, deps)`.",
+    "Use the functional update `setSaved(n => n + 1)` inside the callback so it does not need `saved` in its dependency array."
+  ],
+  "followUps": [
+    "Why does `memo` use `Object.is` and not a deep comparison?",
+    "Is it always worth wrapping everything in useMemo and useCallback?",
+    "What are the other ways to avoid re-renders (moving state down, composition with children)?",
+    "How does the React Compiler relate to this problem?"
+  ]
+}

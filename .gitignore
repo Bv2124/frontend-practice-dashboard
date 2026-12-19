@@ -1,0 +1,7 @@
+node_modules
+.next
+.runs
+*.tsbuildinfo
+next-env.d.ts
+projects/*/node_modules
+projects/*/.next

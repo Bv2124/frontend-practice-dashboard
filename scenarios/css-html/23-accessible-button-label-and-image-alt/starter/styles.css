@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #111827; }
+.page { max-width: 420px; margin: 20px auto; padding: 0 16px; }
+.photo { display: block; width: 100%; height: auto; border-radius: 8px; }
+.divider { display: block; width: 100%; margin: 16px 0; }
+.newsletter { position: relative; padding: 16px; background: #f3f4f6; border-radius: 8px; }
+.newsletter h2 { margin-top: 0; }
+.email { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #9ca3af; border-radius: 6px; font: inherit; }
+.help { margin: 4px 0 12px; font-size: 13px; color: #4b5563; }
+.btn, .close { cursor: pointer; }
+.btn { display: inline-block; margin-top: 12px; padding: 9px 16px; background: #2563eb; color: #fff; border-radius: 6px; }
+.close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e5e7eb; }
+
+/* COMMON MISTAKE (already here): outline is removed for everything, so keyboard users see no focus. */
+/* TODO: delete this rule and add a visible :focus-visible ring (3px solid #2563eb, offset 2px). */
+button, input, a { outline: none; }

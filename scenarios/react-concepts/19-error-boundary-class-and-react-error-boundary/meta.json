@@ -1,0 +1,23 @@
+{
+  "id": "react-concepts-19-error-boundary-class-and-react-error-boundary",
+  "category": "react-concepts",
+  "title": "Error boundary (class and react-error-boundary)",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["error-boundary", "class-components", "lifecycle"],
+  "type": "react",
+  "entry": "ErrorBoundary.js",
+  "dependencies": { "react-error-boundary": "^4.1.0" },
+  "hints": [
+    "Only class components can be error boundaries. You need `static getDerivedStateFromError(error)` (returns new state) and optionally `componentDidCatch(error, info)` (for logging).",
+    "Keep `{ error: null }` in state. If `state.error` is set, render the fallback, otherwise render `this.props.children`.",
+    "To retry, add a `reset` method that sets the state back to `{ error: null }` and call it from the fallback button.",
+    "`react-error-boundary` gives you `<ErrorBoundary FallbackComponent={...} onReset={...} resetKeys={[...]}>` so you do not write the class yourself."
+  ],
+  "followUps": [
+    "Which errors do error boundaries NOT catch?",
+    "Where would you place boundaries in a real app (root only, per route, per widget)?",
+    "How do you send errors to a monitoring service like Sentry?",
+    "How do you catch an error thrown in an event handler or an async function?"
+  ]
+}

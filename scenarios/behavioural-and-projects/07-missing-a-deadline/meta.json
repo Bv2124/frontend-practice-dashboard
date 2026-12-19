@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-07-missing-a-deadline",
+  "category": "behavioural-and-projects",
+  "title": "Missing a deadline",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["deadlines", "star", "ownership", "estimation"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Be honest: a real miss with a real lesson is stronger than a fake 'almost missed it'.",
+    "Highlight when and how you raised the risk. Early warning is the key professional behaviour.",
+    "Describe the system change you made afterwards (estimation, slicing, check-ins)."
+  ],
+  "followUps": [
+    "When did you first realise you would miss it, and who did you tell?",
+    "What did you cut or change to limit the damage?",
+    "How do you estimate work now?",
+    "How would you handle a deadline that you think is unrealistic from the start?"
+  ]
+}

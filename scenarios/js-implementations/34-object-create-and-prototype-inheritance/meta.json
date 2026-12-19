@@ -1,0 +1,22 @@
+{
+  "id": "js-implementations-34-object-create-and-prototype-inheritance",
+  "category": "js-implementations",
+  "title": "Object.create and prototype inheritance",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["prototypes", "inheritance", "this", "objects"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`Object.create(proto)` returns a new empty object whose hidden `[[Prototype]]` is `proto`. A polyfill: `function F() {}; F.prototype = proto; return new F();`.",
+    "To make `Dog` inherit from `Animal`: `Dog.prototype = Object.create(Animal.prototype)`. Do NOT assign `Dog.prototype = Animal.prototype` (they would share one object).",
+    "After replacing `Dog.prototype`, restore `constructor`: `Dog.prototype.constructor = Dog` (non enumerable is nicer, use `Object.defineProperty`).",
+    "In the Dog constructor call the parent: `Animal.call(this, name)`. In an overridden method call `Animal.prototype.speak.call(this)` for the 'super' behaviour.",
+    "Own properties live on the instance (`Object.hasOwn`), shared methods live on the prototype."
+  ],
+  "followUps": [
+    "How does `class Dog extends Animal` map to this code (`super`, `extends`)?",
+    "What is the prototype chain lookup, and what does `Object.create(null)` give you?",
+    "Why is `__proto__` discouraged and what should you use instead (`Object.getPrototypeOf`, `Object.setPrototypeOf`)?"
+  ]
+}

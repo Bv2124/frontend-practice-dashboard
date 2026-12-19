@@ -1,0 +1,21 @@
+{
+  "id": "performance-06-stable-keys",
+  "category": "performance",
+  "title": "Stable keys",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["keys", "reconciliation", "lists", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "React uses `key` to decide which child is which between renders. With `key={index}`, the item at position 0 is always \"the same component\", even when a different item moved there.",
+    "Give every item a permanent `id` when you CREATE it (a counter or `crypto.randomUUID()`), and use `key={item.id}`.",
+    "Never generate the key during render (`key={Math.random()}`): the key changes every render, so React destroys and recreates every row, losing focus and typed text."
+  ],
+  "followUps": [
+    "What exactly does React do when two siblings have the same key?",
+    "Is using the index as key ever acceptable?",
+    "How can changing a key be used on purpose to reset a component's state?",
+    "How do keys affect performance of reordering a long list?"
+  ]
+}

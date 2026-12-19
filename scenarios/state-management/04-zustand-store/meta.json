@@ -1,0 +1,23 @@
+{
+  "id": "state-management-04-zustand-store",
+  "category": "state-management",
+  "title": "Zustand store",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["zustand", "state", "selectors", "persist"],
+  "type": "react",
+  "entry": "useTaskStore.js",
+  "dependencies": { "zustand": "^5.0.0" },
+  "hints": [
+    "`create((set, get) => ({ ...state, ...actions }))` returns a hook. Actions live in the store next to the data. `set` takes a partial object or a function `(state) => partial` and MERGES it (shallowly) into the state.",
+    "Always subscribe with a **selector**: `useTaskStore((s) => s.addTask)`. The component re-renders only when that selected value changes. Calling `useTaskStore()` with no selector subscribes to everything.",
+    "A selector that builds a new array or object (`state.tasks.filter(...)`) returns a new reference on every call. In Zustand 5 that causes an infinite loop. Wrap it: `useTaskStore(useShallow(selectVisibleTasks))` (import from `zustand/react/shallow`).",
+    "Add persistence with the `persist` middleware: `create(persist(initializer, { name: \"tasks\", partialize }))`. `partialize` picks what to save, so you do not store functions or UI-only state."
+  ],
+  "followUps": [
+    "How is Zustand different from Redux Toolkit and from Context?",
+    "Why does a selector that returns a new array cause trouble, and what does useShallow do?",
+    "How can you read or update the store outside a React component?",
+    "How would you split a big store into slices?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-11-strictmode-double-effect",
+  "category": "react-concepts",
+  "title": "StrictMode double effect",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["StrictMode", "useEffect", "cleanup"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "This scenario keeps `<StrictMode>` ON on purpose (the sandbox's default `index.js`). In development StrictMode mounts, **unmounts and remounts** every component once, so each effect runs setup, cleanup, setup.",
+    "It does this to expose effects that are not symmetric: setup without a matching cleanup. The leaked second connection in the starter is a real bug that production would hide on first mount but still hit on navigation.",
+    "Fix the effect by returning a cleanup that undoes the setup. Do **not** hide it with a `useRef` \"already ran\" flag."
+  ],
+  "followUps": [
+    "Does StrictMode double effects in production builds?",
+    "What else does StrictMode do in development? (double render, double updater functions)",
+    "Why is an `isFirstRun` ref guard a bad way to deal with the double effect?",
+    "How should analytics or fetch calls behave under the double mount?"
+  ]
+}

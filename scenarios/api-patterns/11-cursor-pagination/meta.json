@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-11-cursor-pagination",
+  "category": "api-patterns",
+  "title": "Cursor pagination",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["pagination", "promises", "async-await", "state"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The server answers `{ items, nextCursor }`. `nextCursor === null` means the end. The cursor is **opaque**: never parse it, just send it back unchanged.",
+    "Keep `items`, `cursor`, `done` and `loading` in the paginator. `loadMore()` calls `fetchPage({ cursor, limit })` and appends the page.",
+    "If `loadMore()` is called while a request is running, return the same in-flight promise. Otherwise a double click fetches the same page twice and you get duplicates.",
+    "Only advance `cursor` after a **successful** response, so a failed page can simply be retried. In `reset()` bump a `generation` number and ignore results that belong to an older generation."
+  ],
+  "followUps": [
+    "Why is cursor pagination more stable than offset / page numbers when new items are inserted?",
+    "How would you turn this into infinite scroll with an IntersectionObserver?",
+    "How would you support loading the previous page (bidirectional cursors)?",
+    "What does the cursor contain, and why should the client treat it as opaque?"
+  ]
+}

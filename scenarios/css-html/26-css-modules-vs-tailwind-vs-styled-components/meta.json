@@ -1,0 +1,19 @@
+{
+  "id": "css-html-26-css-modules-vs-tailwind-vs-styled-components",
+  "category": "css-html",
+  "title": "CSS Modules vs Tailwind vs styled-components",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["css-modules", "tailwind", "styled-components", "architecture"],
+  "type": "readonly",
+  "hints": [
+    "Compare along four axes: where the styles live, how names are scoped, runtime cost, and how theming works.",
+    "Mention React Server Components: runtime CSS in JS (styled-components) needs client components, while CSS Modules and Tailwind produce plain CSS at build time."
+  ],
+  "followUps": [
+    "How does each option handle dynamic styles based on props or state?",
+    "How do you do theming and dark mode in each?",
+    "What is the impact on bundle size and on first paint?",
+    "How would you migrate a codebase from styled-components to CSS Modules or Tailwind?"
+  ]
+}

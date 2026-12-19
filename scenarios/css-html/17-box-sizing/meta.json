@@ -1,0 +1,22 @@
+{
+  "id": "css-html-17-box-sizing",
+  "category": "css-html",
+  "title": "box-sizing",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["box-model", "box-sizing", "layout"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "With the default `content-box`, `width` is only the content. Padding and border are added on top, so 50% + padding is wider than 50%.",
+    "`box-sizing: border-box` makes `width` include padding and border. Content shrinks instead of the box growing.",
+    "Apply it to everything: `*, *::before, *::after { box-sizing: border-box; }`.",
+    "Three columns of `width: 33.33%` with padding and a border overflow with content-box. After the reset they fit."
+  ],
+  "followUps": [
+    "Why do most CSS resets set `box-sizing: border-box` globally?",
+    "What is the difference between `padding-box` and `border-box` in `background-clip`?",
+    "Does `margin` count towards `width` in either mode?",
+    "Which elements default to `border-box` (hint: some form controls)?"
+  ]
+}

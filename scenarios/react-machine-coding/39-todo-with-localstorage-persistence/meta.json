@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-39-todo-with-localstorage-persistence",
+  "category": "react-machine-coding",
+  "title": "Todo with localStorage persistence",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["localStorage", "useEffect", "custom-hooks", "state", "lists"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Read localStorage ONCE using lazy initial state: `useState(() => readFromStorage())`. Do not read it on every render.",
+    "`localStorage` only stores strings: `JSON.stringify` when saving, `JSON.parse` when loading. Wrap loading in `try/catch` and fall back to `[]` for missing or corrupt data.",
+    "Save inside `useEffect(() => { localStorage.setItem(KEY, JSON.stringify(todos)); }, [todos])`. Updating state in handlers stays simple, the effect handles persistence.",
+    "Extract a `useLocalStorage(key, initialValue)` hook that returns `[value, setValue]` like `useState`. Then the component does not know about storage at all."
+  ],
+  "followUps": [
+    "How would you keep two open tabs in sync (the storage event)?",
+    "What happens with server side rendering, where localStorage does not exist?",
+    "How would you version or migrate the stored data when its shape changes?",
+    "When is localStorage the wrong choice (size limits, sensitive data, synchronous API)?"
+  ]
+}

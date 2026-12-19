@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  WHAT:  A small blog page rebuilt with semantic HTML instead of div soup.
+  WHY:   Interviewers ask "why semantic HTML?" to check accessibility, SEO and
+         that you reach for the right element before reaching for a div.
+  HOW:   Landmarks (header, nav, main, aside, footer) frame the page.
+         One article holds the post, a section holds its comments.
+         Headings follow h1, h2, h3 with no gaps. The CSS targets the tags, not classes.
+  EDGE CASES: one h1 and one main per page; label a nav when there is more than one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic blog page</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- STEP 1: header landmark with the single h1 and the main navigation. -->
+    <!-- INTERVIEW TIP: nav is for blocks of links. A list inside tells screen readers "3 items". -->
+    <header>
+      <h1>Frontend Notes</h1>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- STEP 2: main = the one central area. Landmarks let users skip straight to it. -->
+    <main>
+      <!-- STEP 3: article = a self contained post that still makes sense alone (RSS, share). -->
+      <article>
+        <h2>Why semantic HTML matters</h2>
+        <!-- time gives a machine readable date through datetime -->
+        <p><time datetime="2026-03-14">14 March 2026</time></p>
+        <p>Semantic elements tell browsers and screen readers what each part of the page is.</p>
+
+        <!-- STEP 4: figure + figcaption link an image with its caption. -->
+        <!-- COMMON MISTAKE: a missing alt or alt="image". Describe what the image shows. -->
+        <figure>
+          <img alt="Diagram of a page outline with header, main, aside and footer" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%23dbeafe'/%3E%3Ctext x='160' y='66' text-anchor='middle' font-size='18' fill='%231e3a8a'%3EPage outline%3C/text%3E%3C/svg%3E" />
+          <figcaption>An outline of a page with landmarks</figcaption>
+        </figure>
+
+        <p>With landmarks, a screen reader user can jump straight to the main content.</p>
+
+        <!-- STEP 5: section = a thematic group WITH a heading (h3, one level below the article h2). -->
+        <!-- COMMON MISTAKE: a section without a heading is just a div. -->
+        <section>
+          <h3>Comments</h3>
+          <p>No comments yet. Be the first.</p>
+        </section>
+      </article>
+
+      <!-- STEP 6: aside = related but secondary content. It sits inside main because it relates to the post. -->
+      <aside>
+        <h2>Related posts</h2>
+        <ul>
+          <li><a href="#forms">Accessible forms</a></li>
+          <li><a href="#headings">Heading outlines</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- STEP 7: footer landmark for the bottom of the page. -->
+    <footer>
+      <p>Copyright 2026 Frontend Notes</p>
+    </footer>
+  </body>
+</html>

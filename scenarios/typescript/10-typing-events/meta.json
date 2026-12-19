@@ -1,0 +1,22 @@
+{
+  "id": "typescript-10-typing-events",
+  "category": "typescript",
+  "title": "Typing events",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["events", "forms", "ChangeEvent", "FormEvent"],
+  "type": "react-ts",
+  "entry": "App.tsx",
+  "hints": [
+    "React has one event type per kind, and each takes the element type: `React.ChangeEvent<HTMLInputElement>`, `React.FormEvent<HTMLFormElement>`, `React.MouseEvent<HTMLButtonElement>`, `React.KeyboardEvent<HTMLInputElement>`.",
+    "A `<select>` is `HTMLSelectElement`, a `<textarea>` is `HTMLTextAreaElement`. The element type decides what `e.target.value` and `e.currentTarget` are.",
+    "If you write the handler inline, TypeScript infers the event type for you. Annotate it only when the handler is a separate function.",
+    "To share one `onChange` for many inputs use `e.target.name` as the key and `setForm((f) => ({ ...f, [name]: value }))`."
+  ],
+  "followUps": [
+    "What is the difference between `e.target` and `e.currentTarget` in a typed handler?",
+    "How do you type an event handler prop, e.g. `onValueChange: (value: string) => void`?",
+    "Why does `onSubmit` need `e.preventDefault()` and what type is `e`?",
+    "How can you let TypeScript infer the event type instead of writing it?"
+  ]
+}

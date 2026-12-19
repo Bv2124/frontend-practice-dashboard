@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-14-env-variables-and-next-public",
+  "category": "nextjs",
+  "title": "Env variables and NEXT_PUBLIC_",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["env", "security", "configuration", "NEXT_PUBLIC"],
+  "type": "readonly",
+  "hints": [
+    "Ask: which code runs in the browser, and can the user read everything that is sent to the browser?",
+    "Only variables that start with `NEXT_PUBLIC_` are included in the client bundle.",
+    "`NEXT_PUBLIC_` values are inlined at build time, not read at runtime."
+  ],
+  "followUps": [
+    "A developer put an API secret in `NEXT_PUBLIC_API_KEY`. What do you do?",
+    "Why does changing a `NEXT_PUBLIC_` variable on the server need a rebuild?",
+    "In what order are `.env` files loaded?",
+    "How do you validate environment variables at startup?"
+  ]
+}

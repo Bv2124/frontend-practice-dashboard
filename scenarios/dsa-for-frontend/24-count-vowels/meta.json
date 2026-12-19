@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-24-count-vowels",
+  "category": "dsa-for-frontend",
+  "title": "Count vowels",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["strings", "sets", "loops", "regex"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Put the vowels in a `Set` (`a e i o u`) so each lookup is O(1).",
+    "Lower case each character (or the whole string) before checking, so 'A' counts too.",
+    "Loop over the string and add 1 when the character is in the set. A regex `/[aeiou]/gi` with `match` is a one line alternative."
+  ],
+  "followUps": [
+    "How would you return the count of each vowel separately?",
+    "Is 'y' a vowel? How would you make the vowel set configurable?",
+    "How would you handle accented letters like 'é'? (normalize with NFD)",
+    "Which is faster for huge strings: a loop or a regex?"
+  ]
+}

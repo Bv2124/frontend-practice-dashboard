@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-21-pages-router-vs-app-router",
+  "category": "nextjs",
+  "title": "Pages Router vs App Router",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["app-router", "pages-router", "migration", "rendering"],
+  "type": "readonly",
+  "hints": [
+    "Compare along: routing files, data fetching, layouts, rendering model (server components), API routes, and loading/error handling.",
+    "In the Pages Router every component is a client component that is also server rendered. In the App Router components are server components by default.",
+    "Both routers can live in the same project, so migration can be incremental."
+  ],
+  "followUps": [
+    "How would you migrate a large Pages Router app step by step?",
+    "What replaces `getServerSideProps` and `getStaticProps` in the App Router?",
+    "Why can't you use `useState` in a Server Component?",
+    "Is the Pages Router deprecated?"
+  ]
+}

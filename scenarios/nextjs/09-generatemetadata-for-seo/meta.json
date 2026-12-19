@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-09-generatemetadata-for-seo",
+  "category": "nextjs",
+  "title": "generateMetadata for SEO",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["seo", "metadata", "open-graph", "app-router", "dynamic-routes"],
+  "type": "readonly",
+  "hints": [
+    "Static pages export a `metadata` object. Dynamic pages export an `async function generateMetadata({ params })`.",
+    "Fetch the same data in `generateMetadata` and in the page: Next.js dedupes identical `fetch` calls, and you can wrap an ORM call in React `cache()` to get the same effect."
+  ],
+  "followUps": [
+    "How do you set a title template for the whole site (`title.template`)?",
+    "What is `metadataBase` and why do Open Graph image URLs need it?",
+    "How do you return a 404 from a page whose metadata cannot be built?",
+    "How do you generate a sitemap, robots.txt and an Open Graph image in the App Router?"
+  ]
+}

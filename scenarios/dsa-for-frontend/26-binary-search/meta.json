@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-26-binary-search",
+  "category": "dsa-for-frontend",
+  "title": "Binary search",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["binary-search", "arrays", "two-pointers", "complexity"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "The array is sorted, so comparing the middle element with the target tells you which half can be thrown away.",
+    "Keep two indexes, `low` and `high`, and loop while `low <= high`. Compute `mid` inside the loop.",
+    "If `arr[mid] < target` move `low = mid + 1`, if it is bigger move `high = mid - 1`. Always move PAST mid, or you can loop forever."
+  ],
+  "followUps": [
+    "Why is `mid = low + Math.floor((high - low) / 2)` safer than `(low + high) / 2` in some languages?",
+    "Write the recursive version. What does it cost in space?",
+    "How do you adapt it when the array has duplicates and you need the first or last index?",
+    "Where do you use binary search besides arrays? (git bisect, search on answer, sorted API pages)"
+  ]
+}

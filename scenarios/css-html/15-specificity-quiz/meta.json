@@ -1,0 +1,23 @@
+{
+  "id": "css-html-15-specificity-quiz",
+  "category": "css-html",
+  "title": "Specificity quiz",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["specificity", "cascade", "selectors", "inheritance"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Specificity is a score written (inline, ids, classes / attributes / pseudo-classes, elements). Compare column by column from the left: `#id` (0,1,0,0) always beats any number of classes (0,0,N,0).",
+    "Same specificity? The **later rule in the source** wins. `!important` beats everything normal, but inline styles beat normal author rules.",
+    "Inherited values are the weakest of all: any rule that targets the element directly beats a value inherited from the parent, even an element selector like `em`.",
+    "`:where()` always counts as zero; `:is()` and `:not()` count as their most specific argument. The universal selector and combinators add nothing.",
+    "To fix a loser without `!important`: match or exceed the winner's specificity, and place your rule AFTER it. For an inline style the only stylesheet tool is `!important` (comment why)."
+  ],
+  "followUps": [
+    "How is specificity calculated, and where do inline styles and !important fit?",
+    "Why is !important considered a code smell, and when is it acceptable?",
+    "What does :where() do to specificity compared with :is()?",
+    "How do cascade layers (@layer) change the order of precedence?"
+  ]
+}

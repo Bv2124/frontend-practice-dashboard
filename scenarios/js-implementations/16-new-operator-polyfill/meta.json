@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-16-new-operator-polyfill",
+  "category": "js-implementations",
+  "title": "new operator polyfill",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["new", "prototype", "this", "constructors"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "`new F(...args)` does four things: create an empty object, link it to `F.prototype`, run `F` with `this` set to that object, and return the object.",
+    "Use `Object.create(F.prototype)` for the first two steps and `F.apply(obj, args)` for the third.",
+    "If the constructor returns an object (or function), that result replaces the new object. A primitive return value is ignored."
+  ],
+  "followUps": [
+    "What does `new.target` give you inside a constructor?",
+    "What happens if you forget `new` when calling a constructor function?",
+    "Why do arrow functions and methods not work with `new`?",
+    "How is `class` different from a constructor function (hint: calling a class without `new`)?"
+  ]
+}

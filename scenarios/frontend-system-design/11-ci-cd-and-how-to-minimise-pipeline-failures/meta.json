@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-11-ci-cd-and-how-to-minimise-pipeline-failures",
+  "category": "frontend-system-design",
+  "title": "CI/CD and how to minimise pipeline failures",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["ci-cd", "pipeline", "testing", "deployment"],
+  "type": "readonly",
+  "hints": [
+    "Draw the stages left to right and put the cheapest, fastest checks first so failures are found early.",
+    "Separate failures you cause (bad code) from failures the pipeline causes (flaky tests, unpinned dependencies, cache problems)."
+  ],
+  "followUps": [
+    "How do you deal with a flaky end-to-end test that blocks everyone?",
+    "How would you roll back a bad frontend release in under five minutes?",
+    "How do you speed up a 25 minute pipeline?",
+    "What is the difference between continuous delivery and continuous deployment?"
+  ]
+}

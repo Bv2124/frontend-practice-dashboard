@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-26-chunk",
+  "category": "js-implementations",
+  "title": "chunk",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["arrays", "slice", "loops"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Loop with a step: `for (let i = 0; i < array.length; i += size)`.",
+    "`array.slice(i, i + size)` gives one chunk. `slice` never goes past the end, so the last chunk can be shorter.",
+    "Validate `size`: it must be a positive integer, otherwise the loop never advances.",
+    "Return new arrays and do not modify the input."
+  ],
+  "followUps": [
+    "How would you write it with `Array.from({ length: Math.ceil(n / size) })`?",
+    "What is the time complexity? Is `slice` in a loop a problem?",
+    "How would you chunk lazily using a generator for a huge or infinite list?"
+  ]
+}

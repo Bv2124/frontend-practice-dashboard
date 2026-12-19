@@ -1,0 +1,22 @@
+{
+  "id": "projects-end-to-end-06-notes-app",
+  "category": "projects-end-to-end",
+  "title": "Notes app with search and tags",
+  "difficulty": "medium",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "search", "forms", "useEffect", "fullstack"],
+  "type": "project",
+  "projectDir": "06-notes-app",
+  "hints": [
+    "Build and test the API with curl first, including `GET /api/notes?q=...&tag=...`.",
+    "Write the filter as a pure function (`filterNotes(notes, query, tag)`) so you can explain and test it in isolation.",
+    "Normalise tags when saving (trim, lower case, remove duplicates), so `React` and `react` are one tag.",
+    "In the fetch effect, return a cleanup that clears the timer and aborts the request, so a slow old response cannot overwrite a newer one."
+  ],
+  "followUps": [
+    "How would you add full text search for thousands of notes?",
+    "How would you add autosave without sending a request on every keystroke?",
+    "How would you support markdown, and what XSS risk comes with it?",
+    "How would you let a note have many tags and filter by several tags at once?"
+  ]
+}

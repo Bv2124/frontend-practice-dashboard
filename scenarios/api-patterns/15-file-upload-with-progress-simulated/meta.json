@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-15-file-upload-with-progress-simulated",
+  "category": "api-patterns",
+  "title": "File upload with progress (simulated)",
+  "difficulty": "medium",
+  "timeMinutes": 35,
+  "tags": ["file-upload", "AbortController", "state", "progress", "useRef"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Validate first: return an error string for a wrong `file.type` or `file.size`. A rejected file gets status \"rejected\" and never calls `uploadFile`.",
+    "Write `startUpload(id, file)`: create an `AbortController`, store it with `controllers.current.set(id, controller)`, and pass `signal` and `onProgress: (value) => patch(id, { progress: value })` to `uploadFile`.",
+    "In the `catch`, an `err.name === \"AbortError\"` means \"cancelled\". Any other error means \"error\" with `err.message`. Use `finally` to delete the controller from the Map.",
+    "`cancel` is `controllers.current.get(id)?.abort()`. `retry` calls `startUpload(upload.id, upload.file)` again, so keep the `File` object in the record. Abort everything in the cleanup of a `useEffect(..., [])`."
+  ],
+  "followUps": [
+    "How does a real browser upload report progress (XMLHttpRequest upload.onprogress, fetch streams)?",
+    "How would you upload a 2 GB file (chunking, resumable uploads, pre-signed URLs)?",
+    "Why must the server validate type and size even though the client already does?",
+    "How would you limit the number of parallel uploads to 3 (a queue)?"
+  ]
+}

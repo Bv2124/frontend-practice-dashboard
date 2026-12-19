@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-05-biggest-performance-win",
+  "category": "behavioural-and-projects",
+  "title": "Biggest performance win",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["performance", "star", "metrics", "web-vitals"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Always give a baseline and a result with the same metric and the same tool.",
+    "Show you measured first: profile, find the biggest bottleneck, then fix it. Not 'I added memo everywhere'.",
+    "Mention how you protected the win afterwards (budget, CI check, monitoring)."
+  ],
+  "followUps": [
+    "How did you find the bottleneck?",
+    "How did you measure the improvement, lab data or real users?",
+    "What did you try that did not help?",
+    "How do you stop performance regressing again?"
+  ]
+}

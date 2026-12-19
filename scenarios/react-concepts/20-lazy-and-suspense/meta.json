@@ -1,0 +1,30 @@
+{
+  "id": "react-concepts-20-lazy-and-suspense",
+  "category": "react-concepts",
+  "title": "lazy and Suspense",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "lazy",
+    "Suspense",
+    "performance",
+    "code-splitting"
+  ],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`const Heavy = lazy(() => import(\"./Heavy\"))` must be declared at module level, outside any component, and the module needs a `default` export.",
+    "A lazy component must be rendered inside `<Suspense fallback={...}>`. The fallback shows while the chunk downloads.",
+    "Only render `<Heavy />` after the user asks for it (a boolean state). That is what keeps the code out of the first bundle.",
+    "Wrap the lazy part in an error boundary (`react-error-boundary` is available) so a failed chunk shows a message instead of a white screen. A rejected lazy component stays rejected, so a Retry needs a NEW `lazy()` call."
+  ],
+  "followUps": [
+    "How do you split code per route with React Router?",
+    "What is the difference between lazy loading and preloading on hover?",
+    "What happens if the chunk fails to load (offline, new deploy)?",
+    "How does Suspense relate to data fetching in React 18 and 19?"
+  ],
+  "dependencies": {
+    "react-error-boundary": "^4.1.0"
+  }
+}

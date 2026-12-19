@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-33-pascals-triangle",
+  "category": "dsa-for-frontend",
+  "title": "Pascal's triangle",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["pascal", "arrays", "dynamic-programming", "math"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Every row starts and ends with 1. Every other number is the sum of the two numbers above it (left and right).",
+    "Build row by row. Row `i` has `i + 1` numbers. Use the previous row: `row[j] = prev[j - 1] + prev[j]`.",
+    "For `getRow(k)` you only need ONE array: update it from right to left (`for j = i - 1 down to 1: row[j] += row[j - 1]`) so you do not overwrite values you still need."
+  ],
+  "followUps": [
+    "How does each row relate to binomial coefficients (n choose k)?",
+    "Why does the right to left update work in O(k) space?",
+    "What is the sum of row n? (2^n) How would you prove it?",
+    "How would you print the triangle centred in the console?"
+  ]
+}

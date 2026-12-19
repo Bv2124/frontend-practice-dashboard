@@ -1,0 +1,23 @@
+{
+  "id": "state-management-07-url-as-state-with-search-params",
+  "category": "state-management",
+  "title": "URL as state with search params",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["react-router", "useSearchParams", "url", "state"],
+  "type": "react",
+  "entry": "useProductFilters.js",
+  "dependencies": { "react-router-dom": "^6.28.0" },
+  "hints": [
+    "`const [params, setParams] = useSearchParams()`. `params.get(\"q\")` returns a string or `null`, so always supply a fallback: `params.get(\"q\") ?? \"\"`.",
+    "Everything from the URL is a string and can be garbage. **Validate**: only accept a category that is in your list, parse the page with `parseInt` and fall back to `1`, accept only `asc` or `desc` for the sort.",
+    "Update with the callback form so you keep the other params: `setParams((prev) => { const next = new URLSearchParams(prev); next.set(\"category\", value); return next; })`. Remove params that equal their default so URLs stay short.",
+    "When a filter changes, reset the page (`next.delete(\"page\")`). Use `{ replace: true }` while typing in the search box so every keystroke does not add a history entry."
+  ],
+  "followUps": [
+    "Why is the URL a good place for filters, sorting and pagination? What do you gain?",
+    "What should NOT live in the URL?",
+    "How would you debounce the search box while keeping the URL in sync?",
+    "How does this change in Next.js (useSearchParams, router.replace, server components reading searchParams)?"
+  ]
+}

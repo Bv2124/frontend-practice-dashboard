@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-34-basic-kanban-board",
+  "category": "react-machine-coding",
+  "title": "Basic kanban board",
+  "difficulty": "medium",
+  "timeMinutes": 40,
+  "tags": ["state", "lists", "components", "forms", "derived-state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Store ONE flat array of cards `{ id, title, status }` instead of three arrays. A column is just `cards.filter(c => c.status === column.id)`.",
+    "Moving a card is changing its `status`: `cards.map(c => c.id === id ? { ...c, status: newStatus } : c)`.",
+    "Make a `Column` component that receives the cards, an `onAdd`, `onMove` and `onDelete`. Each column owns its own input draft state.",
+    "Left and right buttons are enough; the column order comes from the `COLUMNS` array so moving is `index + 1` or `index - 1`."
+  ],
+  "followUps": [
+    "How would you add native drag and drop between columns?",
+    "How would you persist the board to localStorage or a backend?",
+    "How would you keep card order inside a column (not just status)?",
+    "How would you handle this with useReducer or a store like Zustand?"
+  ]
+}

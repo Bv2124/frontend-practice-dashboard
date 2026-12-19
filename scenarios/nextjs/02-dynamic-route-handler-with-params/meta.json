@@ -1,0 +1,31 @@
+{
+  "id": "nextjs-02-dynamic-route-handler-with-params",
+  "category": "nextjs",
+  "title": "Dynamic route handler with params",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["route-handlers", "dynamic-routes", "params", "status-codes"],
+  "type": "api",
+  "entry": "users/[userId]/posts/[postId]/route.ts",
+  "requests": [
+    { "label": "nested params: post 2 of user 1", "method": "GET", "path": "/api/users/1/posts/2", "params": { "userId": "1", "postId": "2" }, "file": "users/[userId]/posts/[postId]/route.ts" },
+    { "label": "post belongs to another user", "method": "GET", "path": "/api/users/2/posts/1", "params": { "userId": "2", "postId": "1" }, "file": "users/[userId]/posts/[postId]/route.ts" },
+    { "label": "unknown user", "method": "GET", "path": "/api/users/99/posts/1", "params": { "userId": "99", "postId": "1" }, "file": "users/[userId]/posts/[postId]/route.ts" },
+    { "label": "non numeric id", "method": "GET", "path": "/api/users/abc/posts/1", "params": { "userId": "abc", "postId": "1" }, "file": "users/[userId]/posts/[postId]/route.ts" },
+    { "label": "catch all: two segments", "method": "GET", "path": "/api/files/docs/guide/intro.md", "params": { "path": ["docs", "guide", "intro.md"] }, "file": "files/[...path]/route.ts" },
+    { "label": "catch all: one segment", "method": "GET", "path": "/api/files/readme.md", "params": { "path": ["readme.md"] }, "file": "files/[...path]/route.ts" },
+    { "label": "catch all: path traversal is rejected", "method": "GET", "path": "/api/files/docs/../secret", "params": { "path": ["docs", "..", "secret"] }, "file": "files/[...path]/route.ts" }
+  ],
+  "hints": [
+    "In Next.js 15+ the second argument is `{ params }` and `params` is a **Promise**: `const { userId, postId } = await params;`.",
+    "Every param is a **string**. Convert with `Number(...)` and reject `NaN` with a 400 before you search.",
+    "A post that exists but belongs to a different user is still a 404 for this URL: check `post.userId === user.id`.",
+    "For `[...path]` the param is a `string[]`. Join it with `/`, and answer 400 if any segment is `..`."
+  ],
+  "followUps": [
+    "What is the difference between `[...path]` and `[[...path]]`?",
+    "Why did Next.js 15 make `params` a Promise?",
+    "How would you generate these routes statically with `generateStaticParams`?",
+    "Should an unknown id be a 404 or a 400? Where is the line?"
+  ]
+}

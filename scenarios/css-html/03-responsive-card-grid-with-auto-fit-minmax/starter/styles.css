@@ -1,0 +1,22 @@
+/* Base styles are given. Make the cards a responsive grid. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+
+/* TODO: centre the page: max-width 1100px, margin 0 auto, padding 24px */
+.page {}
+
+/* TODO: make .grid a CSS grid with a 20px gap.
+   Columns: repeat(auto-fit, minmax(220px, 1fr)). Do not use media queries. */
+.grid {}
+
+/* TODO: card look - white background, 1px solid #e5e7eb border, 12px radius, 20px padding */
+.card {}
+
+/* TODO: emoji 32px */
+.icon {}
+
+/* TODO: title 18px with margin 8px 0 4px; paragraph colour #4b5563 and margin 0 */
+.card h2 {}
+.card p {}
+
+/* TODO (bonus): avoid overflow on screens under 220px with min(100%, 220px) inside minmax */

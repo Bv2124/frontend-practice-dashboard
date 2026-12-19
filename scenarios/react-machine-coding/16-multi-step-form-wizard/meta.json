@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-16-multi-step-form-wizard",
+  "category": "react-machine-coding",
+  "title": "Multi-step form wizard",
+  "difficulty": "medium",
+  "timeMinutes": 35,
+  "tags": ["forms", "useState", "validation", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Two pieces of state are enough: `step` (a number) and `data` (ONE object holding every field of every step). Keeping data in the parent is what lets **Back** remember answers.",
+    "Write `validateStep(step, data)` that returns an errors object for the current step only. **Next** is allowed only when it returns `{}`.",
+    "Show errors only after the user pressed **Next** on that step (`attempted`). Reset `attempted` to `false` whenever the step changes.",
+    "Render the step with a simple `if` / `switch` on `step`, not three separate routes. The last step shows a read-only summary and a **Submit** button."
+  ],
+  "followUps": [
+    "How would you persist progress so a page refresh does not lose it?",
+    "How would you make the step indicator clickable, but only for steps already visited?",
+    "How would you put each step in the URL so the browser Back button works?",
+    "Would you validate with a schema library here? Why or why not?"
+  ]
+}

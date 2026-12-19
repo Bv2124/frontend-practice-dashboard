@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-25-string-compression",
+  "category": "dsa-for-frontend",
+  "title": "String compression",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["strings", "two-pointers", "run-length-encoding", "arrays"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Walk through the string and count how many times the current character repeats in a row (a run).",
+    "When the character changes (or the string ends), append the character and the run length to an array of parts, then reset the counter.",
+    "Join the parts at the end. If the compressed string is NOT shorter than the original, return the original. Remember counts can have several digits (`a12`)."
+  ],
+  "followUps": [
+    "How would you write `decompress` to reverse it? What breaks if the input contains digits?",
+    "Why use an array and `join` instead of `+=` in a loop?",
+    "How would you compress in place on an array of characters with O(1) extra space?",
+    "Where is run length encoding really used? (images, fax, simple network formats)"
+  ]
+}

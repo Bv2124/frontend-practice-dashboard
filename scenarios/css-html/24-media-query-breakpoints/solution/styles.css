@@ -1,0 +1,65 @@
+/**
+ * WHAT:  A mobile first responsive page with three layouts (phone, tablet, desktop)
+ *        plus hover, reduced motion and print queries.
+ * WHY:   Interviewers ask how you build responsive layouts and whether you know
+ *        mobile first, breakpoint order and the non-width media features.
+ * HOW:   Base CSS is the phone layout with no query. Two min-width queries,
+ *        written in ascending order, add columns and then the sidebar.
+ *        Feature queries handle hover, motion and print.
+ * EDGE CASES: queries must be in ascending order; needs the viewport meta tag;
+ *        hover effects only where hover exists.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.site-header { padding: 12px 16px; background: #14532d; color: #fff; }
+.site-header h1 { margin: 0 0 8px; font-size: 1.4rem; }
+.menu a { color: #fff; text-decoration: none; padding: 4px 0; }
+.card { padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; }
+.card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.card p { margin: 0; }
+.sidebar { padding: 16px; background: #fef9c3; border-radius: 8px; }
+.sidebar h2 { margin-top: 0; font-size: 1.1rem; }
+
+/* STEP 1: BASE = phone layout. No media query, so every screen gets it first. */
+/* Analogy: pack the essentials first, add extras only if the suitcase is bigger. */
+/* INTERVIEW TIP: mobile first keeps phone CSS small, because phones override nothing. */
+.menu { display: flex; flex-direction: column; gap: 4px; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.page { padding: 16px; }
+.sidebar { display: none; }
+.card { transition: transform 0.2s ease; }
+
+/* STEP 2: tablet, 640px and up. Only what changes is written here. */
+@media (min-width: 640px) {
+  .menu { flex-direction: row; gap: 20px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* STEP 3: desktop, 1024px and up. It comes AFTER the 640px block on purpose. */
+/* COMMON MISTAKE: writing the larger query first, so the smaller one overrides it. */
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .sidebar { display: block; align-self: start; }
+}
+
+/* STEP 4: hover only on devices that really hover. Touch devices would keep a stuck hover. */
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
+}
+
+/* STEP 5: respect users who asked their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+
+/* STEP 6: printing. Navigation and ads are useless on paper. */
+@media print {
+  .menu, .sidebar { display: none; }
+}

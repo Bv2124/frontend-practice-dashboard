@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-02-use-counter",
+  "category": "custom-hooks",
+  "title": "useCounter",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["custom hooks", "useState", "useCallback"],
+  "type": "react",
+  "entry": "useCounter.js",
+  "hints": [
+    "Keep one number in `useState`. Return an object with the value and the actions: `{ count, increment, decrement, reset, set }`.",
+    "Use functional updates (`setCount(c => c + step)`) so repeated calls never read a stale `count`.",
+    "Write a small `clamp(value)` helper that applies `min` and `max`, and run every new value through it (also the initial value).",
+    "Wrap the actions in `useCallback`. `reset` needs `initialValue` in its dependency list, the others need `step`, `min` and `max`."
+  ],
+  "followUps": [
+    "Why does `increment` use a functional update?",
+    "How would you rewrite this hook with `useReducer`, and what would you gain?",
+    "How would you stop the consumer from passing `min > max`?",
+    "Why return an object here, but an array for `useToggle`?"
+  ]
+}

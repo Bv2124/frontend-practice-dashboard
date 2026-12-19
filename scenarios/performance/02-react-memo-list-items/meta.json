@@ -1,0 +1,21 @@
+{
+  "id": "performance-02-react-memo-list-items",
+  "category": "performance",
+  "title": "React.memo list items",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["React.memo", "useCallback", "re-renders", "lists"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Wrap the row component in `React.memo`. It skips a render when every prop is `Object.is` equal to the last render.",
+    "A `memo` row still re-renders if the parent passes a NEW function every render. Wrap the handler in `useCallback` and pass the row's id as data, not a closure per row.",
+    "Inside the handler use the functional form `setItems(prev => ...)` so the callback does not depend on `items` and can have an empty dependency array. Update only the changed item and keep the other objects as they were."
+  ],
+  "followUps": [
+    "When is React.memo NOT worth it?",
+    "How does memo compare props, and how would you write a custom comparison function?",
+    "Would you prefer memo + useCallback or moving state down into the row? Why?",
+    "How would the React Compiler change this code?"
+  ]
+}

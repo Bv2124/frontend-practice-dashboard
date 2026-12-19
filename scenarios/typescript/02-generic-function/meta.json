@@ -1,0 +1,21 @@
+{
+  "id": "typescript-02-generic-function",
+  "category": "typescript",
+  "title": "Generic function",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["generics", "keyof", "constraints"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. first number: 10\n2. first string: a\n3. empty: undefined\n4. names: [ 'Asha', 'Ben' ]\n5. ages: [ 31, 28 ]",
+  "hints": [
+    "A generic is a type variable: `function firstItem<T>(items: T[]): T | undefined`.",
+    "`pluck` needs two type variables: the item type `T` and a key `K extends keyof T`.",
+    "The return type of `pluck` is `T[K][]`: an array of whatever that property's type is."
+  ],
+  "followUps": [
+    "What does `K extends keyof T` stop you from doing?",
+    "How is a generic different from using `any`?",
+    "Can you give the generic a default type?"
+  ]
+}

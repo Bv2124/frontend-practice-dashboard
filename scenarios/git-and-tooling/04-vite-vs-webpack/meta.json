@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-04-vite-vs-webpack",
+  "category": "git-and-tooling",
+  "title": "Vite vs Webpack",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["vite", "webpack", "bundler", "build-tools"],
+  "type": "readonly",
+  "hints": [
+    "Separate the dev server from the production build. Vite is very different in dev and quite similar to other bundlers in production.",
+    "Native ES modules in the browser mean Vite does not need to bundle your whole app before it can serve the first page.",
+    "Webpack's strengths are its huge plugin ecosystem, fine grained control and module federation."
+  ],
+  "followUps": [
+    "Why is Vite's dev server so fast, and what does it use for pre-bundling dependencies?",
+    "Which bundler does Next.js use today, and what does that tell you about the trend?",
+    "How would you migrate a large Webpack app to Vite?",
+    "What is tree shaking and what does a library need for it to work?"
+  ]
+}

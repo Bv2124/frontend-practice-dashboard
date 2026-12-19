@@ -1,0 +1,35 @@
+{
+  "id": "nextjs-03-validation-and-correct-status-codes",
+  "category": "nextjs",
+  "title": "Validation and correct status codes 400 / 401 / 403 / 404 / 409 / 500",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["route-handlers", "status-codes", "validation", "auth"],
+  "type": "api",
+  "entry": "products/route.ts",
+  "requests": [
+    { "label": "401: no Authorization header", "method": "POST", "path": "/api/products", "body": { "name": "Mug", "sku": "MUG-001", "price": 9.5 }, "file": "products/route.ts" },
+    { "label": "401: unknown token", "method": "POST", "path": "/api/products", "headers": { "authorization": "Bearer nope" }, "body": { "name": "Mug", "sku": "MUG-001", "price": 9.5 }, "file": "products/route.ts" },
+    { "label": "400: body is not valid JSON", "method": "POST", "path": "/api/products", "headers": { "authorization": "Bearer user-token" }, "body": "{ this is not json", "file": "products/route.ts" },
+    { "label": "400: field errors", "method": "POST", "path": "/api/products", "headers": { "authorization": "Bearer user-token" }, "body": { "name": "  ", "sku": "mug1", "price": -3 }, "file": "products/route.ts" },
+    { "label": "201: create", "method": "POST", "path": "/api/products", "headers": { "authorization": "Bearer user-token" }, "body": { "name": "Mug", "sku": "MUG-001", "price": 9.5 }, "file": "products/route.ts" },
+    { "label": "409: duplicate sku", "method": "POST", "path": "/api/products", "headers": { "authorization": "Bearer user-token" }, "body": { "name": "Other mug", "sku": "MUG-001", "price": 12 }, "file": "products/route.ts" },
+    { "label": "200: get one", "method": "GET", "path": "/api/products/1", "params": { "id": "1" }, "file": "products/[id]/route.ts" },
+    { "label": "404: unknown product", "method": "GET", "path": "/api/products/999", "params": { "id": "999" }, "file": "products/[id]/route.ts" },
+    { "label": "403: user may not delete", "method": "DELETE", "path": "/api/products/1", "params": { "id": "1" }, "headers": { "authorization": "Bearer user-token" }, "file": "products/[id]/route.ts" },
+    { "label": "204: admin deletes", "method": "DELETE", "path": "/api/products/1", "params": { "id": "1" }, "headers": { "authorization": "Bearer admin-token" }, "file": "products/[id]/route.ts" },
+    { "label": "404: delete again", "method": "DELETE", "path": "/api/products/1", "params": { "id": "1" }, "headers": { "authorization": "Bearer admin-token" }, "file": "products/[id]/route.ts" }
+  ],
+  "hints": [
+    "Order matters: **401** (who are you?) first, then **403** (are you allowed?), then **400** (is the input valid?), then **404 / 409** (does the state allow it?).",
+    "`401` means missing or bad credentials. `403` means we know who you are, but you are not allowed. Do not mix them up.",
+    "`409 Conflict` is for a valid request that clashes with current state, such as a duplicate unique value.",
+    "Wrap risky code in `try/catch` and return a generic `500` without leaking the error message. Always catch `req.json()` failures as 400, not 500."
+  ],
+  "followUps": [
+    "401 vs 403: when would you return 404 instead of 403 on purpose?",
+    "Why 409 and not 400 for a duplicate value? What about 422?",
+    "How would you share this validation between many routes (zod, a helper)?",
+    "What should a 500 response contain, and what must it never contain?"
+  ]
+}

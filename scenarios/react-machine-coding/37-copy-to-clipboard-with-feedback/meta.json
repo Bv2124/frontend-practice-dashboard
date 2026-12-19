@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-37-copy-to-clipboard-with-feedback",
+  "category": "react-machine-coding",
+  "title": "Copy to clipboard with feedback",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["async", "useEffect", "custom-hooks", "accessibility", "timers"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "`navigator.clipboard.writeText(text)` returns a Promise. Wrap it in `try/catch`: it can reject (permissions, insecure context) or `navigator.clipboard` can be `undefined`.",
+    "Keep a `status` state: `\"idle\" | \"copied\" | \"failed\"`. The button label and colour come from it.",
+    "Reset the status with `setTimeout`. Keep the timer id in a `useRef`, clear it before starting a new one, and clear it in an effect cleanup on unmount.",
+    "Extract a `useCopyToClipboard()` hook so any component can reuse it. Announce the result with an `aria-live` region."
+  ],
+  "followUps": [
+    "Why does navigator.clipboard need a secure context (HTTPS) and a user gesture?",
+    "How would you copy rich content (HTML or an image) instead of plain text?",
+    "What is the legacy fallback and why keep it?",
+    "How would you test this component when jsdom has no clipboard?"
+  ]
+}

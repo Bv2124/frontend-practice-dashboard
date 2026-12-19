@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-06-use-fetch-loading-error-abort",
+  "category": "custom-hooks",
+  "title": "useFetch (loading, error, abort)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["custom hooks", "fetch", "useEffect", "AbortController", "async"],
+  "type": "react",
+  "entry": "useFetch.js",
+  "hints": [
+    "Keep one state object `{ data, error, loading }`. Start `loading` as `true` when a url is given.",
+    "In `useEffect`, create `const controller = new AbortController()`, pass `controller.signal` to the request and `return () => controller.abort()` as the cleanup.",
+    "In the `.catch`, ignore errors whose `name === \"AbortError\"`. They are expected when the url changes or the component unmounts, and must not show up as an error in the UI.",
+    "For `refetch`, add a `reloadCount` state to the dependency list and bump it inside a `useCallback`."
+  ],
+  "followUps": [
+    "What race condition does AbortController solve when the url changes quickly?",
+    "If you could not use AbortController, how else would you ignore a stale response (an `ignore` flag)?",
+    "Why does StrictMode make two requests in development, and is that a bug?",
+    "When would you reach for React Query or SWR instead of writing this hook?"
+  ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic blog page</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- TODO: replace every div below with the right semantic element (header, nav, main, article, section, aside, footer, figure...). -->
+    <!-- TODO: the title and headings are <div class="..."> too. Use h1, h2, h3 in order. -->
+    <div class="site-header">
+      <div class="site-title">Frontend Notes</div>
+      <div class="menu">
+        <div class="menu-item"><span>Home</span></div>
+        <div class="menu-item"><span>Blog</span></div>
+        <div class="menu-item"><span>About</span></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="post">
+        <div class="post-title">Why semantic HTML matters</div>
+        <div class="post-date">14 March 2026</div>
+        <div class="post-text">Semantic elements tell browsers and screen readers what each part of the page is.</div>
+
+        <div class="pic">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Crect width='320' height='120' fill='%23dbeafe'/%3E%3Ctext x='160' y='66' text-anchor='middle' font-size='18' fill='%231e3a8a'%3EPage outline%3C/text%3E%3C/svg%3E" />
+          <div class="pic-caption">An outline of a page with landmarks</div>
+        </div>
+
+        <div class="post-text">With landmarks, a screen reader user can jump straight to the main content.</div>
+
+        <div class="comments">
+          <div class="comments-title">Comments</div>
+          <div class="post-text">No comments yet. Be the first.</div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="side-title">Related posts</div>
+        <div class="side-item">Accessible forms</div>
+        <div class="side-item">Heading outlines</div>
+      </div>
+    </div>
+
+    <div class="site-footer">Copyright 2026 Frontend Notes</div>
+  </body>
+</html>

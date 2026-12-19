@@ -1,0 +1,23 @@
+{
+  "id": "react-concepts-31-react-19-use-useactionstate-useoptimistic",
+  "category": "react-concepts",
+  "title": "React 19 use(), useActionState, useOptimistic",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["React19", "use", "useActionState", "useOptimistic", "Suspense"],
+  "type": "react",
+  "entry": "App.js",
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "hints": [
+    "`use(promise)` reads a promise during render and suspends until it resolves. The promise must be STABLE (created outside render or cached), otherwise every render makes a new promise and it suspends forever. Wrap the reader in `<Suspense>`.",
+    "`const [state, formAction, isPending] = useActionState(async (prevState, formData) => newState, initialState)`. Pass `formAction` to `<form action={formAction}>` and read fields with `formData.get(\"text\")`.",
+    "`const [optimisticList, addOptimistic] = useOptimistic(list, (current, newItem) => [...current, newItem])`. Call `addOptimistic(...)` inside the action BEFORE the `await`. When the action finishes, React switches back to the real `list`.",
+    "On failure, return the error from the action instead of throwing. The optimistic item disappears automatically because the real state never got it."
+  ],
+  "followUps": [
+    "Why must the promise passed to use() be created outside the component (or cached)?",
+    "How is use() different from await, and from other hooks (it can be called conditionally)?",
+    "What is an Action in React 19, and how does it relate to transitions?",
+    "How does useOptimistic roll back, and what must you do on server failure?"
+  ]
+}

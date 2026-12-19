@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-18-use-pagination",
+  "category": "custom-hooks",
+  "title": "usePagination",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["custom hooks", "pagination", "useState", "useMemo", "derived state"],
+  "type": "react",
+  "entry": "usePagination.js",
+  "hints": [
+    "Store only the page number in state. Everything else (`totalPages`, `startIndex`, `endIndex`, `hasNext`) is derived: `totalPages = Math.max(1, Math.ceil(totalItems / pageSize))`.",
+    "Clamp the page when you read it: `const page = Math.min(Math.max(pageState, 1), totalPages)`. This keeps the hook valid when `totalItems` or `pageSize` shrink.",
+    "`startIndex = (page - 1) * pageSize` and `endIndex = Math.min(startIndex + pageSize, totalItems)`, so `items.slice(startIndex, endIndex)` is the visible slice.",
+    "For the page buttons with ellipsis: show first, last, the current page and `siblingCount` neighbours on each side. If there are at most `2 * siblingCount + 5` pages, show them all."
+  ],
+  "followUps": [
+    "What changes with server-side pagination (the total comes from the API, only one page is in memory)?",
+    "Offset pagination vs cursor pagination: what are the trade-offs?",
+    "How would you keep the current page in the URL query string?",
+    "How would you reset to page 1 when the search filter changes?"
+  ]
+}

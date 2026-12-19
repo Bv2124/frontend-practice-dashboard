@@ -1,0 +1,19 @@
+{
+  "id": "performance-11-core-web-vitals-lcp-cls-inp",
+  "category": "performance",
+  "title": "Core Web Vitals LCP / CLS / INP",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["web-vitals", "LCP", "CLS", "INP"],
+  "type": "readonly",
+  "hints": [
+    "Map each metric to a user feeling: LCP = \"is it loading?\", CLS = \"is it stable?\", INP = \"does it respond?\".",
+    "Learn one concrete fix per metric: preload and prioritise the hero image (LCP), reserve space with width, height or aspect-ratio (CLS), break up long tasks (INP)."
+  ],
+  "followUps": [
+    "What is the difference between lab data (Lighthouse) and field data (CrUX, RUM)?",
+    "How would you find which element is your LCP element?",
+    "Why did INP replace FID?",
+    "How would you monitor Core Web Vitals continuously in production?"
+  ]
+}

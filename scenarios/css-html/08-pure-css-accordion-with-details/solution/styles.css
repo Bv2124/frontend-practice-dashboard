@@ -1,0 +1,83 @@
+/**
+ * WHAT:  A FAQ accordion made from native <details> / <summary>, styled with CSS only.
+ * WHY:   Tests whether you reach for native, accessible HTML before JavaScript, and whether
+ *        you know attribute selectors ([open]), pseudo-elements and :focus-visible.
+ * HOW:   1. summary becomes a full width clickable header with the default marker removed.
+ *        2. ::after draws a plus icon that turns into a minus when details[open].
+ *        3. The panel gets a divider and a short fade in.
+ *        4. A visible focus outline keeps keyboard users oriented.
+ * EDGE CASES: default marker differs per browser (hide two ways), reduced motion,
+ *        single-open behaviour comes from the shared name attribute in the HTML.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; background: #f3f4f6; }
+.page { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+.accordion { display: grid; gap: 0.5rem; }
+details { background: #fff; border: 1px solid #d1d5db; border-radius: 0.6rem; overflow: hidden; }
+.panel p { margin: 0; }
+
+/* STEP 1: the clickable header.
+   COMMON MISTAKE: only hiding the marker with one rule. Browsers disagree, so we use two:
+   list-style: none (standard) and ::-webkit-details-marker (older Chrome / Safari). */
+summary {
+  display: block;
+  position: relative; /* anchor for the absolutely positioned icon */
+  padding: 1rem 3rem 1rem 1.1rem; /* extra right padding keeps long text clear of the icon */
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+
+/* STEP 2: our own icon. A pseudo-element needs content to exist.
+   Analogy: the default triangle is a sticker from the browser, we peel it off and stick our own. */
+summary::after {
+  content: "+";
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #2563eb;
+}
+
+/* STEP 3: the open state. [open] is a real attribute the browser toggles, so CSS can see it.
+   INTERVIEW TIP: this is why native beats a div: the state lives in the DOM, not in a JS variable. */
+details[open] {
+  border-color: #2563eb;
+}
+details[open] summary::after {
+  content: "\2212"; /* the minus sign */
+}
+.panel {
+  padding: 0.9rem 1.1rem 1.1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* STEP 4: keyboard focus. COMMON MISTAKE: outline: none with no replacement.
+   :focus-visible only shows for keyboard use, so mouse users do not see a ring after a click.
+   A negative offset keeps the ring inside the card, where overflow: hidden would clip it otherwise. */
+summary:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: -3px;
+}
+summary:hover { background: #f9fafb; }
+
+/* STEP 5: a short fade in. Height animation is hard (auto is not animatable in classic CSS),
+   so we animate opacity and a tiny slide, which is cheap and always works. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+details[open] .panel {
+  animation: fade-in 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  details[open] .panel { animation: none; }
+}
+
+/* INTERVIEW TIP: exclusive accordion needs no JS. Every <details name="faq"> in the HTML belongs to
+   one group, and the browser closes the others when one opens. */

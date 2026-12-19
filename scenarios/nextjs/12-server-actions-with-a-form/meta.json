@@ -1,0 +1,21 @@
+{
+  "id": "nextjs-12-server-actions-with-a-form",
+  "category": "nextjs",
+  "title": "Server Actions with a form",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["server-actions", "forms", "useActionState", "revalidatePath"],
+  "type": "readonly",
+  "hints": [
+    "A Server Action is an async function marked with the `\"use server\"` directive. Pass it to `<form action={...}>`.",
+    "The action receives a `FormData` object. Read fields with `formData.get(\"name\")` and validate them on the server.",
+    "To show validation errors without JavaScript state, return an object from the action and read it with `useActionState` in a Client Component.",
+    "After a mutation call `revalidatePath(\"/path\")` so the list on the page is refreshed."
+  ],
+  "followUps": [
+    "Why must you validate again on the server even if the form has client side validation?",
+    "How does a Server Action differ from a Route Handler, and when would you pick each?",
+    "How do you show a pending state and an optimistic update while the action runs?",
+    "Are Server Actions secure by default? What do you still have to do?"
+  ]
+}

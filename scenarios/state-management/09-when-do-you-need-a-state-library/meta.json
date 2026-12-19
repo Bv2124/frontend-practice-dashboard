@@ -1,0 +1,19 @@
+{
+  "id": "state-management-09-when-do-you-need-a-state-library",
+  "category": "state-management",
+  "title": "When do you need a state library",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["redux", "zustand", "context", "architecture", "state"],
+  "type": "readonly",
+  "hints": [
+    "Do not start with the library. Start with the problem: what hurts? Prop drilling, re-renders, complex transitions, debugging, or shared data across distant parts of the tree?",
+    "Use a ladder: local state, lift up, composition, Context, then a store. Move up only when the current rung causes real pain."
+  ],
+  "followUps": [
+    "Context vs Redux: is Context a state management tool?",
+    "When would you pick Zustand over Redux Toolkit, and the other way around?",
+    "How do you migrate a large app from Redux to something lighter (or the opposite)?",
+    "What changed in this decision once TanStack Query and RTK Query appeared?"
+  ]
+}

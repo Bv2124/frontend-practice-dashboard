@@ -1,0 +1,28 @@
+{
+  "id": "typescript-08-enum-vs-union-of-literals",
+  "category": "typescript",
+  "title": "Enum vs union of literals",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": [
+    "enum",
+    "unions",
+    "as-const",
+    "literal-types"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. enum value: admin\n2. canEdit: true false\n3. all roles: [ 'admin', 'editor', 'viewer' ]\n4. numeric enum object: { '0': 'Low', '1': 'Medium', '2': 'High', Low: 0, Medium: 1, High: 2 }\n5. reverse lookup Level[1]: Medium\n6. plain string accepted by Role: editor",
+  "hints": [
+    "A union of string literals (`\"admin\" | \"member\"`) exists only at compile time. An `enum` also creates a real JavaScript object at runtime.",
+    "To get both a runtime list AND a type from one source, use an `as const` object: `const ROLE = { Admin: \"admin\", Member: \"member\" } as const;` then `type Role = typeof ROLE[keyof typeof ROLE];`.",
+    "A numeric enum has a reverse mapping (`Level[0] === \"Low\"`), which doubles the keys of the object. String enums do not.",
+    "A string enum is nominal: you cannot pass the plain string `\"admin\"` where `Role` is expected."
+  ],
+  "followUps": [
+    "Why do many teams ban `enum` in favour of unions or `as const` objects?",
+    "What is a `const enum` and why does it cause trouble with `isolatedModules`?",
+    "How do you get the list of all values of a union at runtime?",
+    "Can you assign the plain string `\"admin\"` to a string enum type?"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "state-management-06-react-hook-form-zod",
+  "category": "state-management",
+  "title": "react-hook-form + zod",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["react-hook-form", "zod", "forms", "validation"],
+  "type": "react",
+  "entry": "schema.js",
+  "dependencies": {
+    "react-hook-form": "^7.50.0",
+    "zod": "^4.0.0",
+    "@hookform/resolvers": "^5.2.0"
+  },
+  "hints": [
+    "Describe the whole form once as a zod schema: `z.object({ name: z.string().min(2, \"...\"), email: z.email(\"...\"), ... })`. Every message you pass becomes the text shown to the user.",
+    "Connect the schema to the form with the resolver: `useForm({ resolver: zodResolver(signupSchema), defaultValues })`. Then `register(\"email\")` on each input and read `formState.errors.email?.message`.",
+    "A number input gives a string. Use `register(\"age\", { valueAsNumber: true })` and `z.number({ error: \"Enter your age\" })`. For two fields that depend on each other (password and confirm) use `.refine(fn, { message, path: [\"confirm\"] })` on the object, so the error lands on the confirm field.",
+    "Server side errors are not in the schema. After a failed request call `setError(\"email\", { type: \"server\", message })`. Use `handleSubmit(onValid)` and `formState.isSubmitting` to disable the button while saving."
+  ],
+  "followUps": [
+    "Why is react-hook-form fast? (uncontrolled inputs, refs, fewer re-renders)",
+    "When do you use register vs Controller?",
+    "How do you infer a TypeScript type from the zod schema (z.infer)?",
+    "Where does client validation stop and server validation begin?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-09-infinite-scroll-with-intersectionobserver",
+  "category": "react-machine-coding",
+  "title": "Infinite scroll with IntersectionObserver",
+  "difficulty": "hard",
+  "timeMinutes": 40,
+  "tags": ["IntersectionObserver", "useEffect", "useRef", "fetch", "performance"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Put an empty `<div ref={sentinelRef} />` at the **end** of the list. When it scrolls into view, load the next page. This replaces scroll event listeners and `getBoundingClientRect` maths.",
+    "Create the observer inside `useEffect`: `new IntersectionObserver(callback, { root: listRef.current })`, call `observer.observe(sentinelRef.current)` and return `() => observer.disconnect()`.",
+    "In the callback, only load when `entry.isIntersecting` **and** you are not already loading, there is more data (`hasMore`) and there is no error. Put those values in the effect dependency array so the observer is rebuilt when they change.",
+    "Keep `page` in state. The fetch effect depends on `page`: it appends (`[...prev, ...items]`) and stores `hasMore`. Use an `ignore` flag in its cleanup."
+  ],
+  "followUps": [
+    "How would you virtualise the list once it has thousands of items?",
+    "Why is IntersectionObserver better than a scroll listener?",
+    "How would you start loading 200px before the user reaches the end?",
+    "What accessibility problems does infinite scroll have, and what is a fix (for example a Load more button)?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "css-html-06-sticky-footer",
+  "category": "css-html",
+  "title": "Sticky footer",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["flexbox", "grid", "layout", "viewport-units"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Make the page at least as tall as the viewport: `body { min-height: 100vh; }` (better: `100dvh`).",
+    "Flex way: `body { display: flex; flex-direction: column; }` then `main { flex: 1; }` so the main area absorbs the spare space.",
+    "Grid way: `body { display: grid; grid-template-rows: auto 1fr auto; }`. The `1fr` row stretches.",
+    "Do not use `height: 100vh` on the body, or long content will overflow instead of pushing the footer down."
+  ],
+  "followUps": [
+    "Why min-height and not height on the body?",
+    "What is the difference between a sticky footer and a fixed footer?",
+    "What are 100vh, 100dvh and 100svh and why do they matter on mobile?",
+    "How would you do it with position: sticky; bottom: 0 instead?"
+  ]
+}

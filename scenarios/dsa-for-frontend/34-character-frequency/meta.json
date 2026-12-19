@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-34-character-frequency",
+  "category": "dsa-for-frontend",
+  "title": "Character frequency",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["hashmap", "strings", "counting", "objects"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Use an object (or a `Map`) as a counter: for each character do `counts[ch] = (counts[ch] || 0) + 1`.",
+    "Loop with `for...of` so emoji and other surrogate pairs count as ONE character, not two.",
+    "For `mostFrequentChar` loop through the counts and keep the best so far. On a tie the character that appeared first in the string wins (object keys keep insertion order for non numeric keys, but be careful with digits)."
+  ],
+  "followUps": [
+    "Why might a `Map` be better than a plain object here? (digit keys are reordered in objects)",
+    "How would you make it case insensitive or ignore spaces?",
+    "How would you use frequencies to check if two strings are anagrams?",
+    "How would you find the first non repeating character with it?"
+  ]
+}

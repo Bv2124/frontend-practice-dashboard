@@ -1,0 +1,23 @@
+{
+  "id": "css-html-21-form-focus-and-error-states",
+  "category": "css-html",
+  "title": "Form focus and error states",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["forms", "pseudo-classes", "focus-visible", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Never remove the outline without a replacement. Use `:focus-visible` for a ring that shows for keyboard users: `outline: 3px solid #2563eb; outline-offset: 2px;`.",
+    "`:invalid` fires immediately on page load for an empty required field. Use `:user-invalid` (shows only after the user interacted) or `input:not(:placeholder-shown):invalid`.",
+    "Show the error message with a sibling selector: `input:user-invalid ~ .error { display: block; }`.",
+    "Do not rely on colour alone: add an icon, text and `aria-describedby` linking the input to its message. A border plus a message works for colour blind users.",
+    "Valid state: `input:user-valid { border-color: #16a34a; }`. Disabled: `input:disabled { background: #f3f4f6; cursor: not-allowed; }`."
+  ],
+  "followUps": [
+    "What is the difference between `:focus`, `:focus-visible` and `:focus-within`?",
+    "Why is `:invalid` annoying on page load and what are the alternatives?",
+    "How do you make error messages available to screen readers (`aria-describedby`, `aria-live`)?",
+    "Why must error states not rely on colour alone?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-08-automatic-batching-and-flushsync",
+  "category": "react-concepts",
+  "title": "Automatic batching and flushSync",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["batching", "flushSync", "rendering", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "React 18 (with `createRoot`) **batches** state updates: several setters in the same tick cause one render, whether they happen in an event handler, a `setTimeout`, a promise or after an `await`.",
+    "State is only a snapshot. Right after `setA(...)` the DOM still shows the old value, because the render has not happened yet.",
+    "`flushSync(() => setA(...))` from `react-dom` forces React to render and update the DOM **synchronously** before it returns. It is an escape hatch, each call is its own render.",
+    "Import it with `import { flushSync } from \"react-dom\"`. Do not call it inside an effect or during render."
+  ],
+  "followUps": [
+    "What changed about batching between React 17 and React 18?",
+    "Why is reading the DOM right after setState a problem?",
+    "When would you really need flushSync (for example scrolling to a new item)?",
+    "What are the downsides of flushSync?"
+  ]
+}

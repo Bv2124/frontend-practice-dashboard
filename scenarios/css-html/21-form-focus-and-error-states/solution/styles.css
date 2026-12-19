@@ -1,0 +1,81 @@
+/**
+ * WHAT:  Focus, valid, invalid, error message and disabled styles for a form,
+ *        with no JavaScript.
+ * WHY:   Forms are the part of CSS where accessibility matters most. Interviewers
+ *        ask about :focus-visible, :user-invalid and not removing outlines.
+ * HOW:   Native validation attributes in the HTML give each input a validity state.
+ *        Pseudo classes style that state. A sibling selector shows the error text.
+ * EDGE CASES: :invalid fires on load (we use :user-invalid instead);
+ *        colour alone is not enough, so there is text and an icon too.
+ */
+body { font-family: system-ui, sans-serif; margin: 0; background: #f3f4f6; }
+.card { max-width: 380px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 10px; }
+.field { margin-bottom: 14px; }
+label { display: block; font-size: 14px; margin-bottom: 4px; }
+.error { margin: 4px 0 0; font-size: 13px; color: #b91c1c; }
+
+/* STEP 1: the default control. border-box so width 100% plus padding still fits the card. */
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* STEP 2: keyboard focus. :focus-visible shows the ring for keyboard users, not for every click. */
+/* COMMON MISTAKE: outline: none with no replacement. Keyboard users get lost. */
+input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* STEP 3: focus-within styles a PARENT when a child has focus (here the label). */
+/* Analogy: the whole desk lights up when you sit down at it. */
+.field:focus-within label { color: #1d4ed8; }
+
+/* STEP 4: invalid only AFTER the user interacted, so the form is not red on first load. */
+/* INTERVIEW TIP: plain :invalid fires immediately for an empty required field. */
+input:user-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* STEP 5: valid after interaction. Green border (the message area stays hidden). */
+input:user-valid { border-color: #16a34a; }
+
+/* STEP 6: the error message is hidden until its input is invalid after interaction. */
+/* The "!" icon means the error is not shown by colour alone (WCAG 1.4.1). */
+.error { display: none; }
+input:user-invalid ~ .error { display: block; }
+.error::before {
+  content: "!";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* STEP 7: disabled control. A grey background and the not-allowed cursor explain why. */
+input:disabled { background: #e5e7eb; color: #6b7280; cursor: not-allowed; }
+
+/* STEP 8: submit button with hover and a keyboard focus ring. */
+.submit {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.submit:hover { background: #1d4ed8; }
+.submit:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }

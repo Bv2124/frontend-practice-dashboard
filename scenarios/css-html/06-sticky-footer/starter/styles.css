@@ -1,0 +1,21 @@
+/* ---------- Page chrome (already done, do not edit) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; background: #1e3a8a; color: #fff;
+}
+.site-header a { color: #bfdbfe; margin-left: 1rem; text-decoration: none; }
+.site-main { padding: 1.5rem; }
+.site-footer { padding: 1rem 1.5rem; background: #111827; color: #d1d5db; text-align: center; }
+.site-footer p { margin: 0; }
+
+/* ---------- Your work ---------- */
+
+/* TODO 1: make the body at least as tall as the viewport.
+   Hint: min-height (not height!) with 100vh. Add 100dvh after it as the modern version. */
+
+/* TODO 2: choose ONE technique for the vertical layout.
+   Grid:  display: grid; grid-template-rows: auto 1fr auto;
+   Flex:  display: flex; flex-direction: column; and then flex: 1 on .site-main */
+.site-main {}

@@ -1,0 +1,28 @@
+{
+  "id": "typescript-07-interface-vs-type",
+  "category": "typescript",
+  "title": "interface vs type",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": [
+    "interface",
+    "type-alias",
+    "declaration-merging",
+    "unions"
+  ],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "expectedOutput": "1. dog: Rex woof\n2. config: { apiUrl: '/api', debug: true }\n3. status: loading\n4. results: { ok: true, data: 42 } { ok: false, error: 'boom' }\n5. point: [ 0, 0 ]\n6. logger:\n   [log] hello\n7. admin: { id: 1, name: 'Asha', permissions: [ 'read', 'write' ] }",
+  "hints": [
+    "Both can describe an object shape. Start with the things only ONE of them can do.",
+    "Only `type` can name a union (`\"a\" | \"b\"`), a tuple (`[string, number]`) or a mapped type. Only `interface` supports declaration merging (declaring the same name twice).",
+    "`interface B extends A` and `type B = A & { ... }` both extend, but `extends` reports conflicting property types as an error while `&` quietly produces `never`.",
+    "A class can `implements` an interface (and an object type alias too, but interfaces are the convention)."
+  ],
+  "followUps": [
+    "Which one do you use for React props and why?",
+    "What is declaration merging and where is it genuinely useful (e.g. augmenting a library)?",
+    "Is there a performance difference between interface and type?",
+    "What does `A & B` do if both have a property with the same name but different types?"
+  ]
+}

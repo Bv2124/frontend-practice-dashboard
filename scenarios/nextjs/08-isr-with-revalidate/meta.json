@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-08-isr-with-revalidate",
+  "category": "nextjs",
+  "title": "ISR with revalidate",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["isr", "revalidate", "static-generation", "caching", "stale-while-revalidate"],
+  "type": "readonly",
+  "hints": [
+    "ISR = static speed with a refresh timer: the page is built once, then rebuilt in the background after `revalidate` seconds, **when a request arrives**.",
+    "The visitor who triggers the rebuild still sees the **stale** page. The next visitor sees the fresh one."
+  ],
+  "followUps": [
+    "What happens to a path that was not returned by `generateStaticParams` (`dynamicParams`)?",
+    "How is on demand revalidation different from time based revalidation?",
+    "Why can ISR not run on a purely static export (`output: 'export'`)?",
+    "What happens if the background regeneration fails?"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "state-management-03-rtk-query-fetch-with-caching",
+  "category": "state-management",
+  "title": "RTK Query fetch with caching",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["rtk-query", "redux-toolkit", "caching", "server-state"],
+  "type": "react",
+  "entry": "apiSlice.js",
+  "dependencies": { "@reduxjs/toolkit": "^2.2.0", "react-redux": "^9.1.0" },
+  "hints": [
+    "`createApi` needs a `baseQuery`. Because this app has a fake in-memory API (no HTTP), use `fakeBaseQuery()` and give each endpoint a `queryFn` that returns `{ data }` or `{ error }`.",
+    "A query endpoint is `builder.query({ queryFn, providesTags })`. A mutation is `builder.mutation({ queryFn, invalidatesTags })`. RTK Query generates the hooks: `useGetPostsQuery`, `useAddPostMutation`.",
+    "Tags link the two: `getPosts` provides `{ type: \"Post\", id: \"LIST\" }`, and `addPost` invalidates that same tag. After the mutation succeeds, RTK Query refetches every active query that provides the tag.",
+    "Do not forget the middleware in `store.js`: `middleware: (getDefault) => getDefault().concat(api.middleware)`. It powers cache lifetimes, refetching and invalidation."
+  ],
+  "followUps": [
+    "What is the difference between isLoading and isFetching?",
+    "How long does cached data live after the last subscriber unmounts (keepUnusedDataFor)?",
+    "How would you do an optimistic update with RTK Query (onQueryStarted, updateQueryData)?",
+    "RTK Query vs TanStack Query: when would you pick each?"
+  ]
+}

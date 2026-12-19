@@ -1,0 +1,19 @@
+{
+  "id": "frontend-system-design-09-choosing-state-management",
+  "category": "frontend-system-design",
+  "title": "Choosing state management",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["state", "redux", "zustand", "react-query"],
+  "type": "readonly",
+  "hints": [
+    "Do not start with a library. Start by classifying the state: server data, URL, form, UI, shared client state.",
+    "Most apps need a server-state cache plus a small amount of client state. Global stores are the last resort, not the first."
+  ],
+  "followUps": [
+    "When would you still pick Redux Toolkit over Zustand?",
+    "How do you avoid duplicating server data in a client store?",
+    "How do you stop a Context from re-rendering every consumer?",
+    "How would you migrate a large Redux app that stores API data to React Query?"
+  ]
+}

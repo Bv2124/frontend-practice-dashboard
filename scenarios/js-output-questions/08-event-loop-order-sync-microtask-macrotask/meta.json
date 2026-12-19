@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-08-event-loop-order-sync-microtask-macrotask",
+  "category": "js-output-questions",
+  "title": "Event loop order (sync, microtask, macrotask)",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "event-loop",
+    "promises",
+    "microtasks",
+    "setTimeout"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. script start\n8. script end\n5. promise then\n7. queueMicrotask\n6. microtask queued from a microtask\n2. timeout 0 (macrotask)\n3. microtask inside timeout\n4. timeout 10 ms",
+  "hints": [
+    "Sync code always finishes first.",
+    "Microtasks (promises, queueMicrotask) run before any timer.",
+    "A microtask queued by a microtask goes to the end of the current microtask queue, still before timers."
+  ],
+  "followUps": [
+    "Where does `process.nextTick` fit in Node's order?",
+    "Can microtasks starve the event loop? How?",
+    "How does this differ in the browser (rendering between macrotasks)?"
+  ]
+}

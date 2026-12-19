@@ -1,0 +1,88 @@
+/**
+ * WHAT:  A specificity quiz. Seven conflicting rule pairs to predict, then three losing elements to fix.
+ * WHY:   "Why is my CSS not applying?" is a daily bug. Interviewers want the score model
+ *        (inline, id, class, element), source order, !important, inheritance and :where().
+ * HOW:   1. Read each rule pair and compute its score as (inline, id, class, element).
+ *        2. Highest score wins; on a tie the later rule wins.
+ *        3. Inherited values lose to everything; !important jumps the queue.
+ *        4. Fix losers by matching specificity and coming later, not by escalating.
+ * EDGE CASES: ties, inline styles, :where() = 0, :is() / :not() = most specific argument,
+ *        cascade layers (compared before specificity).
+ *
+ * PREDICTIONS (answers):
+ *   Case 1: green  - #c1 is (0,1,0,0); .case.warn is only (0,0,2,0). One id beats many classes.
+ *   Case 2: blue   - identical score (0,0,1,0), the later rule wins.
+ *   Case 3: orange - inline (1,0,0,0) beats the #c3 rule (0,1,0,0).
+ *   Case 4: red    - .box p is (0,0,1,1) and beats the lone .c4 (0,0,1,0). The element part counts.
+ *   Case 5: purple - !important beats a normal #id rule.
+ *   Case 6: teal   - :where() adds 0, so :where(.box2) .c6 is (0,0,1,0), ties with .c6, and .c6 is later.
+ *   Case 7: blue   - em targets the element directly. The red is only inherited and has no weight.
+ */
+
+/* ---------- Page chrome (no colours for the cases here) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 40rem; margin: 0 auto; padding: 1.5rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2rem; }
+.cases { padding-left: 1.25rem; }
+.cases li { margin: 0.5rem 0; }
+.cases p, .cases em { margin: 0; font-weight: 600; }
+.panel { padding: 1rem; margin: 0.75rem 0; border: 1px solid #e5e7eb; border-radius: 0.5rem; }
+.btn { padding: 0.5rem 1rem; border: 0; border-radius: 0.4rem; font: inherit; }
+
+/* STEP 1: Part 1 rules. Each pair is annotated with its scores. */
+
+/* Case 1: (0,1,0,0) against (0,0,2,0). Columns compare left to right and do not carry over.
+   COMMON MISTAKE: "two classes are stronger than one id". A thousand classes still lose to one id. */
+#c1 { color: green; }
+.case.warn { color: red; }
+
+/* Case 2: both (0,0,1,0). Tie, so the LAST one in the file wins. Analogy: two people with the same rank,
+   the one who speaks last gets the final word. */
+.c2 { color: red; }
+.c2 { color: blue; }
+
+/* Case 3: the inline style on the element is (1,0,0,0). No stylesheet selector can out-score it. */
+#c3 { color: red; }
+
+/* Case 4: (0,0,1,1) against (0,0,1,0). Elements are the last column, but they still add up. */
+.box p { color: red; }
+.c4 { color: blue; }
+
+/* Case 5: !important is checked BEFORE specificity, so the weaker .c5 rule wins. */
+#c5 { color: red; }
+.c5 { color: purple !important; }
+
+/* Case 6: :where() always counts as zero. Both rules score (0,0,1,0), so the later .c6 wins.
+   INTERVIEW TIP: this is how reset and library authors keep their selectors easy to override.
+   With :is(.box2) the first rule would be (0,0,2,0) and win. */
+:where(.box2) .c6 { color: red; }
+.c6 { color: teal; }
+
+/* Case 7: .box3 sets red, but the <em> only INHERITS it. An inherited value has no specificity,
+   so ANY rule aimed at the element itself (here a bare em, score (0,0,0,1)) beats it. */
+.box3 { color: red; }
+em { color: blue; }
+
+/* STEP 2: Part 2 legacy rules (the "losers" live here). */
+#sidebar .link { color: red; }
+.container .btn { background: #6b7280; color: #9ca3af; }
+.btn-primary { background: #2563eb; color: #fff; }
+.f3 { color: green; }
+
+/* === Your fixes === */
+
+/* STEP 3 (F1): the winner is #sidebar .link = (0,1,1,0). A lone .promo is (0,0,1,0) and loses.
+   We write a selector with the SAME score and place it later. No !important, no new ids.
+   INTERVIEW TIP: match the winner, do not out-shout it. */
+#sidebar .promo { color: green; }
+
+/* STEP 4 (F2): .container .btn is (0,0,2,0). .btn-primary alone is (0,0,1,0), so it loses even though it
+   is later. .container .btn-primary ties with the winner and comes after it, so it wins. */
+.container .btn-primary { background: #2563eb; color: #fff; }
+
+/* STEP 5 (F3): an inline style is (1,0,0,0), higher than any selector can reach.
+   The ONLY stylesheet answer is !important. It is justified here because we cannot edit the HTML
+   (for example it comes from a third party widget). Normally I would remove the inline style instead.
+   COMMON MISTAKE: sprinkling !important everywhere "to make it work"; it only starts an arms race. */
+.f3 { color: green !important; }

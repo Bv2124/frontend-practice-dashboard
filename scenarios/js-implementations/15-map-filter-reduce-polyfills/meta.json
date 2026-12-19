@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-15-map-filter-reduce-polyfills",
+  "category": "js-implementations",
+  "title": "map / filter / reduce polyfills",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["map", "filter", "reduce", "prototype", "arrays"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Add the methods to `Array.prototype`. Inside, `this` is the array. Loop with an index so you can pass `(value, index, array)` to the callback.",
+    "Call the callback with `callback.call(thisArg, value, index, array)`. Skip holes of sparse arrays with `if (i in array)`.",
+    "`reduce` without an initial value starts with the first existing element. How do you tell \"no initial value\" from an initial value of `undefined`? Count the arguments."
+  ],
+  "followUps": [
+    "Why does `reduce` on an empty array without an initial value throw?",
+    "How would you implement `map` using only `reduce`?",
+    "What is the difference between `forEach` and `map`? Can you `break` out of either?",
+    "What happens if the callback of `map` is `async`?"
+  ]
+}

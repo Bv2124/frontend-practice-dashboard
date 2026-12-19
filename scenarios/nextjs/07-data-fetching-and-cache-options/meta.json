@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-07-data-fetching-and-cache-options",
+  "category": "nextjs",
+  "title": "Data fetching and cache options force-cache, no-store, revalidate",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["fetch", "caching", "revalidate", "app-router", "isr"],
+  "type": "readonly",
+  "hints": [
+    "Think in three modes: cached forever (`force-cache`), never cached (`no-store`), cached for N seconds (`next.revalidate`).",
+    "Caching can be set per `fetch` call or for a whole route segment with `export const revalidate` / `export const dynamic`. For a page, the lowest revalidate time among its fetches and the segment config applies."
+  ],
+  "followUps": [
+    "What changed about the default `fetch` caching between Next.js 14 and Next.js 15?",
+    "How do you invalidate cached data after a mutation (`revalidateTag`, `revalidatePath`)?",
+    "What is request memoization, and how is it different from the Data Cache?",
+    "What are Cache Components and `use cache` in newer versions?"
+  ]
+}

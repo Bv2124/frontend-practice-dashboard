@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-02-sequential-dependent-calls",
+  "category": "api-patterns",
+  "title": "Sequential dependent calls",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["promises", "async-await", "api", "error-handling"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Each step needs data from the previous one, so use `await` one after another: user, then orders for that user.",
+    "The order details are independent of each other. Once you have the order list, fetch all details in parallel with `Promise.all(orders.map(...))`.",
+    "Use plain `try/catch` (or let the error bubble). If `getOrders` fails, the code after it never runs, so `getOrderDetails` is never called.",
+    "An empty order list is valid: `Promise.all([])` resolves to `[]` immediately, no special case needed."
+  ],
+  "followUps": [
+    "How would you write the same flow with .then chains, and why is async/await easier to read?",
+    "How do you avoid the N+1 problem when every order needs its own request?",
+    "Where would you add a timeout for the whole flow?",
+    "How would you show partial progress (user first, then orders) in a React UI?"
+  ]
+}

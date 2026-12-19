@@ -1,0 +1,20 @@
+{
+  "id": "typescript-01-typing-props",
+  "category": "typescript",
+  "title": "Typing props",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["props", "interface", "optional-props", "children"],
+  "type": "react-ts",
+  "entry": "App.tsx",
+  "hints": [
+    "Declare an `interface ButtonProps` (or a `type`) and use it as the parameter type of the component.",
+    "Optional props use `?`. A union of literals such as `\"primary\" | \"danger\"` is better than `string`.",
+    "`children` is typed as `React.ReactNode`. An event handler prop is `() => void`."
+  ],
+  "followUps": [
+    "interface or type for props: which do you pick and why?",
+    "How would you type a component that accepts all native button attributes too?",
+    "How do you give a prop a default value?"
+  ]
+}

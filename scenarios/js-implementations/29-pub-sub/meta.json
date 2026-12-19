@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-29-pub-sub",
+  "category": "js-implementations",
+  "title": "pub / sub",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["pub-sub", "events", "closures", "design-patterns"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Keep `topic -> Set of handlers`. A `Set` gives you cheap add and remove, and ignores the same function twice.",
+    "`subscribe(topic, handler)` returns an `unsubscribe` function that closes over the topic and handler.",
+    "`publish(topic, data)` calls each handler with `data` and returns how many handlers ran.",
+    "A throwing subscriber must not stop the others: wrap each call in `try/catch` and report the error (for example through an `onError` callback)."
+  ],
+  "followUps": [
+    "What is the difference between pub/sub and the Observer pattern?",
+    "How would you support wildcard topics like `user.*`?",
+    "How would you deliver messages asynchronously so a slow subscriber never blocks the publisher?"
+  ]
+}

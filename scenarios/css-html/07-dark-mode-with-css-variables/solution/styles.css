@@ -1,0 +1,100 @@
+/**
+ * WHAT:  A themeable page: light and dark palettes built from CSS custom properties.
+ * WHY:   Theming is a daily job on real front-end teams. Interviewers check that you know
+ *        variables cascade, how prefers-color-scheme and a manual toggle cooperate, and
+ *        what color-scheme is for.
+ * HOW:   1. Semantic tokens (--bg, --text...) are defined on :root for the light theme.
+ *        2. html[data-theme="dark"] redefines the SAME names with dark values.
+ *        3. A prefers-color-scheme media query does the same when no explicit choice exists.
+ *        4. Components only use var(--token), so they never change between themes.
+ * EDGE CASES: explicit light on a dark OS, no saved choice, form controls and scrollbars,
+ *        reduced motion, theme flash on first paint (needs a head script, see the answer).
+ */
+
+/* ---------- Layout (colour free) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; }
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+.content { display: grid; gap: 1rem; padding: 1.5rem; max-width: 36rem; margin: 0 auto; }
+.card { padding: 1.25rem; border-radius: 0.75rem; }
+.card h2 { margin-top: 0; }
+label { display: block; margin-top: 0.75rem; font-weight: 600; }
+input, select { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border-radius: 0.4rem; font: inherit; }
+.btn, .toggle { padding: 0.5rem 1rem; border-radius: 0.4rem; font: inherit; cursor: pointer; }
+.btn { margin-top: 1rem; }
+
+/* STEP 1: the light palette = the default. Variables are inherited, so :root is the place for them.
+   INTERVIEW TIP: name tokens by ROLE (--surface), not by value (--white). A dark "white" is nonsense.
+   color-scheme tells the browser to draw scrollbars, inputs and date pickers for the active theme. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --surface: #f3f4f6; /* bars */
+  --card: #f9fafb;
+  --border: #d1d5db;
+  --field-border: #9ca3af;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+}
+
+/* STEP 2: the dark palette. Same names, new values. This is the explicit choice
+   (the toggle sets data-theme="dark"). It is more specific than :root, so it wins.
+   Analogy: the paint-by-number picture stays, we just swap the paint box. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --surface: #1e293b;
+  --card: #1e293b;
+  --border: #334155;
+  --field-border: #475569;
+  --accent: #60a5fa;
+  --accent-text: #0b1220;
+}
+
+/* STEP 3: follow the OS when the user has not picked anything.
+   COMMON MISTAKE: a bare `:root` here would beat an explicit "light" choice on a dark OS.
+   :not([data-theme="light"]) means "unless the user chose light". An explicit dark is already
+   handled in step 2, and the values below are identical, so there is no conflict. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --surface: #1e293b;
+    --card: #1e293b;
+    --border: #334155;
+    --field-border: #475569;
+    --accent: #60a5fa;
+    --accent-text: #0b1220;
+  }
+}
+
+/* STEP 4: components use ONLY variables. Not one hex code below this line. */
+body { background: var(--bg); color: var(--text); }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.card { background: var(--card); border: 1px solid var(--border); }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+input, select { background: var(--bg); color: var(--text); border: 1px solid var(--field-border); }
+.btn { background: var(--accent); color: var(--accent-text); border: 0; }
+.toggle { background: transparent; color: var(--text); border: 1px solid var(--field-border); }
+
+/* STEP 5: a soft fade between themes.
+   INTERVIEW TIP: custom properties are not animated themselves; we transition the properties that
+   USE them (background-color, color, border-color). */
+body, .topbar, .card, input, select, .btn, .toggle {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+/* Users who asked for less motion get an instant switch. */
+@media (prefers-reduced-motion: reduce) {
+  body, .topbar, .card, input, select, .btn, .toggle { transition: none; }
+}
+
+/* COMMON MISTAKE: the first paint can flash the wrong theme if the saved choice is applied late.
+   Put a 3 line script in <head> that sets data-theme from localStorage before the CSS paints. */

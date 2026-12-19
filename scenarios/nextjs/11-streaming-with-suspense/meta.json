@@ -1,0 +1,19 @@
+{
+  "id": "nextjs-11-streaming-with-suspense",
+  "category": "nextjs",
+  "title": "Streaming with Suspense",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["streaming", "suspense", "server-components", "performance", "app-router"],
+  "type": "readonly",
+  "hints": [
+    "Streaming means the server sends the HTML **in chunks**: the shell first, then each suspended part when its data is ready.",
+    "Wrap each slow, independent part in its own `<Suspense fallback={...}>`, and start the fetches in parallel instead of one after another."
+  ],
+  "followUps": [
+    "How is a `<Suspense>` boundary different from `loading.js`?",
+    "What is a request waterfall, and how do you avoid it in Server Components?",
+    "What are the SEO and HTTP status implications of streaming?",
+    "How does Partial Prerendering (Cache Components) extend this idea?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-05-second-largest-number",
+  "category": "dsa-for-frontend",
+  "title": "Second largest number",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": [
+    "arrays",
+    "single-pass",
+    "edge-cases"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Sorting works (O(n log n)), but you can do it in one pass with two variables.",
+    "Keep `largest` and `second`. For each number: if it is bigger than `largest`, the old largest becomes `second`.",
+    "Duplicates of the largest must NOT become the second largest. Only update `second` with a value strictly between the two."
+  ],
+  "followUps": [
+    "How would you find the k-th largest number? (heap, quickselect)",
+    "What changes if duplicates are allowed to count as the second largest?",
+    "Why can you not start `largest` at 0?",
+    "How would you find the second smallest?"
+  ]
+}

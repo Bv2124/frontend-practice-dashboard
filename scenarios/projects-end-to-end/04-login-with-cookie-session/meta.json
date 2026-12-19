@@ -1,0 +1,21 @@
+{
+  "id": "projects-end-to-end-04-login-with-cookie-session",
+  "category": "projects-end-to-end",
+  "title": "Login with cookie session and a protected page",
+  "difficulty": "hard",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "auth", "cookies", "sessions", "security"],
+  "type": "project",
+  "projectDir": "04-login-with-cookie-session",
+  "hints": [
+    "Never store plain text passwords. Hash them with a slow hash (scrypt, bcrypt or argon2) and compare in constant time.",
+    "The cookie should hold only a random session id. Keep the session on the server, and set httpOnly, SameSite and (in production) Secure.",
+    "Protect the page on the server with a redirect to /login, and use the same user lookup in every protected API route. Use 401 for 'not logged in' and 400 for a malformed request."
+  ],
+  "followUps": [
+    "Cookie session or JWT: what are the trade-offs, and how would you log a user out everywhere with each?",
+    "How would you protect against CSRF and brute force attacks on the login endpoint?",
+    "How would you add sign up, password reset and 'remember me'?",
+    "How would you protect many routes at once (proxy / middleware, layouts) and how would you add roles?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-17-otp-input",
+  "category": "react-machine-coding",
+  "title": "OTP input",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["refs", "focus", "events", "a11y"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Store the code as an ARRAY of 6 strings (`Array(6).fill(\"\")`), one entry per box. Render six `<input>`s with `map`.",
+    "Keep an array of refs: `const inputs = useRef([])` and `ref={(el) => (inputs.current[index] = el)}`. Then `inputs.current[i + 1]?.focus()` moves focus.",
+    "In `onChange` strip non-digits (`replace(/\\D/g, \"\")`) and keep only the last character with `slice(-1)`. Move forward only when a digit was typed.",
+    "In `onKeyDown`, Backspace on an EMPTY box should focus the previous box and clear it. In `onPaste` call `preventDefault()`, read `event.clipboardData.getData(\"text\")` and spread the digits over the boxes."
+  ],
+  "followUps": [
+    "How do you support the browser/phone auto-fill of one-time codes (autocomplete=\"one-time-code\")?",
+    "How would you add a 30 second \"Resend code\" countdown?",
+    "Why are six inputs worse than one input for accessibility, and how do you mitigate it?",
+    "How would you handle the user pasting 8 digits or letters?"
+  ]
+}

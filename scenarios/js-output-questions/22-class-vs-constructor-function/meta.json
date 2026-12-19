@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-22-class-vs-constructor-function",
+  "category": "js-output-questions",
+  "title": "class vs constructor function",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "classes",
+    "prototype",
+    "functions",
+    "this"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. typeof: function function\n2. same result: hi Ada | hi Ada\n3. function without new: undefined | leaked: Leak\n4. TypeError: Class constructor PersonClass cannot be invoked without 'new'\n5. hoisted function: function\n6. ReferenceError: Cannot access 'LaterClass' before initialization\n7. for...in: name,hello | name\n8. TypeError: Cannot read properties of undefined (reading 'name')\n9. private: undefined hidden",
+  "hints": [
+    "Both versions store methods on the prototype.",
+    "Look for: calling without `new`, hoisting, `for...in` and an extracted method.",
+    "Class bodies are strict mode. Strict mode makes a bare call have `this === undefined`."
+  ],
+  "followUps": [
+    "How would you convert a class to a constructor function (what does `extends` become)?",
+    "Why do React class components need `bind` for handlers?",
+    "What are private fields and how are they different from closures?"
+  ]
+}

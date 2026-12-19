@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-27-first-occurrence-binary-search",
+  "category": "dsa-for-frontend",
+  "title": "First occurrence with binary search",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["binary-search", "arrays", "duplicates", "lower-bound"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A normal binary search stops at ANY match. Here, finding a match is not the end: there may be an equal value further left.",
+    "When `arr[mid] === target`, remember `mid` as the answer so far and keep searching the LEFT half (`high = mid - 1`).",
+    "For the last occurrence do the mirror image: remember `mid` and keep searching the right half (`low = mid + 1`). Count = last - first + 1."
+  ],
+  "followUps": [
+    "How do you get the number of occurrences in O(log n)?",
+    "What is the 'lower bound' and how does it relate to the insertion position?",
+    "How would you check if a value exists in a sorted array of 10 million items quickly?",
+    "Why can't a simple linear walk left from the found index be used? (it can be O(n) with many duplicates)"
+  ]
+}

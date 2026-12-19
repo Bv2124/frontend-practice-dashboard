@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pure CSS accordion</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Frequently asked questions</h1>
+
+      <!-- Every <details> shares name="faq", so opening one closes the others. -->
+      <div class="accordion">
+        <details name="faq" open>
+          <summary>What does the free plan include?</summary>
+          <div class="panel">
+            <p>Up to three projects, community support and a monthly export of your data.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Can I change my plan later?</summary>
+          <div class="panel">
+            <p>Yes. Upgrades apply immediately. Downgrades start at the next billing date so you keep what you paid for.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>How do I cancel my account?</summary>
+          <div class="panel">
+            <p>Open Settings, choose Billing and press Cancel. Your data stays available for thirty days in case you change your mind.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Do you offer student discounts?</summary>
+          <div class="panel">
+            <p>We do. Send a message from your school email address and we will apply the discount to your account.</p>
+          </div>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

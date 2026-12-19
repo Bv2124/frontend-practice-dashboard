@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-01-use-toggle",
+  "category": "custom-hooks",
+  "title": "useToggle",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["custom hooks", "useState", "useCallback"],
+  "type": "react",
+  "entry": "useToggle.js",
+  "hints": [
+    "A toggle is just `useState(initial)` plus a function that flips it. Return both as an array so callers can rename them.",
+    "Flip with the functional update `setValue(v => !v)` so it never reads a stale value.",
+    "`onClick={toggle}` passes the click event as the first argument. Only treat the argument as a value when `typeof next === \"boolean\"`.",
+    "Wrap `toggle` in `useCallback` with an empty dependency list so its identity never changes between renders."
+  ],
+  "followUps": [
+    "Why return an array instead of an object?",
+    "Why does `toggle` need `useCallback`, and when would you not bother?",
+    "How would you add `setTrue` and `setFalse` helpers, and would you return them in the array?",
+    "How would you test this hook with `renderHook` from React Testing Library?"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-02-resolving-conflicts",
+  "category": "git-and-tooling",
+  "title": "Resolving conflicts",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["git", "conflicts", "merge", "workflow"],
+  "type": "readonly",
+  "hints": [
+    "A conflict happens when two branches changed the same lines, or one edited a file the other deleted.",
+    "Open the file, look for the three marker lines, decide what the final code should be, then delete the markers.",
+    "Resolving is not finished until you stage the file and run the tests. Then continue the merge or rebase."
+  ],
+  "followUps": [
+    "What is the difference between resolving a conflict during a merge and during a rebase (ours versus theirs)?",
+    "How do you stop a merge or rebase halfway and go back to where you started?",
+    "How can you reduce the number of conflicts your team has?",
+    "What is git rerere and when is it useful?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-11-tabs",
+  "category": "react-machine-coding",
+  "title": "Tabs",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useState", "useRef", "a11y", "keyboard", "components"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "State is just the `activeId`. The panel to show is derived: `tabs.find(tab => tab.id === activeId)`.",
+    "ARIA roles: container `role=\"tablist\"`, each button `role=\"tab\"` with `aria-selected`, `aria-controls` (panel id) and `id`; the panel has `role=\"tabpanel\"` and `aria-labelledby` (tab id).",
+    "Roving tabindex: only the active tab has `tabIndex={0}`, the others `-1`. Tab key enters the tablist once, arrow keys move inside it.",
+    "Keep refs to the tab buttons (`useRef({})` filled by a ref callback). On ArrowRight/ArrowLeft/Home/End compute the next index (wrap with `%`), `setActiveId` and call `.focus()` on that button."
+  ],
+  "followUps": [
+    "Automatic versus manual activation: when would arrow keys only move focus and Enter/Space activate?",
+    "Should inactive panels stay mounted (to keep their state) or be unmounted? Trade offs?",
+    "How would you sync the active tab with the URL hash?",
+    "How would you support a disabled tab?"
+  ]
+}

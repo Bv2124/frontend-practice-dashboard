@@ -1,0 +1,23 @@
+{
+  "id": "css-html-22-semantic-html-page",
+  "category": "css-html",
+  "title": "Semantic HTML page",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["semantic-html", "accessibility", "seo", "landmarks"],
+  "type": "static",
+  "entry": "index.html",
+  "hints": [
+    "Landmarks first: the top bar becomes `<header>`, the links `<nav aria-label=\"Main\">`, the content `<main>`, the side content `<aside>`, the bottom `<footer>`.",
+    "A self contained post is an `<article>` with its own `<h2>`. A thematic group inside the page is a `<section>` with a heading.",
+    "Use one `<h1>` per page and do not skip heading levels (h1, then h2, then h3). Do not pick headings for their size, style them with CSS.",
+    "Lists of links are `<ul><li><a>`. A date is `<time datetime=\"2026-03-14\">`. A figure with caption is `<figure><img alt=\"...\"><figcaption>`.",
+    "The existing CSS already targets the semantic tags. When the markup is right the page gets its layout."
+  ],
+  "followUps": [
+    "What is the difference between `<section>` and `<article>`, and when is a plain `<div>` correct?",
+    "Why does semantic HTML help screen reader users (landmarks, heading navigation)?",
+    "How does semantic HTML affect SEO?",
+    "Can you have more than one `<header>`, `<nav>` or `<main>` on a page?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-13-how-do-you-review-code",
+  "category": "behavioural-and-projects",
+  "title": "How do you review code",
+  "difficulty": "medium",
+  "timeMinutes": 10,
+  "tags": ["code-review", "communication", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Describe a repeatable process (context, big picture, details), not just 'I read the diff'.",
+    "Show the human side: how you phrase comments and how you handle disagreement.",
+    "Close with a real example where a review caught something or changed the design."
+  ],
+  "followUps": [
+    "What do you do when you disagree with the author and they will not change it?",
+    "How big should a pull request be, and what do you do with a 2,000 line one?",
+    "What do you let automation catch so humans do not have to?",
+    "How do you review code in an area you do not know well?"
+  ]
+}

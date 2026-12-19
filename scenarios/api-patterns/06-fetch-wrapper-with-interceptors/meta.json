@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-06-fetch-wrapper-with-interceptors",
+  "category": "api-patterns",
+  "title": "Fetch wrapper with interceptors",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["fetch", "interceptors", "promises", "api", "error-handling"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "An interceptor manager is only an array of `{ fulfilled, rejected }` with `use` (push and return the index), `eject` (set the slot to null) and `forEach`.",
+    "Build a promise chain: `let chain = Promise.resolve(config)`, then for each request interceptor `chain = chain.then(fulfilled, rejected)`, then `chain.then(dispatch)`, then the response interceptors.",
+    "`fetch` does not reject on 404 or 500. After `await fetchImpl(...)` check `res.ok` and throw an `HttpError` carrying `status` and the parsed body yourself.",
+    "If an error handler passed to `.then(_, onRejected)` returns a value instead of throwing, the chain recovers. That is how a response interceptor can supply a fallback."
+  ],
+  "followUps": [
+    "How would you use a response interceptor to refresh an expired token and replay the failed request?",
+    "Why does axios run request interceptors in reverse order, and does the order matter for you?",
+    "Where would you add a timeout, and how does AbortController help?",
+    "Would you wrap fetch yourself or use axios / ky / React Query? What are the trade offs?"
+  ]
+}

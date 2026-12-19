@@ -1,0 +1,21 @@
+{
+  "id": "react-machine-coding-02-todo-app-local-state",
+  "category": "react-machine-coding",
+  "title": "Todo app (local state)",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["useState", "lists", "forms", "state"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Store the todos as an array of objects: `{ id, text, done }`. Give every todo a unique `id` so you can use it as the React `key`.",
+    "Never mutate the array. Use `[...todos, newTodo]` to add, `todos.filter(...)` to delete and `todos.map(...)` to toggle.",
+    "The filter (all, active, completed) and the remaining count are **derived data**. Compute them during render from `todos` and `filter`. Do not store them in extra state."
+  ],
+  "followUps": [
+    "How would you persist the todos in localStorage?",
+    "How would you let the user edit a todo by double clicking it?",
+    "What would you change if the list had 10,000 items?",
+    "How would you add undo for the last delete?"
+  ]
+}

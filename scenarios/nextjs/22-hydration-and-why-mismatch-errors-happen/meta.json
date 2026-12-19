@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-22-hydration-and-why-mismatch-errors-happen",
+  "category": "nextjs",
+  "title": "Hydration and why mismatch errors happen",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["hydration", "SSR", "useEffect", "debugging"],
+  "type": "readonly",
+  "hints": [
+    "Hydration attaches React to server made HTML. React renders again in the browser and expects the SAME output.",
+    "Anything that differs between server and first client render is a mismatch: `Date.now()`, `Math.random()`, `window`, `localStorage`, timezone and locale.",
+    "Fix by making the first client render equal to the server render, then update after mount with `useEffect`, or opt out for that part."
+  ],
+  "followUps": [
+    "What does `suppressHydrationWarning` do and when is it appropriate?",
+    "How does `next/dynamic` with `ssr: false` help and what does it cost?",
+    "Why can invalid HTML nesting (a `<div>` inside a `<p>`) cause a hydration error?",
+    "How do you read `localStorage` for a theme without a flash and without a mismatch?"
+  ]
+}

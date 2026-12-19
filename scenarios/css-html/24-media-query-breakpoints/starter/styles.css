@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.site-header { padding: 12px 16px; background: #14532d; color: #fff; }
+.site-header h1 { margin: 0 0 8px; font-size: 1.4rem; }
+.menu a { color: #fff; text-decoration: none; padding: 4px 0; }
+.card { padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; }
+.card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.card p { margin: 0; }
+.sidebar { padding: 16px; background: #fef9c3; border-radius: 8px; }
+.sidebar h2 { margin-top: 0; font-size: 1.1rem; }
+
+/* TODO: BASE (phone, no media query). The menu is a column with a 4px gap. */
+.menu {}
+
+/* TODO: BASE. Cards: one column grid with a 16px gap. Page padding 16px. Sidebar hidden (display: none). */
+.cards {}
+.page {}
+.sidebar {}
+
+/* TODO: BASE. Cards get a transition on transform (0.2s) for the hover effect below. */
+.card {}
+
+/* TODO: min-width 640px: menu becomes a flex row (gap 20px), cards become 2 columns. */
+
+/* TODO: min-width 1024px: cards 3 columns; .page is a grid of 1fr and 220px, max-width 1100px, centered; show the sidebar. */
+
+/* TODO: (hover: hover): .card:hover moves up 4px (translateY(-4px)). */
+
+/* TODO: prefers-reduced-motion: reduce: remove the card transition. */
+
+/* TODO: print: hide .menu and .sidebar. */

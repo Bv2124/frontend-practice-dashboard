@@ -1,0 +1,22 @@
+{
+  "id": "css-html-16-position-relative-absolute-fixed-sticky-demo",
+  "category": "css-html",
+  "title": "position relative / absolute / fixed / sticky demo",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["position", "z-index", "sticky", "layout"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "`relative` keeps the element in the flow and offsets it visually. Its original space stays reserved. It is also the anchor for `absolute` children.",
+    "`absolute` is measured from the nearest ancestor that has a `position` other than `static`. Put `position: relative` on the card, then `top: 8px; right: 8px` on the badge.",
+    "`fixed` is measured from the viewport and ignores scrolling. `sticky` needs a threshold such as `top: 0`, otherwise it does nothing.",
+    "A sticky element only sticks inside its parent. If it does not stick, check for `overflow: hidden/auto` on an ancestor and for a missing `top`."
+  ],
+  "followUps": [
+    "Why does `position: sticky` sometimes do nothing?",
+    "What is a stacking context and what creates one?",
+    "How is `position: fixed` different when an ancestor has `transform`?",
+    "When would you choose `absolute` over `flex` or `grid` for placement?"
+  ]
+}

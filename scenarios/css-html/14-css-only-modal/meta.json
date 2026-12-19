@@ -1,0 +1,22 @@
+{
+  "id": "css-html-14-css-only-modal",
+  "category": "css-html",
+  "title": "CSS-only modal",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["modal", "pseudo-classes", "position", "accessibility"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Overlay: `.modal { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.55); }`.",
+    "Hidden by default: `opacity: 0; visibility: hidden;`. Open state: `.modal:target { opacity: 1; visibility: visible; }`. The link `href=\"#modal-terms\"` makes that element the `:target`.",
+    "Checkbox variant: `.modal-toggle:checked ~ .modal-b { ... }` (the input must come BEFORE the modal in the HTML, as a sibling).",
+    "Keep the checkbox keyboard reachable: hide it with `position: absolute; opacity: 0;` (not `display: none`) and show a ring with `.modal-toggle:focus-visible + .open-btn`."
+  ],
+  "followUps": [
+    "What can a CSS-only modal NOT do that a JavaScript modal can (Escape key, focus trap, restoring focus)?",
+    "What does the native <dialog> element give you for free?",
+    "Why use visibility together with opacity instead of opacity alone?",
+    "How would you stop the page behind the modal from scrolling?"
+  ]
+}

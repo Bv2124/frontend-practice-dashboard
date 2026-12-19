@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-36-countries-list-with-select-filter-by-capital-rest-countries-api-typescript",
+  "category": "react-machine-coding",
+  "title": "Countries list with select filter by capital (REST Countries API, TypeScript)",
+  "difficulty": "medium",
+  "timeMinutes": 35,
+  "tags": ["typescript", "fetch", "useEffect", "derived-state", "forms"],
+  "type": "react-ts",
+  "entry": "App.tsx",
+  "hints": [
+    "Describe the API shape with an `interface Country` (`name.common`, optional `capital?: string[]`, `flags`, `region`). Type the state: `useState<Country[]>([])`.",
+    "Fetch in `useEffect` with an `AbortController`. Check `response.ok` yourself (fetch does not reject on 404 or 500), cast with `(await response.json()) as Country[]`, and abort in the cleanup.",
+    "On failure (not on abort) fall back to the embedded `FALLBACK` array so the UI still works, and tell the user you are showing offline data.",
+    "Never store the capitals list or the filtered list in state. Derive them: `useMemo` over `countries` for the sorted unique capitals, then `filter` by the selected capital."
+  ],
+  "followUps": [
+    "Why does fetch not reject on a 404, and how do you handle that in a typed way?",
+    "How would you validate the API response at runtime (for example with zod) instead of just casting?",
+    "How would you add a text search on top of the capital select?",
+    "How would you cache this request with TanStack Query?"
+  ]
+}

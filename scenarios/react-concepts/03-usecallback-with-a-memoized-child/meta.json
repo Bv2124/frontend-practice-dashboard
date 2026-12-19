@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-03-usecallback-with-a-memoized-child",
+  "category": "react-concepts",
+  "title": "useCallback with a memoized child",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useCallback", "memo", "performance", "closures"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "A function created inside a component is a **new function on every render**. `memo` sees a changed `onClick` prop and re-renders the child.",
+    "`useCallback(fn, deps)` returns the same function reference until a dependency changes.",
+    "If the callback only needs the latest state to *update* it, use the functional form `setTotal(t => t + 1)` and the dependency array can stay empty.",
+    "If the callback *reads* a value (like `text`), that value must be in the dependency array, so the callback legitimately changes when it changes."
+  ],
+  "followUps": [
+    "Is useCallback useful without React.memo on the child? Why or why not?",
+    "How can you avoid putting `text` in the dependency array? (latest ref pattern)",
+    "What bug appears if you leave a dependency out?",
+    "Is useCallback(fn, deps) just useMemo(() => fn, deps)?"
+  ]
+}

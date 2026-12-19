@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-08-optimistic-update-with-rollback",
+  "category": "api-patterns",
+  "title": "Optimistic update with rollback",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["optimistic-ui", "state", "async", "error-handling"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Before the request, read the current value (`previous`) and call `setItems` with the new value straight away. Do not wait for the server.",
+    "Wrap `await saveFavourite(id, next)` in try/catch. In `catch` set the item back to `previous` and call `setMessage(...)`.",
+    "Use the functional form `setItems(prev => prev.map(...))` for the rollback and change only the item with that id. Do not restore a snapshot of the whole list.",
+    "Keep an array `savingIds` and disable the button of an item while it saves. Remove the id in `finally` so success and failure both unlock it."
+  ],
+  "followUps": [
+    "Which actions are NOT good candidates for optimistic updates (payments, deletes that cannot be undone)?",
+    "How does React Query `onMutate` / `onError` / `onSettled` implement this pattern?",
+    "How would you handle two quick clicks on the same item instead of disabling the button?",
+    "What does React 19 `useOptimistic` give you?"
+  ]
+}

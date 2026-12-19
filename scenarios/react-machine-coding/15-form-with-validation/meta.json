@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-15-form-with-validation",
+  "category": "react-machine-coding",
+  "title": "Form with validation",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["forms", "validation", "useState", "a11y"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Keep the field values in ONE state object and write ONE `validate(values)` function that returns an object like `{ email: \"Enter a valid email\" }`.",
+    "Do not store `errors` in state. Compute it during render: `const errors = validate(values)`. It can never get out of sync that way.",
+    "Show an error only when the field was `touched` (user left it, `onBlur`) or the form was submitted. Otherwise the user is yelled at before typing a single letter.",
+    "On submit call `event.preventDefault()`, mark `submitted = true`, and only show the success message when `Object.keys(errors).length === 0`."
+  ],
+  "followUps": [
+    "How would you validate that the email is not already taken (async validation)?",
+    "How would this look with react-hook-form and zod, and what do you gain?",
+    "How do you make the error messages accessible to screen reader users?",
+    "Where would you debounce validation, if at all?"
+  ]
+}

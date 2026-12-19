@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-28-sum-1-2-3",
+  "category": "js-implementations",
+  "title": "sum(1)(2)(3)()",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["closures", "currying", "recursion", "higher-order-functions"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Each call returns another function, so `sum(1)(2)(3)` works. Something has to remember the running total: a closure.",
+    "Write an inner helper `next(total)` that returns a function `(value) => ...`.",
+    "If `value === undefined` (an empty call `()`), return `total`. Otherwise return `next(total + value)`.",
+    "Do not keep the total in a module level variable. Two chains `sum(1)(2)()` and `sum(10)()` must not share state."
+  ],
+  "followUps": [
+    "How would you make it work WITHOUT the final empty call, so `+sum(1)(2)(3)` gives 6? (hint: `valueOf`)",
+    "How does this differ from a general `curry(fn)` for a fixed arity?",
+    "How would you support `sum(1, 2)(3)` with several arguments per call?"
+  ]
+}

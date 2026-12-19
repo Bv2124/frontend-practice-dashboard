@@ -1,0 +1,21 @@
+{
+  "id": "js-implementations-14-bind-call-apply-polyfills",
+  "category": "js-implementations",
+  "title": "bind / call / apply polyfills",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["this", "bind", "call", "apply", "prototype"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A function gets its `this` from the object it is called on. So to call `fn` with a chosen `this`, temporarily put `fn` on that object under a unique key (a `Symbol`) and call `obj[key](...args)`.",
+    "`apply` is `call` with an array. For `null` or `undefined` as context use `globalThis`, and box primitives with `Object(context)`.",
+    "`bind` returns a new function. Combine the bound arguments with the new ones. When the bound function is called with `new`, the bound `this` must be ignored (`new.target`)."
+  ],
+  "followUps": [
+    "Why does an arrow function ignore `call`, `apply` and `bind` for `this`?",
+    "What happens to `this` when you pass `obj.method` as a callback, and how does `bind` fix it?",
+    "What does calling `bind` twice do (which `this` wins)?",
+    "How would you handle a frozen context object in your `call` polyfill?"
+  ]
+}

@@ -1,0 +1,33 @@
+/**
+ * WHAT:  Layout for the semantic blog page. Every selector is a tag, not a class.
+ * WHY:   Shows that good HTML needs very little CSS: the elements carry the meaning
+ *        and the styles only add the look.
+ * HOW:   header and nav are flex rows, main is a two column grid (article + aside),
+ *        figure, section and footer get small spacing and colour rules.
+ * EDGE CASES: minmax(0, ...) lets grid columns shrink so long words do not overflow.
+ */
+
+/* STEP 1: page base. */
+body { font-family: system-ui, sans-serif; margin: 0; color: #111827; line-height: 1.5; }
+
+/* STEP 2: header and nav. The nav list is a flex row of links. */
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #1e3a8a; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+nav ul { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* STEP 3: main is a grid: article takes 2 parts, aside takes 1 part. */
+/* INTERVIEW TIP: styling by tag only works because the markup is semantic. */
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; max-width: 900px; margin: 24px auto; padding: 0 20px; }
+article h2 { margin-top: 0; }
+article section { margin-top: 24px; padding-top: 12px; border-top: 1px solid #d1d5db; }
+figure { margin: 16px 0; }
+figure img { max-width: 100%; height: auto; border-radius: 6px; }
+figcaption { font-size: 0.875rem; color: #4b5563; }
+aside { padding: 12px 16px; background: #f3f4f6; border-radius: 8px; align-self: start; }
+aside h2 { margin-top: 0; font-size: 1.1rem; }
+aside ul { margin: 0; padding-left: 18px; }
+
+/* STEP 4: footer. */
+footer { padding: 16px 20px; background: #f3f4f6; text-align: center; color: #4b5563; }

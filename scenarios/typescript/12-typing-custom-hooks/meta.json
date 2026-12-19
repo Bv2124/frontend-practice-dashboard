@@ -1,0 +1,22 @@
+{
+  "id": "typescript-12-typing-custom-hooks",
+  "category": "typescript",
+  "title": "Typing custom hooks",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["hooks", "generics", "tuples", "useState"],
+  "type": "react-ts",
+  "entry": "hooks.ts",
+  "hints": [
+    "A hook that returns a pair should have an explicit **tuple** return type: `[boolean, () => void]`. Without it TypeScript infers `(boolean | (() => void))[]`, an array, and destructuring breaks.",
+    "`useLocalStorage<T>(key, initial: T)` returns the same shape as `useState<T>`: `[T, Dispatch<SetStateAction<T>>]`. Import both types from `react`.",
+    "`useDebounce<T>(value: T, delay: number): T` is generic because it returns exactly the type it received.",
+    "`as const` on a returned array literal (`return [a, b] as const`) also gives a readonly tuple, but then consumers get a `readonly` tuple type."
+  ],
+  "followUps": [
+    "Tuple or object return value for a hook: how do you decide?",
+    "How do you let the caller omit the generic when the initial value already tells TypeScript the type?",
+    "`JSON.parse(raw) as T` is a lie. How would you validate with zod or a type guard?",
+    "How would you type a hook that takes a callback and a dependency list?"
+  ]
+}

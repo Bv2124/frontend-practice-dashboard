@@ -1,0 +1,19 @@
+{
+  "id": "state-management-08-server-state-vs-client-state",
+  "category": "state-management",
+  "title": "Server state vs client state",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["server-state", "client-state", "react-query", "architecture"],
+  "type": "readonly",
+  "hints": [
+    "Ask of each piece of data: \"who owns it?\" If the server owns it and your copy can go stale, it is server state.",
+    "Think about what happens when two users, two tabs, or a refresh change the data. Server state needs caching, refetching and invalidation. Client state does not."
+  ],
+  "followUps": [
+    "Where would you put the logged in user: server state or client state?",
+    "How do you combine a URL filter (client/URL state) with a query that depends on it?",
+    "Is a form draft server state or client state? What about the data it edits?",
+    "Why not just keep API responses in Redux?"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-17-longest-substring-no-repeat",
+  "category": "dsa-for-frontend",
+  "title": "Longest substring without repeating characters",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": [
+    "strings",
+    "sliding-window",
+    "hash-map"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A substring is continuous. Think of a window [left, right] that never contains a repeated character.",
+    "Move `right` forward one character at a time. If that character is already inside the window, move `left` past its previous position.",
+    "Store the last index of each character in a Map. New left = max(left, lastIndex + 1). Careful: never move `left` backwards (the input 'abba' breaks naive code)."
+  ],
+  "followUps": [
+    "Why is `Math.max(left, lastIndex + 1)` needed? Show the input `\"abba\"`.",
+    "How would you return the substring itself, not only its length?",
+    "How would you handle emoji (surrogate pairs)?",
+    "How does this change for 'at most k distinct characters'?"
+  ]
+}

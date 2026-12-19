@@ -1,0 +1,22 @@
+{
+  "id": "state-management-01-context-usereducer-app",
+  "category": "state-management",
+  "title": "Context + useReducer app",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["context", "useReducer", "state", "reducer"],
+  "type": "react",
+  "entry": "cartReducer.js",
+  "hints": [
+    "Start with the **pure reducer** in `cartReducer.js`. Every case returns a NEW state object and never mutates `state.items`. Use `map`, `filter` and the spread operator.",
+    "For `add`: look for an existing item with the same id. If it exists, `map` it to `{ ...item, qty: item.qty + 1 }`, otherwise append `{ ...product, qty: 1 }`.",
+    "In `CartContext.js`, call `useReducer(cartReducer, initialState)` and put the `state` and the `dispatch` into TWO separate contexts. `dispatch` never changes identity, so components that only dispatch will not re-render when the cart changes.",
+    "Write two small hooks, `useCart()` and `useCartDispatch()`, that call `useContext` and throw a clear error when used outside the provider. Finish `selectTotal` and `selectCount` in the reducer file."
+  ],
+  "followUps": [
+    "Why split state and dispatch into two contexts? What re-renders when the cart changes?",
+    "When would you reach for Redux Toolkit or Zustand instead of Context + useReducer?",
+    "How would you persist the cart in localStorage and restore it on load?",
+    "How would you unit test the reducer without rendering anything?"
+  ]
+}

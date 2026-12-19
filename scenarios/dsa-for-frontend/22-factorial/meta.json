@@ -1,0 +1,21 @@
+{
+  "id": "dsa-for-frontend-22-factorial",
+  "category": "dsa-for-frontend",
+  "title": "Factorial",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["factorial", "loops", "bigint", "recursion"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "n! is 1 * 2 * 3 * ... * n. Start a result at 1 and multiply it in a loop.",
+    "0! is 1 by definition, so a loop that does not run still returns the right answer.",
+    "Plain numbers lose precision after 20!. For bigger inputs use BigInt (`1n`, `result * BigInt(i)`)."
+  ],
+  "followUps": [
+    "Write it recursively. What is the risk for a large n?",
+    "Why does `factorial(171)` return Infinity as a Number?",
+    "How would you compute the number of trailing zeros of n! without computing n!?",
+    "How would you count permutations of n distinct items using factorial?"
+  ]
+}

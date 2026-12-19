@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-32-password-strength-meter-with-show-hide",
+  "category": "react-machine-coding",
+  "title": "Password strength meter with show/hide",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["state", "controlled-inputs", "derived-state", "accessibility"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Only the password string and a `visible` boolean are state. The score, label and rule checklist are computed from the password during render.",
+    "Write a pure `evaluate(password)` that returns the list of rules with a `passed` flag. The score is the number of passed rules.",
+    "The show/hide button just flips `type` between `\"password\"` and `\"text\"`. Use `type=\"button\"` and `aria-pressed`.",
+    "Map score to a label and colour with a small lookup array instead of a chain of `if`s."
+  ],
+  "followUps": [
+    "Why is the score derived instead of stored in state?",
+    "Why is a rule-count meter a weak security measure, and what would you use instead (e.g. zxcvbn)?",
+    "How would you debounce the evaluation for a very expensive checker?",
+    "How do you let password managers work well with this input?"
+  ]
+}

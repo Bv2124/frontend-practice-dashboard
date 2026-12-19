@@ -1,0 +1,23 @@
+{
+  "id": "css-html-24-media-query-breakpoints",
+  "category": "css-html",
+  "title": "Media query breakpoints",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["media-queries", "responsive", "mobile-first", "grid"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Mobile first: write the base styles for the smallest screen with no media query, then add `@media (min-width: 640px) { ... }` and `@media (min-width: 1024px) { ... }` that only add or override.",
+    "Base: one column (`grid-template-columns: 1fr`). At `640px`: `repeat(2, 1fr)`. At `1024px`: `repeat(3, 1fr)` and show the sidebar.",
+    "Keep breakpoints in order from small to large, because later rules with the same specificity win.",
+    "The meta viewport tag (`width=device-width, initial-scale=1`) is already in the HTML. Without it phones pretend to be 980px wide and your media queries never fire.",
+    "Feature queries are media queries too: `@media (hover: hover)` for hover effects, `@media (prefers-reduced-motion: reduce)` to switch animations off."
+  ],
+  "followUps": [
+    "Mobile first (`min-width`) vs desktop first (`max-width`): which do you prefer and why?",
+    "How do you choose breakpoints: devices or content?",
+    "What do the viewport meta tag and `initial-scale` do?",
+    "When can you skip media queries altogether (`auto-fit`, `clamp()`, container queries)?"
+  ]
+}

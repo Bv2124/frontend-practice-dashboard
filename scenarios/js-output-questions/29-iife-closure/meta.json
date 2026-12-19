@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-29-iife-closure",
+  "category": "js-output-questions",
+  "title": "IIFE closure",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "closures",
+    "iife",
+    "var-let",
+    "scope"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ 3, 3, 3 ]\n2. [ 0, 1, 2 ]\n3. 2 undefined\n4. undefined\n5. 42",
+  "hints": [
+    "An IIFE runs immediately and creates a new function scope.",
+    "Parameters of the IIFE are fresh variables that copy the value passed in.",
+    "Variables declared inside the IIFE cannot be seen from outside, but inner functions can still use them."
+  ],
+  "followUps": [
+    "How does `let` replace the IIFE trick in loops?",
+    "What is the module pattern and how does it use an IIFE?",
+    "Why does `var x` inside a function print `undefined` before its assignment?"
+  ]
+}

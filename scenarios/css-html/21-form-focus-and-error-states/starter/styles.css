@@ -1,0 +1,29 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f3f4f6; }
+.card { max-width: 380px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 10px; }
+.field { margin-bottom: 14px; }
+label { display: block; font-size: 14px; margin-bottom: 4px; }
+.error { margin: 4px 0 0; font-size: 13px; color: #b91c1c; }
+
+/* TODO: default control look: width 100%, padding 8px 10px, 1px solid #9ca3af border, radius 6px, box-sizing border-box. */
+input {}
+
+/* TODO: keyboard focus ring with :focus-visible: outline 3px solid #2563eb, outline-offset 2px. */
+input:focus-visible {}
+
+/* TODO: while focus is inside a .field, make its label blue (#1d4ed8). */
+.field:focus-within label {}
+
+/* TODO: after the user interacted and the value is wrong: red border and a light red background (#fef2f2). */
+input:user-invalid {}
+
+/* TODO: after the user interacted and the value is fine: green border (#16a34a). */
+input:user-valid {}
+
+/* TODO: hide .error by default, show it when the input before it is :user-invalid. Add a "!" icon with ::before. */
+.error {}
+
+/* TODO: disabled input: grey background (#e5e7eb) and cursor not-allowed. */
+input:disabled {}
+
+/* TODO: submit button: blue background, white text, darker on hover, ring on :focus-visible. */
+.submit {}

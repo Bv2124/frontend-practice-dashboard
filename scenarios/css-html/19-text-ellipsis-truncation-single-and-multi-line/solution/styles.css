@@ -1,0 +1,51 @@
+/**
+ * WHAT:  Three ways of cutting long text with an ellipsis:
+ *        one line, several lines, and inside a flex row.
+ * WHY:   Truncation is in every real UI (cards, tables, lists). Interviewers
+ *        check that you know the three property recipe, line-clamp and the
+ *        flex min-width: 0 trap.
+ * HOW:   Single line = overflow hidden + nowrap + ellipsis.
+ *        Multi line = -webkit-box + line-clamp.
+ *        Flex = min-width: 0 so the item is allowed to shrink.
+ * EDGE CASES: needs a width limit; the full text stays in the DOM; flex and
+ *        grid items default to min-width: auto.
+ */
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.title, .excerpt { width: 280px; margin: 0; padding: 8px; background: #f3f4f6; border-radius: 6px; line-height: 1.4; }
+
+.row { display: flex; align-items: center; gap: 12px; width: 340px; padding: 8px; background: #f3f4f6; border-radius: 6px; }
+.avatar { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: #2563eb; color: #fff; border-radius: 50%; }
+.follow { flex: none; }
+
+/* STEP 1: single line. All three properties are needed, plus a limited width (280px above). */
+/* COMMON MISTAKE: forgetting white-space: nowrap, so the text simply wraps. */
+.title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* STEP 2: multi line. The old flexbox box model is what makes line-clamp work. */
+/* line-clamp is the standard name; -webkit-line-clamp is what browsers implement today. */
+/* INTERVIEW TIP: the text is still complete in the DOM, only the painting is cut. */
+.excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* STEP 3: flex child. A flex item will not shrink below its content (min-width: auto). */
+/* min-width: 0 lifts that rule so overflow hidden can actually clip it. */
+/* COMMON MISTAKE: ellipsis on a flex child with no min-width: 0 does nothing. */
+/* Analogy: a seat in a crowded train that refuses to squeeze unless you allow it. */
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* STEP 4: bonus. Removing the clamp on hover reveals the full text. */
+.excerpt:hover {
+  display: block;
+  overflow: visible;
+}

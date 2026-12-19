@@ -1,0 +1,26 @@
+{
+  "id": "dsa-for-frontend-19-group-anagrams",
+  "category": "dsa-for-frontend",
+  "title": "Group anagrams",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "strings",
+    "hash-map",
+    "sorting",
+    "grouping"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Anagrams share the same letters, so they share a canonical form. What do the words 'eat', 'tea' and 'ate' look like when you sort their letters?",
+    "Use a Map where the KEY is the sorted letters and the VALUE is the array of words with that key.",
+    "A Map keeps insertion order, so groups come out in the order of the first word of each group. Return `[...map.values()]`."
+  ],
+  "followUps": [
+    "How would you build the key in O(k) instead of O(k log k)? (count of each letter)",
+    "What is the time complexity in terms of n words and k average length?",
+    "How would you handle upper case letters or non letters?",
+    "Why is a Map safer than a plain object here?"
+  ]
+}

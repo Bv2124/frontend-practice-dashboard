@@ -1,0 +1,31 @@
+{
+  "id": "nextjs-01-route-handler-crud",
+  "category": "nextjs",
+  "title": "Route handler CRUD (GET, POST, PUT, DELETE)",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["route-handlers", "crud", "status-codes", "in-memory"],
+  "type": "api",
+  "entry": "todos/route.ts",
+  "requests": [
+    { "label": "create first todo", "method": "POST", "path": "/api/todos", "body": { "title": "Learn route handlers" }, "file": "todos/route.ts" },
+    { "label": "create second todo", "method": "POST", "path": "/api/todos", "body": { "title": "Build a CRUD API" }, "file": "todos/route.ts" },
+    { "label": "invalid body", "method": "POST", "path": "/api/todos", "body": { "title": "" }, "file": "todos/route.ts" },
+    { "label": "list", "method": "GET", "path": "/api/todos", "file": "todos/route.ts" },
+    { "label": "get one", "method": "GET", "path": "/api/todos/1", "params": { "id": "1" }, "file": "todos/[id]/route.ts" },
+    { "label": "update", "method": "PUT", "path": "/api/todos/1", "params": { "id": "1" }, "body": { "title": "Learn route handlers well", "done": true }, "file": "todos/[id]/route.ts" },
+    { "label": "delete", "method": "DELETE", "path": "/api/todos/2", "params": { "id": "2" }, "file": "todos/[id]/route.ts" },
+    { "label": "not found", "method": "GET", "path": "/api/todos/2", "params": { "id": "2" }, "file": "todos/[id]/route.ts" }
+  ],
+  "hints": [
+    "Each HTTP verb is an exported async function: `export async function GET(req) { ... }`.",
+    "Return `Response.json(data, { status: 201 })` after creating something.",
+    "In Next.js 15+, `params` is a Promise: `const { id } = await params;`.",
+    "Validate the body first and answer 400 when it is wrong, 404 when the id does not exist."
+  ],
+  "followUps": [
+    "How would you add pagination to GET /api/todos?",
+    "What is the difference between PUT and PATCH?",
+    "How would this change with a real database?"
+  ]
+}

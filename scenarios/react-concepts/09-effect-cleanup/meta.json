@@ -1,0 +1,21 @@
+{
+  "id": "react-concepts-09-effect-cleanup",
+  "category": "react-concepts",
+  "title": "Effect cleanup",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useEffect", "cleanup", "subscriptions", "memory leaks"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "An effect that **starts** something (subscription, timer, listener, connection) must **stop** it. Return a cleanup function from the effect.",
+    "React runs the cleanup before the effect runs again (when `room` changes) and when the component unmounts.",
+    "`connect(...)` returns an object with `disconnect()`. Keep it in a variable and call it in the cleanup: `return () => connection.disconnect();`"
+  ],
+  "followUps": [
+    "When exactly does React run the cleanup function?",
+    "What happens if you forget to remove an event listener?",
+    "How would you cancel an in-flight fetch in the cleanup (AbortController)?",
+    "Why does StrictMode run cleanup once on mount in development?"
+  ]
+}

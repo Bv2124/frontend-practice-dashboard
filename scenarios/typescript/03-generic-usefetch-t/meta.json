@@ -1,0 +1,22 @@
+{
+  "id": "typescript-03-generic-usefetch-t",
+  "category": "typescript",
+  "title": "Generic useFetch<T>",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["generics", "hooks", "useEffect", "discriminated-union"],
+  "type": "react-ts",
+  "entry": "useFetch.ts",
+  "hints": [
+    "Make the hook generic: `function useFetch<T>(url: string)`. The caller chooses `T`: `useFetch<User[]>(\"/api/users\")`.",
+    "Do not keep `data`, `error` and `loading` as three loose values. Model the state as a discriminated union: `{ status: \"loading\" } | { status: \"success\"; data: T } | { status: \"error\"; error: string }`.",
+    "Inside the component, check `result.status` first. TypeScript then narrows `result` so `result.data` only exists in the success branch.",
+    "Guard against races: set an `ignore` flag in the effect cleanup so a slow, old response cannot overwrite a newer one."
+  ],
+  "followUps": [
+    "Is `fetch(url).then(r => r.json())` really `T`? Where is the type lie, and how would you validate at runtime (zod)?",
+    "How would you add an AbortController so the request is really cancelled?",
+    "Why is a discriminated union better than `{ data?: T; error?: string; loading: boolean }`?",
+    "How would you make the hook accept a fetcher function instead of a URL?"
+  ]
+}

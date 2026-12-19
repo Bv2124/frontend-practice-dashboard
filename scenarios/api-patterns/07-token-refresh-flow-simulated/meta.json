@@ -1,0 +1,22 @@
+{
+  "id": "api-patterns-07-token-refresh-flow-simulated",
+  "category": "api-patterns",
+  "title": "Token refresh flow (simulated)",
+  "difficulty": "hard",
+  "timeMinutes": 35,
+  "tags": ["auth", "tokens", "promises", "concurrency", "api"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "On a `401` call a `refreshTokens()` function, store the new tokens, then call `send(path)` again once and use that result.",
+    "Five requests can fail at the same moment. Keep ONE shared `refreshPromise`: `if (!refreshPromise) refreshPromise = doRefresh()` and let every caller await the same promise.",
+    "Reset the shared promise in `.finally(() => { refreshPromise = null })`, otherwise the second expiry reuses a finished promise and never refreshes.",
+    "The fake server rotates refresh tokens, so you must store BOTH new tokens. If the refresh fails, clear the tokens, call `onLogout()` and let the original request reject. Replay only once, never in a loop."
+  ],
+  "followUps": [
+    "Why is a second refresh call with the old refresh token dangerous when tokens are rotated?",
+    "Where would you store the access and refresh tokens in a browser, and what are the risks?",
+    "How would you refresh proactively before expiry instead of waiting for a 401?",
+    "How do multiple browser tabs coordinate a refresh (BroadcastChannel, Web Locks)?"
+  ]
+}

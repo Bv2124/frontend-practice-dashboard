@@ -1,0 +1,60 @@
+/**
+ * WHAT:  The "holy grail" layout: header, footer, and a 3 column band
+ *        (200px nav, fluid main, 200px aside). One column on mobile.
+ * WHY:   A classic interview question. It tests Grid rows/columns, named areas,
+ *        full height pages and responsive restacking.
+ * HOW:   1. body is a grid, min-height 100vh.
+ *        2. Rows "auto 1fr auto", columns "200px 1fr 200px".
+ *        3. grid-template-areas draws the layout; each region has a grid-area.
+ *        4. A media query redefines the areas as a single column.
+ * EDGE CASES: little content (1fr row pushes footer down), mobile, wide content in main.
+ */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+
+/* STEP 1: The grid container.
+   min-height (not height) lets the page grow when there is a lot of content. */
+/* COMMON MISTAKE: height: 100vh makes long pages overflow the body. */
+body {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;          /* header | all leftover space | footer */
+  grid-template-columns: 200px minmax(0, 1fr) 200px; /* nav | main | aside */
+  /* The map below must be a rectangle. Each string is one row. */
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+}
+
+/* STEP 2: Colours and spacing. Not part of the layout itself. */
+.site-header { background: #1f2937; color: #fff; padding: 16px; }
+.site-nav { background: #e0f2fe; padding: 16px; }
+.site-main { background: #fff; padding: 16px; }
+.site-aside { background: #fef3c7; padding: 16px; }
+.site-footer { background: #111827; color: #fff; padding: 12px; text-align: center; }
+.site-nav ul { margin: 0; padding-left: 18px; }
+
+/* STEP 3: Place each landmark in its named area.
+   INTERVIEW TIP: the HTML order is header, main, nav, aside, footer. The grid shows
+   nav first on screen without touching the HTML (main stays first for screen readers). */
+.site-header { grid-area: header; }
+.site-nav { grid-area: nav; }
+.site-main { grid-area: main; }
+.site-aside { grid-area: aside; }
+.site-footer { grid-area: footer; }
+
+/* STEP 4: Mobile. Same regions, new map: one column, each region on its own row.
+   minmax(0, 1fr) lets the column shrink under wide content such as code blocks. */
+@media (max-width: 700px) {
+  body {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "aside"
+      "footer";
+  }
+}

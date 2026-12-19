@@ -1,0 +1,34 @@
+/* ---------- Page chrome: layout only, colours are YOUR job ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; }
+.topbar h1 { margin: 0; font-size: 1.25rem; }
+.content { display: grid; gap: 1rem; padding: 1.5rem; max-width: 36rem; margin: 0 auto; }
+.card { padding: 1.25rem; border-radius: 0.75rem; }
+.card h2 { margin-top: 0; }
+label { display: block; margin-top: 0.75rem; font-weight: 600; }
+input, select { width: 100%; padding: 0.5rem; margin-top: 0.25rem; border-radius: 0.4rem; font: inherit; }
+.btn, .toggle { padding: 0.5rem 1rem; border-radius: 0.4rem; font: inherit; cursor: pointer; }
+.btn { margin-top: 1rem; }
+
+/* ---------- Hard-coded colours (replace with variables) ---------- */
+body { background: #ffffff; color: #111827; }
+.topbar { background: #f3f4f6; border-bottom: 1px solid #d1d5db; }
+.card { background: #f9fafb; border: 1px solid #d1d5db; }
+.muted { color: #6b7280; }
+a { color: #2563eb; }
+input, select { background: #ffffff; color: #111827; border: 1px solid #9ca3af; }
+.btn { background: #2563eb; color: #ffffff; border: 0; }
+.toggle { background: transparent; color: #111827; border: 1px solid #9ca3af; }
+
+/* TODO 1: declare the palette on :root as variables: --bg, --text, --muted, --surface, --card,
+   --border, --accent, --accent-text. Also add color-scheme: light dark.
+   Then replace every hard-coded colour above with var(--name). */
+
+/* TODO 2: dark palette under html[data-theme="dark"] (same variable names, dark values). */
+
+/* TODO 3: follow the OS when the user has not chosen: @media (prefers-color-scheme: dark) with
+   :root:not([data-theme="light"]) as the selector, same dark values. */
+
+/* TODO 4: smooth the switch: transition background-color and color (about 200ms) on body, .card,
+   .topbar, input, select, buttons. Turn it off inside @media (prefers-reduced-motion: reduce). */

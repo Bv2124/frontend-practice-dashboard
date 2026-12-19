@@ -1,0 +1,23 @@
+{
+  "id": "dsa-for-frontend-37-best-time-to-buy-and-sell-stock",
+  "category": "dsa-for-frontend",
+  "title": "Best time to buy and sell stock",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["arrays", "greedy", "one-pass", "kadane"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "You must buy BEFORE you sell. So for every day, the best you can do is: today's price minus the cheapest price seen so far.",
+    "Brute force checks every pair (buy day, sell day) in O(n^2). You can do it in one pass instead.",
+    "Keep two variables while looping: `minPrice` (cheapest price so far) and `maxProfit` (best profit so far, starting at 0).",
+    "For each price: update `maxProfit` with `price - minPrice`, then update `minPrice` with `Math.min(minPrice, price)`. If prices only go down the answer stays 0 (do nothing).",
+    "For `bestTrade`, also remember the INDEX of the cheapest day and the index where the best profit happened."
+  ],
+  "followUps": [
+    "How would you allow unlimited transactions (buy and sell many times)?",
+    "How would you allow at most two transactions?",
+    "How is this related to the maximum subarray (Kadane) problem on the daily differences?",
+    "What do you return when the array is empty or has one price?"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-03-branching-strategy",
+  "category": "git-and-tooling",
+  "title": "Branching strategy",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["git", "workflow", "ci-cd", "branching"],
+  "type": "readonly",
+  "hints": [
+    "Compare how many long lived branches each model has and how long code waits before reaching production.",
+    "Trunk based development depends on small changes, fast CI and feature flags.",
+    "Pick a strategy from the release process: continuous web deploys versus versioned releases that need multiple supported versions."
+  ],
+  "followUps": [
+    "How do feature flags make trunk based development possible?",
+    "How would you do a hotfix in each strategy?",
+    "Which strategy suits a mobile app with versions in the app store, and why?",
+    "What branch protection rules would you set on main?"
+  ]
+}

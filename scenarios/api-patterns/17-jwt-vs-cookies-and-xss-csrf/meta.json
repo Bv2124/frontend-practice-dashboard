@@ -1,0 +1,19 @@
+{
+  "id": "api-patterns-17-jwt-vs-cookies-and-xss-csrf",
+  "category": "api-patterns",
+  "title": "JWT vs cookies and XSS / CSRF",
+  "difficulty": "hard",
+  "timeMinutes": 15,
+  "tags": ["auth", "jwt", "cookies", "xss", "csrf", "security"],
+  "type": "readonly",
+  "hints": [
+    "JWT versus cookie is a false pair: a cookie is a STORAGE and transport mechanism, a JWT is a token FORMAT. You can store a JWT in a cookie.",
+    "Think in two attacks. XSS: attacker script runs in your page and can read anything JavaScript can read. CSRF: attacker site makes the browser send your cookies automatically."
+  ],
+  "followUps": [
+    "Where would you store a refresh token and why?",
+    "How do SameSite cookies reduce CSRF, and when are they not enough?",
+    "Why can you not easily revoke a JWT, and how do short lifetimes and refresh tokens help?",
+    "Does an HttpOnly cookie protect you from XSS completely?"
+  ]
+}

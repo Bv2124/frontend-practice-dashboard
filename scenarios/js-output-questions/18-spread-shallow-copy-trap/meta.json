@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-18-spread-shallow-copy-trap",
+  "category": "js-output-questions",
+  "title": "Spread shallow copy trap",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "spread",
+    "immutability",
+    "objects",
+    "references"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. name: Ada\n2. city: Rome\n3. tags: a,b\n4. same address object? true\n5. array of objects: 99\n6. after deep clone edit: Rome | deep: Oslo\n7. updated: Berlin | original: Rome\n8. tags still shared? true\n9. JSON clone: keep,date | string",
+  "hints": [
+    "Which fields of `original` are objects or arrays?",
+    "Spread copies the reference of nested values, not the values.",
+    "`structuredClone` and manual spreading at each level are the two fixes."
+  ],
+  "followUps": [
+    "Why is a shallow copy enough for immutable updates in React?",
+    "What types cannot be copied by `structuredClone`?",
+    "How do libraries like Immer avoid manual nested spreading?"
+  ]
+}

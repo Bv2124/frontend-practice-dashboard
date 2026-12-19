@@ -1,0 +1,78 @@
+/**
+ * WHAT:  A horizontal navbar built with Flexbox: logo on the left, links next to it,
+ *        and a call-to-action button pushed to the far right.
+ * WHY:   Interviewers ask for it to check that you know the flex main/cross axis,
+ *        nested flex containers, auto margins and a small responsive tweak.
+ * HOW:   1. .navbar is a flex row with align-items: center.
+ *        2. .nav-links is a second flex row (the li items are its children).
+ *        3. margin-left: auto on .btn absorbs the free space and pushes it right.
+ *        4. One media query hides the button on narrow screens.
+ * EDGE CASES: default ul padding/margin, link underline, very narrow screens.
+ */
+body { margin: 0; font-family: system-ui, sans-serif; color: #111827; }
+.content { padding: 24px; }
+
+/* STEP 1: The container. Direct children (logo, nav, btn) become flex items in a row. */
+/* align-items: center centres them on the cross axis (vertically for a row). */
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 24px;
+  background: #111827;
+}
+
+/* STEP 2: Logo. Plain text styling. */
+.logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* STEP 3: Space between logo and links. margin-left on the nav item, not on the logo,
+   so the nav owns its own spacing. */
+nav { margin-left: 32px; }
+
+/* STEP 4: The ul is a SECOND flex container. display: flex on .navbar only affects its
+   direct children, so the li elements need their own flex parent. */
+/* COMMON MISTAKE: forgetting that the ul has default padding-left and margin. */
+.nav-links {
+  display: flex;
+  gap: 8px; /* gap puts space only BETWEEN items, no extra space after the last one */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* STEP 5: Link look. Padding makes a bigger click target (good for touch). */
+.nav-links a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #d1d5db;
+  text-decoration: none;
+}
+.nav-links a:hover { background: #1f2937; color: #fff; }
+/* Active page: matches the aria-current link in the HTML. */
+.nav-links a.active { background: #2563eb; color: #fff; }
+
+/* STEP 6: The button. margin-left: auto is the trick:
+   auto margins take ALL the free space in a flex container, so the button
+   is pushed to the far right. */
+/* INTERVIEW TIP: compare it with justify-content: space-between, which spreads ALL items. */
+.btn {
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* STEP 7: Small screens. Hide the secondary action, give the links less padding. */
+@media (max-width: 480px) {
+  .btn { display: none; }
+  .nav-links a { padding: 8px; }
+}

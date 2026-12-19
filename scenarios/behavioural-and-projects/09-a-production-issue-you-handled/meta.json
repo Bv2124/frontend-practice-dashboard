@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-09-a-production-issue-you-handled",
+  "category": "behavioural-and-projects",
+  "title": "A production issue you handled",
+  "difficulty": "hard",
+  "timeMinutes": 12,
+  "tags": ["incident", "star", "production", "debugging"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Order matters: detect, mitigate (stop the bleeding), diagnose, fix, then prevent. Mitigation before root cause.",
+    "Mention communication: who you told, how often, in what words.",
+    "Finish with a blameless post-mortem and concrete action items."
+  ],
+  "followUps": [
+    "Why did you roll back instead of fixing forward?",
+    "How did you know how many users were affected?",
+    "How did you communicate during the incident?",
+    "What monitoring or process change came out of it?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "performance-08-usetransition-for-a-heavy-filter",
+  "category": "performance",
+  "title": "useTransition for a heavy filter",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["useTransition", "concurrent", "memo", "input"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Use TWO pieces of state: `query` (what the input shows, urgent) and `filter` (what the slow list uses, can lag behind).",
+    "Update the urgent state normally, and the slow state inside `startTransition(() => setFilter(value))` from `const [isPending, startTransition] = useTransition()`.",
+    "React can interrupt a transition render, but only if rendering the slow list is not forced by the urgent update. Wrap the slow list component in `React.memo` so typing does not re-render it unless `filter` changed.",
+    "Use `isPending` to dim the old results while the new ones are being prepared."
+  ],
+  "followUps": [
+    "What is the difference between `useTransition` and `useDeferredValue`?",
+    "How is a transition different from debouncing?",
+    "Why does the slow list also need `memo` here?",
+    "When is virtualisation a better fix than a transition?"
+  ]
+}

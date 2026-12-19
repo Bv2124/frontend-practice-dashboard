@@ -1,0 +1,22 @@
+{
+  "id": "js-implementations-30-simple-observable",
+  "category": "js-implementations",
+  "title": "Simple observable",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["observable", "closures", "classes", "design-patterns"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "An Observable is a wrapper around a function `subscribeFn(observer)`. It does nothing until someone subscribes (it is lazy).",
+    "`subscribe(observerOrFn)` normalises a plain function into `{ next }`, runs `subscribeFn`, and returns `{ unsubscribe }`.",
+    "Wrap the observer in a safe object: after `complete`, `error` or `unsubscribe`, `next` must be ignored.",
+    "`subscribeFn` may return a teardown function. Call it exactly once on unsubscribe, error or complete.",
+    "`map(fn)` returns a NEW Observable that subscribes to the source and forwards `fn(value)`."
+  ],
+  "followUps": [
+    "How is an Observable different from a Promise (lazy, many values, cancellable)?",
+    "What is the difference between a cold and a hot observable?",
+    "How would you implement `filter`, `take(n)` and `debounceTime`?"
+  ]
+}

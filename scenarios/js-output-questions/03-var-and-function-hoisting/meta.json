@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-03-var-and-function-hoisting",
+  "category": "js-output-questions",
+  "title": "var and function hoisting",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "hoisting",
+    "var-let",
+    "scope",
+    "functions"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. typeof a: undefined\n2. a: undefined\n3. a after assignment: 5\n4. hoisted(): I am hoisted\n5. typeof expr: undefined\n6. TypeError: expr is not a function\n7. typeof dup before: function\n8. typeof dup after: number",
+  "hints": [
+    "`var` is created at the top and starts as `undefined`.",
+    "Function declarations are hoisted with their whole body; function expressions are not.",
+    "For `dup`: the function is created first, then `var dup = 1` runs and overwrites it."
+  ],
+  "followUps": [
+    "Are `let` and `const` hoisted? What is the temporal dead zone?",
+    "Why does the order inside a function body not matter for function declarations?",
+    "What is the difference between a function declaration and an arrow function in terms of hoisting?"
+  ]
+}

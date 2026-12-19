@@ -1,0 +1,32 @@
+/**
+ * WHAT:  Five ways to center a blue square inside a grey box.
+ * WHY:   "Center a div" is the most common CSS warm-up question.
+ * HOW:   Each box uses one technique: flex, grid, absolute + transform,
+ *        absolute + inset + margin auto, and flex + margin auto.
+ * EDGE CASES: the parent must have a height; absolute needs position: relative on the parent.
+ */
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.grid-of-boxes { display: flex; flex-wrap: wrap; gap: 12px; }
+.box { width: 160px; height: 160px; background: #e5e7eb; border-radius: 8px; }
+.dot { width: 50px; height: 50px; background: #2563eb; color: #fff; display: grid; place-items: center; border-radius: 6px; }
+
+/* STEP 1: Flexbox. justify-content = horizontal, align-items = vertical. */
+.box-1 { display: flex; justify-content: center; align-items: center; }
+
+/* STEP 2: Grid. place-items is a shortcut for align-items + justify-items. */
+/* INTERVIEW TIP: this is the shortest one, so it is my default. */
+.box-2 { display: grid; place-items: center; }
+
+/* STEP 3: Absolute + transform. Works even when the child size is unknown. */
+/* Analogy: move the top-left corner to the middle, then pull back by half the size. */
+.box-3 { position: relative; }
+.box-3 .dot { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* STEP 4: Absolute + inset + margin auto. The child MUST have a fixed width and height. */
+/* COMMON MISTAKE: forgetting position: relative on the parent. */
+.box-4 { position: relative; }
+.box-4 .dot { position: absolute; inset: 0; margin: auto; }
+
+/* STEP 5: Flex container + margin auto. Auto margins eat all the free space on both axes. */
+.box-5 { display: flex; }
+.box-5 .dot { margin: auto; }

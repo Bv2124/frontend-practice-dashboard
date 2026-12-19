@@ -1,0 +1,142 @@
+/**
+ * WHAT:  A pure CSS tooltip driven by a data-tooltip attribute, with four positions.
+ * WHY:   A great test of pseudo-elements, absolute positioning, attr(), the border triangle
+ *        trick and accessibility awareness (hover is not enough).
+ * HOW:   1. The trigger is position: relative so the bubble can be placed against it.
+ *        2. ::after is the bubble (text from attr()), ::before is the arrow.
+ *        3. Both are hidden with opacity / visibility, and shown on hover and focus-visible.
+ *        4. data-position switches which side they use.
+ * EDGE CASES: keyboard focus, wrapping long text, mouse crossing the bubble (pointer-events),
+ *        clipping by overflow: hidden ancestors, and touch screens with no hover.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.6; }
+.page { max-width: 40rem; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 3rem 0; justify-content: center; }
+.btn { padding: 0.6rem 1rem; border: 0; border-radius: 0.4rem; background: #2563eb; color: #fff; font: inherit; cursor: pointer; }
+.term { border-bottom: 1px dotted #2563eb; cursor: help; }
+
+/* STEP 1: the trigger is the positioning anchor.
+   COMMON MISTAKE: forgetting position: relative. The bubble would then be placed against the page. */
+[data-tooltip] {
+  position: relative;
+  --tip-bg: #111827;
+  --tip-gap: 10px; /* space between trigger and bubble, includes the arrow */
+}
+
+/* STEP 2: the bubble. Analogy: a comic speech bubble that points at the character.
+   content: attr(data-tooltip) copies the text from the HTML, so one rule serves every tooltip. */
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + var(--tip-gap));
+  left: 50%;
+  transform: translateX(-50%); /* pulls it back by half its OWN width, so it is centred */
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.4rem;
+  background: var(--tip-bg);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* STEP 3: the arrow. A box with width 0 and height 0 shows its borders as triangles.
+   Only the border on the side that touches the bubble gets a colour, the rest are transparent. */
+[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + var(--tip-gap) - 12px); /* sits between the bubble and the trigger */
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--tip-bg); /* top border = triangle pointing down */
+  z-index: 10;
+}
+
+/* Both pieces are hidden until needed.
+   COMMON MISTAKE: display: none here. It cannot fade and can flicker.
+   INTERVIEW TIP: pointer-events: none stops the bubble stealing the hover, so it does not flash
+   when the mouse crosses it. visibility also removes it from hit testing and screen reader trees. */
+[data-tooltip]::after,
+[data-tooltip]::before {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+/* STEP 4: show on hover AND on keyboard focus.
+   COMMON MISTAKE: only :hover. Keyboard users could never see the help text. */
+[data-tooltip]:hover::after,
+[data-tooltip]:hover::before,
+[data-tooltip]:focus-visible::after,
+[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* STEP 5: the other three sides. We reset the "top" geometry, then set the new one.
+   The arrow keeps the same trick, with the coloured border facing the trigger. */
+[data-position="bottom"]::after {
+  bottom: auto;
+  top: calc(100% + var(--tip-gap));
+}
+[data-position="bottom"]::before {
+  bottom: auto;
+  top: calc(100% + var(--tip-gap) - 12px);
+  border-top-color: transparent;
+  border-bottom-color: var(--tip-bg); /* triangle pointing up */
+}
+
+[data-position="left"]::after {
+  bottom: auto;
+  left: auto;
+  right: calc(100% + var(--tip-gap));
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-position="left"]::before {
+  bottom: auto;
+  left: auto;
+  right: calc(100% + var(--tip-gap) - 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  border-top-color: transparent;
+  border-left-color: var(--tip-bg); /* triangle pointing right */
+}
+
+[data-position="right"]::after {
+  bottom: auto;
+  left: calc(100% + var(--tip-gap));
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-position="right"]::before {
+  bottom: auto;
+  left: calc(100% + var(--tip-gap) - 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  border-top-color: transparent;
+  border-right-color: var(--tip-bg); /* triangle pointing left */
+}
+
+/* STEP 6: long text may wrap. A fixed width plus normal white-space gives a tidy paragraph bubble. */
+[data-wrap]::after {
+  white-space: normal;
+  width: 14rem;
+}
+
+/* Users who prefer reduced motion get no fade. */
+@media (prefers-reduced-motion: reduce) {
+  [data-tooltip]::after,
+  [data-tooltip]::before { transition: none; }
+}
+
+/* INTERVIEW TIP: pseudo-element text is not dependable for screen readers, so the HTML also carries
+   aria-label (or aria-describedby). Never put the only copy of important text in a tooltip.
+   For tooltips near screen edges or inside overflow: hidden, use the Popover API / Floating UI. */

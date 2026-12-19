@@ -1,0 +1,21 @@
+{
+  "id": "css-html-03-responsive-card-grid-with-auto-fit-minmax",
+  "category": "css-html",
+  "title": "Responsive card grid with auto-fit minmax",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["grid", "responsive", "cards"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Put `display: grid` on `.grid` and use `gap: 20px` for the spacing between cards.",
+    "The magic line is `grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));`. No media queries are needed.",
+    "`minmax(220px, 1fr)` means: never narrower than 220px, but share the free space equally. `auto-fit` creates as many columns as fit. For very narrow screens use `minmax(min(100%, 220px), 1fr)`."
+  ],
+  "followUps": [
+    "What is the difference between auto-fit and auto-fill?",
+    "How would you make the first card span two columns?",
+    "When would you use a media query instead of auto-fit?",
+    "How do you stop cards in the last row from stretching?"
+  ]
+}

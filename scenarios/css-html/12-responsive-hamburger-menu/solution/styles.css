@@ -1,0 +1,142 @@
+/**
+ * WHAT:  A header whose links collapse into a hamburger menu on phones and sit in a row on desktops.
+ * WHY:   Responsive navigation is in almost every front-end interview. It tests mobile first CSS,
+ *        media queries, attribute selectors as state, accessible toggles and pseudo-element icons.
+ * HOW:   1. Base styles = mobile: the menu is hidden, the button is shown.
+ *        2. index.js flips aria-expanded; CSS reads it with a sibling selector to show the menu.
+ *        3. The three bars are one span plus ::before and ::after, rotated into an X when open.
+ *        4. @media (min-width: 48rem) hides the button and lays the links in a row.
+ * EDGE CASES: resizing while open, keyboard focus, tap target size, reduced motion.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { padding: 1.5rem; }
+.logo { font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { color: #e0e7ff; text-decoration: none; }
+
+/* STEP 1: the header. flex-wrap lets the menu drop onto its own full width row on mobile.
+   Analogy: logo and button are two items on a shelf; the open menu is the shelf below them. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #312e81;
+}
+
+/* STEP 2: the button and its icon. Mobile first: this is the DEFAULT, desktop will hide it.
+   INTERVIEW TIP: it is a real <button>, so Tab, Enter and Space work with no extra code. */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+/* The middle bar, and the top and bottom bars as pseudo-elements around it. */
+.bars,
+.bars::before,
+.bars::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: transform 200ms ease, background-color 200ms ease, top 200ms ease;
+}
+.bars { position: relative; }
+.bars::before,
+.bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.bars::before { top: -8px; }
+.bars::after  { top: 8px; }
+
+/* STEP 3: the menu. Closed = display: none, which also removes the links from the tab order.
+   flex-basis: 100% makes it take a whole row under the logo when it is shown.
+   COMMON MISTAKE: the button and menu not being siblings, so the + selector below never matches. */
+.menu {
+  display: none;
+  flex-basis: 100%;
+}
+.nav-toggle[aria-expanded="true"] + .menu {
+  display: block;
+}
+.menu a {
+  display: block;
+  padding: 0.9rem 0; /* text 24px + 2 x 14.4px = about 52px: an easy tap target */
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+/* STEP 4: three bars become an X. The middle bar vanishes, the others move to the centre and rotate.
+   transform is cheap to animate. aria-expanded is the single source of truth for the open state. */
+.nav-toggle[aria-expanded="true"] .bars {
+  background: transparent;
+}
+.nav-toggle[aria-expanded="true"] .bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* STEP 5: keyboard focus. COMMON MISTAKE: outline: none on a button with nothing in its place. */
+.nav-toggle:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+.menu a:hover,
+.menu a:focus-visible {
+  color: #fff;
+}
+
+/* STEP 6: desktop. min-width = "this wide or wider" (mobile first). 48rem is 768px at default font size;
+   rem breakpoints also respect users who enlarge their default font.
+   We hide the button and force the menu visible, even if aria-expanded is still "true" from mobile,
+   which is what makes resizing while open safe.
+   COMMON MISTAKE: leaving the menu at display: none on desktop. The closed rule has no media query,
+   so it must be overridden here. */
+@media (min-width: 48rem) {
+  .nav-toggle {
+    display: none;
+  }
+  .menu,
+  .nav-toggle[aria-expanded="true"] + .menu {
+    display: block;
+    flex-basis: auto;
+  }
+  .menu ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .menu a {
+    padding: 0.5rem 0;
+    border-top: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .menu a:hover,
+  .menu a:focus-visible {
+    border-bottom-color: #fbbf24;
+  }
+}
+
+/* STEP 7: reduced motion. The X still appears, it just does not animate. */
+@media (prefers-reduced-motion: reduce) {
+  .bars,
+  .bars::before,
+  .bars::after {
+    transition: none;
+  }
+}
+
+/* INTERVIEW TIP: say what you would add next: close on outside click, focus management,
+   and an animated drop down (grid-template-rows 0fr to 1fr), because display cannot transition. */

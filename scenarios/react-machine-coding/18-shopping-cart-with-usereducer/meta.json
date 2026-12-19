@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-18-shopping-cart-with-usereducer",
+  "category": "react-machine-coding",
+  "title": "Shopping cart with useReducer",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useReducer", "state", "immutability", "derived-state"],
+  "type": "react",
+  "entry": "cartReducer.js",
+  "hints": [
+    "A reducer is a pure function `(state, action) => newState`. Put it in `cartReducer.js` and handle `add`, `increment`, `decrement`, `remove` and `clear` in a `switch`.",
+    "Never mutate. Use `map` to change one item (`{ ...item, qty: item.qty + 1 }`) and `filter` to remove one.",
+    "`decrement` can drop quantity to 0. Remove the line at 0 with `.filter((item) => item.qty > 0)`.",
+    "Do NOT store totals in state. Compute `itemCount` and `subtotal` from the cart with `reduce` while rendering. Prices are integers in cents to avoid `0.1 + 0.2` problems."
+  ],
+  "followUps": [
+    "When would you choose useReducer over useState, and when is it overkill?",
+    "How would you share this cart with the whole app (Context + reducer)?",
+    "How would you persist the cart in localStorage?",
+    "How would you unit test the reducer?"
+  ]
+}

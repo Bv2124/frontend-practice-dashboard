@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-09-use-window-size",
+  "category": "custom-hooks",
+  "title": "useWindowSize",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["custom hooks", "useEffect", "events", "responsive"],
+  "type": "react",
+  "entry": "useWindowSize.js",
+  "hints": [
+    "Store `{ width, height }` in state, initialised lazily from `window.innerWidth` and `window.innerHeight`.",
+    "Add a `resize` listener on `window` inside a `useEffect` with an empty dependency array, and update the state in it.",
+    "Return a cleanup that calls `window.removeEventListener(\"resize\", handleResize)` with the same function.",
+    "Call `handleResize()` once inside the effect too, so the size is correct if the window changed between the first render and the effect (and for server rendering where the initial state is `0`)."
+  ],
+  "followUps": [
+    "How would you make the hook safe for server side rendering?",
+    "How would you throttle or debounce the resize updates?",
+    "When would `matchMedia` (a `useMediaQuery` hook) be better than reading the width?",
+    "Why can a resize listener hurt performance, and what does `ResizeObserver` offer?"
+  ]
+}

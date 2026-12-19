@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-10-accordion-single-and-multi-open",
+  "category": "react-machine-coding",
+  "title": "Accordion (single and multi open)",
+  "difficulty": "easy",
+  "timeMinutes": 25,
+  "tags": ["useState", "a11y", "components", "props"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Keep the open items as an **array of ids**: `openIds`. In single mode only one id counts, in multi mode many can be open.",
+    "Toggle logic: if the id is open, remove it (`filter`); otherwise add it. In single mode, the new array is just `[id]`.",
+    "Make a reusable `Accordion({ items, allowMultiple })` component. The checkbox in `App` just passes a prop.",
+    "Accessibility: the trigger is a real `<button>` inside a heading, with `aria-expanded` and `aria-controls`. The panel has `id`, `role=\"region\"`, `aria-labelledby`, and the `hidden` attribute when closed."
+  ],
+  "followUps": [
+    "How would you add ArrowUp, ArrowDown, Home and End keyboard navigation between the headers?",
+    "How would you animate the height smoothly while keeping it accessible?",
+    "Controlled versus uncontrolled accordion: how would you let a parent own `openIds`?",
+    "Why use a button and not a div with onClick?"
+  ]
+}

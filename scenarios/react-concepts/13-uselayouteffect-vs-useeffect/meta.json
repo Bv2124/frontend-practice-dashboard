@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-13-uselayouteffect-vs-useeffect",
+  "category": "react-concepts",
+  "title": "useLayoutEffect vs useEffect",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useLayoutEffect", "useEffect", "DOM", "rendering"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Order of a commit: render -> React updates the DOM -> `useLayoutEffect` (synchronously, before the browser paints) -> browser paints -> `useEffect`.",
+    "Measuring a DOM element and then setting state to position something is the classic use case: with `useLayoutEffect` the corrected position is rendered **before** the user sees the first frame.",
+    "`useLayoutEffect` blocks painting while it runs, so keep it short. Default to `useEffect` for everything that is not about measuring or mutating the DOM before paint.",
+    "In the Order demo the passive effect is written first in the source, but the layout effect still logs first."
+  ],
+  "followUps": [
+    "Why can useLayoutEffect hurt performance?",
+    "Why does useLayoutEffect warn on the server (SSR) in React 18 and what do people do about it?",
+    "Does the extra state update cause two renders? Is that a problem?",
+    "Which alternatives exist to avoid measuring in an effect (CSS, a ref callback, `useSyncExternalStore`)?"
+  ]
+}

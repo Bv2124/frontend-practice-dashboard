@@ -1,0 +1,19 @@
+{
+  "id": "testing-08-playwright-e2e-example",
+  "category": "testing",
+  "title": "Playwright E2E example",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["playwright", "e2e", "testing-strategy", "ci"],
+  "type": "readonly",
+  "hints": [
+    "Think in user journeys, not components: open the page, do what a person does, assert what a person sees.",
+    "Prefer role and label locators (`getByRole`, `getByLabel`) over CSS selectors, and rely on Playwright's auto-waiting instead of fixed sleeps."
+  ],
+  "followUps": [
+    "How do you keep E2E tests from becoming flaky?",
+    "What do you test with E2E versus unit and integration tests?",
+    "How do you handle login in many tests without repeating the UI steps?",
+    "How would you run these tests in CI and debug a failure there?"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-20-delete-and-the-in-operator",
+  "category": "js-output-questions",
+  "title": "delete and the in operator",
+  "difficulty": "medium",
+  "timeMinutes": 5,
+  "tags": [
+    "objects",
+    "operators",
+    "prototype",
+    "arrays"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. 'b' in obj: true | value is undefined: true\n2. 'c' in obj: false\n3. 'toString' in obj: true\n4. hasOwn toString: false\n5. delete obj.a: true | 'a' in obj: false\n6. delete missing key: true\n7. still there: from parent\n8. array: 1,,3 | length: 3 | 1 in arr: false\n9. in on arrays: false true\n10. delete locked.id: false | id: 1",
+  "hints": [
+    "`in` looks at keys, and also at the prototype chain.",
+    "`delete` on an array item leaves an empty slot, the length stays.",
+    "`delete` only works on the object's own property."
+  ],
+  "followUps": [
+    "How would you remove an item from an array properly?",
+    "What is the difference between `Object.hasOwn` and `obj.hasOwnProperty`?",
+    "Why is `delete` considered slow for performance sensitive objects?"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "css-html-01-center-a-div-5-ways",
+  "category": "css-html",
+  "title": "Center a div (5 ways)",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["flexbox", "grid", "position", "centering"],
+  "type": "static",
+  "entry": "styles.css",
+  "hints": [
+    "Flexbox: `display: flex; justify-content: center; align-items: center;` on the parent.",
+    "Grid: `display: grid; place-items: center;` on the parent.",
+    "Absolute: parent `position: relative`, child `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)`."
+  ],
+  "followUps": [
+    "Which of the five do you use in real projects, and why?",
+    "How do you center text vertically inside a single line button?",
+    "What breaks if the parent has no height?"
+  ]
+}

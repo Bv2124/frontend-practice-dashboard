@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-14-theme-toggle-with-context-and-localstorage",
+  "category": "react-machine-coding",
+  "title": "Theme toggle with Context and localStorage",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["context", "localStorage", "useEffect", "custom-hooks"],
+  "type": "react",
+  "entry": "ThemeContext.js",
+  "hints": [
+    "Create the context with `createContext(null)`, a `ThemeProvider` component that holds the state, and a `useTheme()` hook that wraps `useContext`. Components never touch the context object directly.",
+    "Read the saved theme **once**, with a lazy initial state: `useState(() => readSavedTheme())`. That avoids a flash of the wrong theme and reading localStorage on every render. Fall back to the OS preference (`prefers-color-scheme`), then to `\"light\"`.",
+    "Use an effect that depends on `theme`: set `document.documentElement.dataset.theme = theme` (the CSS variables react to `[data-theme=\"dark\"]`) and write `localStorage.setItem`. Wrap storage calls in `try/catch`.",
+    "Memoize the context value (`useMemo`) and the toggle function (`useCallback`) so consumers do not re-render when the provider re-renders for unrelated reasons."
+  ],
+  "followUps": [
+    "How would you avoid the flash of the wrong theme on a server rendered page?",
+    "When does Context cause too many re-renders, and how would you split or memoize it?",
+    "How would you follow the OS theme changes live with matchMedia?",
+    "How would you keep two open tabs in sync (storage event)?"
+  ]
+}

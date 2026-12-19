@@ -1,0 +1,97 @@
+/**
+ * WHAT:  A modal dialog built with CSS only. Modal A opens with :target, Modal B with a checkbox.
+ * WHY:   Interviewers use it to check that you know pseudo-classes, fixed positioning, stacking,
+ *        and (the real test) what CSS alone cannot do: focus trap, Escape, focus restore.
+ * HOW:   1. A fixed full-screen overlay centres the dialog with grid.
+ *        2. It is hidden with opacity + visibility so it can fade and cannot be clicked.
+ *        3. :target or :checked flips it to visible.
+ *        4. A backdrop link/label under the dialog closes it.
+ * EDGE CASES: keep the checkbox focusable, avoid href="#" (page jumps), lock background scroll,
+ *        and remember the limits: use <dialog> for production.
+ */
+
+/* ---------- Page chrome (already done) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.5; }
+.page { max-width: 40rem; margin: 0 auto; padding: 1.5rem; }
+.open-btn, .close-btn {
+  display: inline-block; padding: 0.55rem 1rem; border-radius: 0.4rem;
+  background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; font-size: 1rem;
+}
+.close-btn { background: #374151; }
+.modal-dialog { background: #fff; padding: 1.5rem; border-radius: 0.75rem; width: min(24rem, 90vw); }
+.modal-dialog h2 { margin-top: 0; }
+
+/* STEP 1: the overlay. position: fixed + inset: 0 pins it to the viewport on all four sides.
+   Analogy: a sheet of tinted glass laid over the whole page. */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center; /* centres the dialog both ways with no maths */
+  background: rgb(0 0 0 / 0.55);
+
+  /* STEP 2: hidden by default.
+     COMMON MISTAKE: opacity alone leaves an invisible layer that still eats clicks.
+     visibility: hidden removes it from hit testing and the tab order. */
+  opacity: 0;
+  visibility: hidden;
+  /* INTERVIEW TIP: visibility is animatable. On the way out it flips at the END of the fade,
+     which is why the fade out still shows. display cannot do that. */
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+/* STEP 3: the open state. Two different "switches" share one rule.
+   .modal:target      -> the URL is #modal-terms, so Modal A matches.
+   .modal-toggle:checked ~ .modal -> the checkbox is ticked, so the sibling modal matches. */
+.modal:target,
+.modal-toggle:checked ~ .modal {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* STEP 4: backdrop click target. It fills the overlay and sits UNDER the dialog.
+   The dialog is later in the DOM and position: relative, so it paints on top. */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.modal-dialog {
+  position: relative;
+  /* a little rise-in; purely cosmetic */
+  transform: translateY(8px);
+  transition: transform 200ms ease;
+}
+.modal:target .modal-dialog,
+.modal-toggle:checked ~ .modal .modal-dialog {
+  transform: none;
+}
+
+/* STEP 5: the checkbox.
+   COMMON MISTAKE: display: none removes it from the tab order, so keyboard users cannot open the modal.
+   Instead we make it invisible but still focusable. */
+.modal-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+/* The label is what people see, so the focus ring goes on the label. */
+.modal-toggle:focus-visible + .open-btn {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* STEP 6: scroll lock. :has() lets the body react to a descendant's state.
+   INTERVIEW TIP: before :has() this needed JavaScript to toggle a class on body. */
+body:has(.modal:target),
+body:has(.modal-toggle:checked) {
+  overflow: hidden;
+}
+
+/* INTERVIEW TIP: say what you would NOT ship. No Escape key, no focus trap, no focus restore.
+   The native <dialog> element + showModal() gives all three. */
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal-dialog { transition: none; }
+}

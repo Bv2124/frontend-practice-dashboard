@@ -1,0 +1,25 @@
+{
+  "id": "js-output-questions-17-array-mutation-vs-non-mutation-methods",
+  "category": "js-output-questions",
+  "title": "Array mutation vs non-mutation methods",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "arrays",
+    "immutability",
+    "methods"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. sorted: 1,2,3 | same array? true\n2. slice: 1,2 | nums: 1,2,3\n3. splice removed: 2 | nums: 1,3\n4. push returned: 3 | nums: 1,3,9\n5. reverse: 9,3,1 | nums: 9,3,1\n6. map: 18,6,2 | concat: 9,3,1,100\n7. toSorted: 1,3,9 | nums: 9,3,1\n8. forEach returns: undefined\n9. const list: still allowed",
+  "hints": [
+    "Track `nums` after every line.",
+    "`sort`/`reverse` return the same array, not a copy.",
+    "`slice` copies, `splice` edits."
+  ],
+  "followUps": [
+    "How would you remove an item from an array without mutating it?",
+    "What is the default `sort` comparison and why is it risky for numbers?",
+    "What are `toSorted`, `toSpliced` and `with` and which Node versions support them?"
+  ]
+}

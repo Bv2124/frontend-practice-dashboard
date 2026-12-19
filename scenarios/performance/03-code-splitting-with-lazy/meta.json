@@ -1,0 +1,22 @@
+{
+  "id": "performance-03-code-splitting-with-lazy",
+  "category": "performance",
+  "title": "Code splitting with lazy",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["code-splitting", "lazy", "Suspense", "bundle"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Replace the static `import Reports from \"./Reports\"` with `const Reports = lazy(() => import(\"./Reports\"))`, declared at MODULE level (not inside the component).",
+    "A lazy component must render inside `<Suspense fallback={...}>`. Put one Suspense around the area that switches between tabs.",
+    "`lazy` expects a module with a DEFAULT export. For a named export, adapt it: `import(\"./Settings\").then(m => ({ default: m.Settings }))`.",
+    "To make tabs feel instant, call the same `import()` early (on hover or focus of the tab button). The browser caches the module."
+  ],
+  "followUps": [
+    "Where do you split in a real app: routes, modals, heavy widgets, or everything?",
+    "What happens if the chunk fails to download, and how do you show an error with retry?",
+    "How do you see what ended up in each chunk (bundle analyser)?",
+    "What is the difference between React.lazy and Next.js `dynamic()`?"
+  ]
+}

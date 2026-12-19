@@ -1,0 +1,19 @@
+{
+  "react-machine-coding": { "order": 1, "title": "React machine coding", "description": "Build small apps end to end in the editor: counters, todos, tables, modals, carousels, kanban." },
+  "custom-hooks": { "order": 2, "title": "Custom hooks", "description": "useToggle, useDebounce, useFetch and friends, each with a demo component." },
+  "react-concepts": { "order": 3, "title": "React concepts", "description": "Re-renders, memoisation, stale closures, effects, context, error boundaries, React 19." },
+  "nextjs": { "order": 4, "title": "Next.js", "description": "Route handlers, status codes, caching, server and client components, rendering strategies." },
+  "js-output-questions": { "order": 5, "title": "JS output questions", "description": "Predict the output: hoisting, closures, this, the event loop, coercion." },
+  "js-implementations": { "order": 6, "title": "JS implementations", "description": "Write debounce, curry, polyfills, promise pool, LRU cache, decorators from scratch." },
+  "dsa-for-frontend": { "order": 7, "title": "DSA for frontend", "description": "Strings, arrays, hash maps, binary search, linked lists, matrices." },
+  "css-html": { "order": 8, "title": "CSS & HTML", "description": "Layouts, animations, responsive design, specificity, semantic and accessible HTML." },
+  "typescript": { "order": 9, "title": "TypeScript", "description": "Generics, utility types, narrowing, discriminated unions, typing React." },
+  "performance": { "order": 10, "title": "Performance", "description": "Virtualisation, memoisation, code splitting, Web Workers, Core Web Vitals." },
+  "api-patterns": { "order": 11, "title": "API patterns", "description": "Parallel and sequential calls, cancellation, retries, token refresh, optimistic updates." },
+  "state-management": { "order": 12, "title": "State management", "description": "Context + reducer, Redux Toolkit, Zustand, TanStack Query, forms and URL state." },
+  "testing": { "order": 13, "title": "Testing", "description": "React Testing Library, mocks, fake timers, hooks and pure functions." },
+  "projects-end-to-end": { "order": 14, "title": "Projects end to end", "description": "Mini full-stack projects you can install and run, each with a 60-minute plan." },
+  "behavioural-and-projects": { "order": 15, "title": "Behavioural & projects", "description": "Tell me about yourself, hardest bug, conflict, deadlines. Write your STAR answers." },
+  "frontend-system-design": { "order": 16, "title": "Frontend system design", "description": "Autocomplete, feeds, dashboards, micro-frontends, security, accessibility." },
+  "git-and-tooling": { "order": 17, "title": "Git & tooling", "description": "Merge vs rebase, conflicts, Vite vs Webpack, ESLint, semver, DevTools." }
+}

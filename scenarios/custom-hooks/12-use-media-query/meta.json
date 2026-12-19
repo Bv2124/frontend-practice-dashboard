@@ -1,0 +1,22 @@
+{
+  "id": "custom-hooks-12-use-media-query",
+  "category": "custom-hooks",
+  "title": "useMediaQuery",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["custom hooks", "useEffect", "matchMedia", "ssr", "responsive"],
+  "type": "react",
+  "entry": "useMediaQuery.js",
+  "hints": [
+    "`window.matchMedia(query)` returns a `MediaQueryList` with a boolean `matches` and a `change` event. Read `matches` for the initial value and listen to `change` for updates.",
+    "Guard it: on the server (and in old test environments) `window` or `window.matchMedia` does not exist. Return `false` there instead of throwing.",
+    "Use `useState` with a lazy initialiser for the first value, then a `useEffect` that depends on `[query]`: create the list, sync state, `addEventListener('change', handler)`.",
+    "Return a cleanup that calls `removeEventListener` with the SAME handler function."
+  ],
+  "followUps": [
+    "Why can this hook cause a hydration mismatch in Next.js, and how would you avoid it?",
+    "How would `useSyncExternalStore` improve this hook?",
+    "When would you use CSS media queries instead of this hook?",
+    "How would you build `useBreakpoint()` that returns 'sm' | 'md' | 'lg' on top of it?"
+  ]
+}

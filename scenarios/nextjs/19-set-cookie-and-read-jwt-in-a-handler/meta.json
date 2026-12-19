@@ -1,0 +1,33 @@
+{
+  "id": "nextjs-19-set-cookie-and-read-jwt-in-a-handler",
+  "category": "nextjs",
+  "title": "Set cookie and read JWT in a handler",
+  "difficulty": "hard",
+  "timeMinutes": 40,
+  "tags": ["JWT", "cookies", "auth", "route-handlers", "security"],
+  "type": "api",
+  "entry": "auth/login/route.ts",
+  "requests": [
+    { "label": "login (sets cookie)", "method": "POST", "path": "/api/auth/login", "headers": { "x-test-now": "1700000000000" }, "body": { "username": "bob", "password": "hunter2" }, "file": "auth/login/route.ts" },
+    { "label": "login wrong password", "method": "POST", "path": "/api/auth/login", "headers": { "x-test-now": "1700000000000" }, "body": { "username": "bob", "password": "nope" }, "file": "auth/login/route.ts" },
+    { "label": "login missing fields", "method": "POST", "path": "/api/auth/login", "body": { "username": "bob" }, "file": "auth/login/route.ts" },
+    { "label": "me with valid cookie", "method": "GET", "path": "/api/auth/me", "headers": { "cookie": "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6ImJvYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDB9.dmhwHMIs_CdRN3c1HRS8JQNkw1R9USICEh2eMbhqmM8", "x-test-now": "1700000100000" }, "file": "auth/me/route.ts" },
+    { "label": "me without cookie", "method": "GET", "path": "/api/auth/me", "headers": { "x-test-now": "1700000100000" }, "file": "auth/me/route.ts" },
+    { "label": "me with tampered payload (role changed to admin)", "method": "GET", "path": "/api/auth/me", "headers": { "cookie": "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6ImJvYiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwfQ.dmhwHMIs_CdRN3c1HRS8JQNkw1R9USICEh2eMbhqmM8", "x-test-now": "1700000100000" }, "file": "auth/me/route.ts" },
+    { "label": "me with garbage token", "method": "GET", "path": "/api/auth/me", "headers": { "cookie": "token=not.a.jwt", "x-test-now": "1700000100000" }, "file": "auth/me/route.ts" },
+    { "label": "me with expired token", "method": "GET", "path": "/api/auth/me", "headers": { "cookie": "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6ImJvYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDB9.dmhwHMIs_CdRN3c1HRS8JQNkw1R9USICEh2eMbhqmM8", "x-test-now": "1700001000000" }, "file": "auth/me/route.ts" },
+    { "label": "logout (clears cookie)", "method": "POST", "path": "/api/auth/logout", "file": "auth/logout/route.ts" }
+  ],
+  "hints": [
+    "A JWT is `base64url(header) + \".\" + base64url(payload) + \".\" + signature`. In Node: `Buffer.from(text).toString(\"base64url\")`.",
+    "The signature is `createHmac(\"sha256\", SECRET).update(header + \".\" + payload).digest(\"base64url\")` from `node:crypto`.",
+    "To verify: split on dots, recompute the signature of the first two parts, compare in constant time (`timingSafeEqual`, after checking equal length), then check `exp`.",
+    "Cookie header: `token=<jwt>; Path=/; HttpOnly; SameSite=Lax; Max-Age=900`. Read it with `req.cookies.get(\"token\")?.value`."
+  ],
+  "followUps": [
+    "Why HttpOnly cookie instead of localStorage for the token?",
+    "A JWT cannot be revoked before it expires. How do you handle logout and stolen tokens (short TTL, refresh tokens, denylist)?",
+    "What is the difference between signing (JWS) and encrypting (JWE)? Who can read the payload?",
+    "Why must the server ignore the algorithm named in the header, and what was the alg none attack?"
+  ]
+}

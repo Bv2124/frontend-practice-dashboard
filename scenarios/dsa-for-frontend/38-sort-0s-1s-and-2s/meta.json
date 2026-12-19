@@ -1,0 +1,22 @@
+{
+  "id": "dsa-for-frontend-38-sort-0s-1s-and-2s",
+  "category": "dsa-for-frontend",
+  "title": "Sort 0s, 1s and 2s",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["arrays", "two-pointers", "in-place", "sorting"],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "Easy answer: `arr.sort((a, b) => a - b)`. It works, but it is O(n log n). The interviewer wants one pass and no extra array.",
+    "Counting sort also works: count the 0s, 1s and 2s, then overwrite the array. It needs two passes.",
+    "One pass: keep three pointers. `low` = where the next 0 goes, `high` = where the next 2 goes, `mid` = the element you are looking at. Everything left of `low` is 0, between `low` and `mid` is 1, right of `high` is 2.",
+    "If `arr[mid]` is 0, swap it with `arr[low]` and move both `low` and `mid` forward. If it is 1, just move `mid`. If it is 2, swap with `arr[high]` and move only `high` back (the swapped in value is still unchecked)."
+  ],
+  "followUps": [
+    "Why do we NOT move `mid` after swapping with `high`?",
+    "How would you extend it to partition around any pivot value (three way partitioning in quicksort)?",
+    "Compare counting sort, the built in sort, and the one pass solution.",
+    "Would it still work if the values were letters 'R', 'G', 'B'?"
+  ]
+}

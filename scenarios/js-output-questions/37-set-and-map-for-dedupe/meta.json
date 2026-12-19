@@ -1,0 +1,26 @@
+{
+  "id": "js-output-questions-37-set-and-map-for-dedupe",
+  "category": "js-output-questions",
+  "title": "Set and Map for dedupe",
+  "difficulty": "easy",
+  "timeMinutes": 5,
+  "tags": [
+    "set",
+    "map",
+    "arrays",
+    "deduplication"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "expectedOutput": "1. [ 1, 2, '2', NaN, 0, 3 ]\n2. 2\n3. -1 true\n4. [ 'C', 'B' ]\n5. [ 'A', 'B' ]\n6. helo\n7. 3 [ 1, 2, 3 ]\n8. 3 a b c",
+  "hints": [
+    "`Set` uses the SameValueZero comparison: it treats `NaN` as equal to `NaN` and `0` as equal to `-0`.",
+    "Objects are compared by reference, so two equal-looking objects are two items.",
+    "To dedupe objects by a key, store them in a `Map` keyed by that property."
+  ],
+  "followUps": [
+    "How do you dedupe objects by a nested value?",
+    "What is the time complexity of `[...new Set(arr)]` compared with `filter` + `indexOf`?",
+    "Does a `Map` keep insertion order when a key is updated?"
+  ]
+}

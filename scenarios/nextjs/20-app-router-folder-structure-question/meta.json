@@ -1,0 +1,20 @@
+{
+  "id": "nextjs-20-app-router-folder-structure-question",
+  "category": "nextjs",
+  "title": "App Router folder structure question",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["app-router", "routing", "layouts", "file-conventions"],
+  "type": "readonly",
+  "hints": [
+    "Folders define URL segments. A folder is only a public route when it contains a `page` file (or a `route` file).",
+    "Parentheses `(name)` group files without changing the URL. An underscore prefix `_name` makes a private folder.",
+    "Square brackets are dynamic segments: `[id]`, `[...slug]`, `[[...slug]]`."
+  ],
+  "followUps": [
+    "What is the difference between `layout.tsx` and `template.tsx`?",
+    "What are parallel routes (`@slot`) and intercepting routes (`(.)photo`) used for?",
+    "Where would you put shared components and utilities?",
+    "Can a `page.tsx` and a `route.ts` live in the same folder?"
+  ]
+}

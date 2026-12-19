@@ -1,0 +1,20 @@
+{
+  "id": "git-and-tooling-05-eslint-and-prettier",
+  "category": "git-and-tooling",
+  "title": "ESLint and Prettier",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["eslint", "prettier", "linting", "code-quality"],
+  "type": "readonly",
+  "hints": [
+    "One tool finds likely bugs and enforces rules; the other only decides how code looks.",
+    "If both try to control formatting they fight. Turn off ESLint's formatting rules with eslint-config-prettier.",
+    "Automate it: editor on save, a pre-commit hook for staged files, and CI as the final gate."
+  ],
+  "followUps": [
+    "What is the difference between a linter, a formatter and a type checker?",
+    "How do you set up lint-staged and a pre-commit hook, and what does it cost you?",
+    "How would you introduce a new strict lint rule to a large existing codebase?",
+    "What is ESLint flat config and how does it differ from .eslintrc?"
+  ]
+}

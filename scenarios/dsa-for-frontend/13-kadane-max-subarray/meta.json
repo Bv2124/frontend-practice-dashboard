@@ -1,0 +1,25 @@
+{
+  "id": "dsa-for-frontend-13-kadane-max-subarray",
+  "category": "dsa-for-frontend",
+  "title": "Kadane max subarray",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": [
+    "arrays",
+    "dynamic-programming",
+    "kadane"
+  ],
+  "type": "node",
+  "entry": "index.js",
+  "hints": [
+    "A subarray is a continuous slice. Brute force tries every start and end: O(n squared) with a running sum.",
+    "At each position ask: is it better to extend the previous subarray, or to start fresh here?",
+    "`current = Math.max(n, current + n)` and `best = Math.max(best, current)`. Start `best` with the first element, not 0, so all-negative arrays work."
+  ],
+  "followUps": [
+    "How would you also return the start and end indexes of the best subarray?",
+    "How would you handle an array where all numbers are negative if an empty subarray is NOT allowed?",
+    "How does the circular version (maximum circular subarray) change the idea?",
+    "What is the 2D version of this problem?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-concepts-18-portals",
+  "category": "react-concepts",
+  "title": "Portals",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["portals", "modal", "events"],
+  "type": "react",
+  "entry": "Modal.js",
+  "hints": [
+    "`createPortal(children, document.body)` from `react-dom` renders `children` into another DOM node.",
+    "Even though the DOM node lives in `document.body`, the component is still a child in the React tree: context and events still work as if it were nested.",
+    "Close on Escape with a `keydown` listener added in `useEffect`. Remove it in the cleanup function.",
+    "Clicking the overlay should close, but clicking inside the dialog should not. Compare `event.target` and `event.currentTarget`."
+  ],
+  "followUps": [
+    "Why does a portal event still bubble to the React parent, and when is that useful or surprising?",
+    "How would you make the modal accessible (focus trap, aria-modal, restore focus)?",
+    "How would you lock body scroll while the modal is open?",
+    "What breaks with portals during server rendering?"
+  ]
+}

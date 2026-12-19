@@ -1,0 +1,20 @@
+{
+  "id": "frontend-system-design-06-design-a-notification-system",
+  "category": "frontend-system-design",
+  "title": "Design a notification system",
+  "difficulty": "medium",
+  "timeMinutes": 45,
+  "tags": ["system-design", "notifications", "realtime", "web-push", "accessibility"],
+  "type": "readonly",
+  "hints": [
+    "There are two different things: in-app toasts and the persistent notification centre (inbox). Design both, and say how they relate.",
+    "Think about delivery channels: realtime connection when the tab is open, Web Push when it is closed, email as a last resort.",
+    "Unread counts, read state across devices and de-duplication are where this design gets interesting."
+  ],
+  "followUps": [
+    "How would you let users control which notifications they get, per channel?",
+    "How would you group 50 'liked your post' events into one notification?",
+    "How would you keep the unread badge in sync across tabs and devices?",
+    "How would you ask for push permission without annoying users?"
+  ]
+}

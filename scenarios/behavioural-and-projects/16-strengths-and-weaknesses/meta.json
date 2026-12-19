@@ -1,0 +1,21 @@
+{
+  "id": "behavioural-and-projects-16-strengths-and-weaknesses",
+  "category": "behavioural-and-projects",
+  "title": "Strengths and weaknesses",
+  "difficulty": "medium",
+  "timeMinutes": 8,
+  "tags": ["self-awareness", "communication", "star"],
+  "type": "readonly",
+  "star": true,
+  "hints": [
+    "Pick two strengths that the job actually needs, and back each with a short proof.",
+    "Choose a real weakness that is not a core requirement of the job, and show the system you use to manage it.",
+    "Avoid fake weaknesses such as 'I work too hard' or 'I am a perfectionist'."
+  ],
+  "followUps": [
+    "What would your last manager say is your biggest area to improve?",
+    "How do you know that is a weakness, and who told you?",
+    "What are you doing about it right now, and has it improved?",
+    "Which of your strengths can turn into a weakness?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "testing-06-unit-test-a-pure-function",
+  "category": "testing",
+  "title": "Unit test a pure function",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["vitest", "unit-testing", "pure-functions", "edge-cases"],
+  "type": "test",
+  "entry": "utils.test.js",
+  "hints": [
+    "Pure functions need no rendering: import them and call `expect(slugify(\"Hello World\")).toBe(\"hello-world\")`.",
+    "Use `it.each([[input, expected], ...])(\"name %j\", (input, expected) => { ... })` for tables of cases.",
+    "To assert an error, pass a function: `expect(() => formatDuration(-1)).toThrow(RangeError)`. Calling it directly throws before `expect` runs.",
+    "Edge cases: empty input, boundaries (59, 60, 3599, 3600 seconds), fractions, invalid arguments, and checking `chunk` does not mutate its input."
+  ],
+  "followUps": [
+    "What makes a function pure, and why is it easy to test?",
+    "When do you use toBe and when toEqual?",
+    "How would you decide which edge cases to cover?",
+    "What is the difference between a unit test and an integration test?"
+  ]
+}

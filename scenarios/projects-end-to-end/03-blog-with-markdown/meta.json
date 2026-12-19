@@ -1,0 +1,21 @@
+{
+  "id": "projects-end-to-end-03-blog-with-markdown",
+  "category": "projects-end-to-end",
+  "title": "Blog with dynamic routes and markdown",
+  "difficulty": "medium",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "dynamic-routes", "markdown", "server-components", "fullstack"],
+  "type": "project",
+  "projectDir": "03-blog-with-markdown",
+  "hints": [
+    "Store each post as a markdown file with front matter (title, date, tags). The file name is the URL slug.",
+    "Make a dynamic route with a [slug] folder. Remember that params is a Promise, and call notFound() when the post does not exist.",
+    "Render markdown into React elements instead of an HTML string, and never build a file path from a URL value without checking it (path traversal)."
+  ],
+  "followUps": [
+    "How would you pre-render every post at build time, and what does generateStaticParams do?",
+    "How would you replace the hand-written markdown code with a library, and how would you sanitise the output?",
+    "How would you add search, pagination or an RSS feed?",
+    "How would you move the posts from files to a database or a CMS?"
+  ]
+}

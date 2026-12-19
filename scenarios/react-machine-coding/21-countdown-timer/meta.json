@@ -1,0 +1,22 @@
+{
+  "id": "react-machine-coding-21-countdown-timer",
+  "category": "react-machine-coding",
+  "title": "Countdown timer",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["useEffect", "timers", "cleanup", "useRef"],
+  "type": "react",
+  "entry": "App.js",
+  "hints": [
+    "Model the timer with a `status` (`\"idle\" | \"running\" | \"paused\" | \"finished\"`) and `remaining` in milliseconds. A status string beats three booleans that can contradict each other.",
+    "On Start, remember the absolute end time in a ref: `endAt.current = Date.now() + remaining`. Each tick computes `endAt.current - Date.now()`, so the countdown stays accurate even if ticks are late.",
+    "Run the interval inside `useEffect(..., [status])` only while `status === \"running\"`, and return `() => clearInterval(id)`. When `left <= 0`, set `remaining` to 0 and `status` to `\"finished\"`.",
+    "Display `Math.ceil(remaining / 1000)` seconds (so `0.4s` left still shows `00:01`) split into minutes and seconds with `padStart`."
+  ],
+  "followUps": [
+    "Why store the end timestamp instead of subtracting 1 each second?",
+    "How would you play a sound or fire a callback exactly once when the timer finishes?",
+    "How would you turn this into a reusable `useCountdown(seconds)` hook?",
+    "What changes if the countdown must survive a page refresh?"
+  ]
+}

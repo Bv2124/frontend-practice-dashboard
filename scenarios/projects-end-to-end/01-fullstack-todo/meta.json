@@ -1,0 +1,20 @@
+{
+  "id": "projects-end-to-end-01-fullstack-todo",
+  "category": "projects-end-to-end",
+  "title": "Full-stack Todo (Next.js + route handlers + JSON file)",
+  "difficulty": "medium",
+  "timeMinutes": 60,
+  "tags": ["nextjs", "route-handlers", "crud", "fullstack"],
+  "type": "project",
+  "projectDir": "01-fullstack-todo",
+  "hints": [
+    "Build the API first and test it, then the UI.",
+    "Handle three UI states from the start: loading, error and empty.",
+    "Use status codes on purpose: 201 for create, 204 for delete, 404 and 400 for problems."
+  ],
+  "followUps": [
+    "How would you replace the JSON file with a real database?",
+    "How would you add optimistic updates?",
+    "How would you add authentication?"
+  ]
+}
