@@ -5,3 +5,6 @@ node_modules
 next-env.d.ts
 projects/*/node_modules
 projects/*/.next
+test-results
+playwright-report
+.e2e-copy

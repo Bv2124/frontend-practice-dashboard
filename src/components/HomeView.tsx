@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { computeStreak, useStore } from '@/lib/store';
 import { useIndex } from './IndexContext';
 import { Card, ProgressBar, fmtTime } from './ui';
@@ -13,7 +14,9 @@ export default function HomeView() {
   const streak = computeStreak(store.days);
   const totalSeconds = Object.values(store.timeSpent).reduce((a, b) => a + b, 0);
   const nextUp = index.scenarios.find((s) => !store.status[s.id]);
-  const rand = randomId();
+  // picked after mount: Math.random() during render made the server and client HTML differ (hydration mismatch)
+  const [rand, setRand] = useState<string>();
+  useEffect(() => setRand(randomId()), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-8">

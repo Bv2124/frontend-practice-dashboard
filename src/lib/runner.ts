@@ -16,7 +16,8 @@ import path from 'node:path';
 import type { FileMap, RunResult, ScenarioMeta, TestCaseResult } from './types';
 
 type Env = Record<string, string | undefined>;
-const ROOT = process.cwd();
+// native realpath: a shell that starts in "d:\..." (lower-case drive) makes Vite load the same module under two ids, and jest-dom then extends a different `expect`
+const ROOT = fs.realpathSync.native(process.cwd());
 const RUNS_DIR = path.join(ROOT, '.runs');
 // The brief asks for 5 seconds. `npm run verify` raises it through this variable because it runs many things at once.
 const nodeTimeout = () => Number(process.env.FPD_NODE_TIMEOUT_MS) || 5_000;

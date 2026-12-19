@@ -155,7 +155,13 @@ export const actions = {
     try {
       const parsed = JSON.parse(text);
       const data = (parsed?.data ?? parsed) as Partial<Store>;
-      if (!data || typeof data !== 'object' || data.v !== 1) return { ok: false, message: 'This does not look like a progress export.' };
+      const plain = (x: unknown) => x === undefined || (!!x && typeof x === 'object' && !Array.isArray(x));
+      const shapeOk =
+        !!data && typeof data === 'object' && data.v === 1 &&
+        [data.status, data.rating, data.notes, data.star, data.timeSpent, data.code].every(plain) &&
+        (data.days === undefined || Array.isArray(data.days)) &&
+        (data.mock === undefined || (Array.isArray(data.mock) && data.mock.every((m) => m && typeof m.at === 'string' && Array.isArray(m.items))));
+      if (!shapeOk) return { ok: false, message: 'This does not look like a progress export.' };
       const s = getSnapshot();
       commit({
         ...s,
