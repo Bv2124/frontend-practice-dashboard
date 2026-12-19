@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-23-write-the-tests-test-a-react-native-component",
+  "category": "react-native-expo",
+  "title": "Write the tests: test a React Native component",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["react-testing-library", "vitest", "testID", "user-event"],
+  "type": "test",
+  "entry": "CartRow.test.jsx",
+  "hints": [
+    "Render with props: `render(<CartRow item={ITEM} quantity={2} onIncrement={onIncrement} onDecrement={onDecrement} onRemove={onRemove} />)`. Create the callbacks with `vi.fn()` so you can ask what they were called with.",
+    "`testID` is a stable handle: `screen.getByTestId(\"line-total\")`. For buttons prefer `screen.getByRole(\"button\", { name: \"Increase Mug\" })`: the name comes from `accessibilityLabel`.",
+    "Press with `const user = userEvent.setup(); await user.click(button);` (in RN Testing Library this is `userEvent.press(button)`). Then `expect(onIncrement).toHaveBeenCalledWith(\"p1\")`.",
+    "A disabled button has `aria-disabled=\"true\"` (RN: `accessibilityState.disabled`). Pressing it must NOT call the handler: use `fireEvent.click(button)` (it skips the pointer-events check) and assert `not.toHaveBeenCalled()`. Assert text, not snapshots."
+  ],
+  "followUps": [
+    "Why prefer getByRole / getByLabelText over getByTestId, and when is testID the right tool?",
+    "What does @testing-library/react-native give you that a web setup does not (userEvent.press, jest-expo preset)?",
+    "Why avoid snapshot tests for UI components?",
+    "How would you test a component that uses a native module such as expo-camera?"
+  ]
+}

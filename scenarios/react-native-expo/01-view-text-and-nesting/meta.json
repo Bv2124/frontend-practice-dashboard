@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-01-view-text-and-nesting",
+  "category": "react-native-expo",
+  "title": "View, Text and nesting",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["react-native", "expo", "View", "Text", "styles"],
+  "type": "test",
+  "entry": "ProfileCard.jsx",
+  "hints": [
+    "In React Native there is no `div`, `p` or `span`. `View` is the box (like `div`) and `Text` is the only thing that can hold words (like `p`/`span`). A raw string directly inside a `View` is a bug on a phone.",
+    "Wrap the name in `<Text style={styles.name}>{name}</Text>` and give the role its own `<Text style={styles.role}>`. Styles are objects from `StyleSheet.create`, not CSS classes.",
+    "`numberOfLines={2}` on a `Text` cuts long text after two lines with an ellipsis (the web `-webkit-line-clamp` trick, built in).",
+    "Nested `Text`: `<Text style={styles.meta}>Member since <Text style={styles.bold}>{joined}</Text></Text>`. The inner Text keeps the outer style (colour, size) and only overrides what you set."
+  ],
+  "followUps": [
+    "Why can a raw string not live directly inside a View, and what error do you see on a real device?",
+    "Which text styles are inherited by a nested Text and which are not (hint: View does not pass them down)?",
+    "How do you stop very long text from pushing the layout around (numberOfLines, ellipsizeMode, flexShrink)?",
+    "What is the web equivalent of View and Text, and what does Expo add on top of React Native?"
+  ]
+}

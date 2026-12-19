@@ -1,0 +1,21 @@
+{
+  "id": "typescript-syntax-02-function-parameter-and-return-types",
+  "category": "typescript-syntax",
+  "title": "Function parameter and return types",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["functions", "annotations", "optional-props", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "Parameters are annotated like variables, inside the parentheses; the return type goes after the closing parenthesis: `function add(a: number, b: number): number`.",
+    "An optional parameter gets a `?` after its name (`last?: string`). Inside the function its type is `string | undefined`, so check it before using it.",
+    "A default value makes a parameter optional for callers: `greeting = \"Hello\"`. TypeScript infers `string` from the default, so no `?` is needed.",
+    "A function that returns nothing has the return type `void`: `function log(message: string): void`. Remove the stray `return`. For arrows: `const double = (n: number): number => n * 2;`."
+  ],
+  "followUps": [
+    "Why annotate return types on exported functions even though TypeScript can infer them?",
+    "What is the difference between `void` and `undefined` as a return type?",
+    "What is the difference between an optional parameter (`x?: string`) and a default parameter (`x = \"a\"`)?"
+  ]
+}

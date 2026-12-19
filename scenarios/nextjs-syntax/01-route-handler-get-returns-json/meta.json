@@ -1,0 +1,25 @@
+{
+  "id": "nextjs-syntax-01-route-handler-get-returns-json",
+  "category": "nextjs-syntax",
+  "title": "Route handler: GET returns JSON",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["route-handlers", "status-codes", "headers"],
+  "type": "api",
+  "entry": "fruits/route.ts",
+  "requests": [
+    { "label": "list fruits", "method": "GET", "path": "/api/fruits", "file": "fruits/route.ts" },
+    { "label": "POST is not exported", "method": "POST", "path": "/api/fruits", "body": { "name": "kiwi" }, "file": "fruits/route.ts" }
+  ],
+  "hints": [
+    "A route handler is a function named after the HTTP verb, exported from `route.ts`: `export async function GET() { ... }`.",
+    "`Response.json(data)` turns an object into a JSON body and sets `content-type: application/json` for you.",
+    "The second argument is an options object: `Response.json(data, { status: 200, headers: { \"X-Total-Count\": \"3\" } })`.",
+    "Header values are strings, so convert the number: `String(fruits.length)`."
+  ],
+  "followUps": [
+    "What happens if a client sends POST to a route that only exports GET?",
+    "When would you return a status other than 200 from a GET handler?",
+    "What is the difference between `Response.json()` and `NextResponse.json()`?"
+  ]
+}

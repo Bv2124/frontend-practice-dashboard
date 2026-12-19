@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-03-object-types-interface-type-optional-readonly",
+  "category": "typescript-syntax",
+  "title": "Object types: interface, type, optional, readonly",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["interface", "type-alias", "optional-props", "readonly"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "An object type lists `name: Type` members: `type Address = { city: string; country: string };`. An `interface` looks the same but has no `=` and no trailing `;` after the braces.",
+    "`email?: string` makes a property optional; `readonly createdAt: string` can be set when the object is created but never reassigned.",
+    "A nested object is just another type used as a property type: `address: Address`.",
+    "`interface Admin extends User { level: number }` copies every `User` member and adds `level`. Keep the member list exact: the checks compare `keyof User` with the expected keys."
+  ],
+  "followUps": [
+    "What are the practical differences between `interface` and `type`?",
+    "Does `readonly` exist at runtime or only at compile time?",
+    "What is the difference between `email?: string` and `email: string | undefined`?",
+    "How does an `interface` extend another, and how would you do the same with `type`?"
+  ]
+}

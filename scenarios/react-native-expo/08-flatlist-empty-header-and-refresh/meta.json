@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-08-flatlist-empty-header-and-refresh",
+  "category": "react-native-expo",
+  "title": "FlatList: empty state, header and pull to refresh",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["FlatList", "async", "state"],
+  "type": "test",
+  "entry": "NotesFeed.jsx",
+  "hints": [
+    "`ListHeaderComponent` and `ListEmptyComponent` are props of the FlatList. Pass an element (`<Text>...</Text>`) or a component. The header always renders; the empty component renders only when `data` is empty.",
+    "`refreshing` (boolean) and `onRefresh` (function) are the two props that turn on pull to refresh. You own the boolean: set it to `true` before you load, back to `false` when you are done.",
+    "`async function handleRefresh() { setRefreshing(true); try { setNotes(await loadNotes()); } finally { setRefreshing(false); } }`. `finally` makes sure the spinner stops even if the load throws.",
+    "Guard against double loads: `if (refreshing) return;` at the top. Show `<ActivityIndicator testID=\"refreshing-indicator\" />` only while `refreshing` is true and call the same `handleRefresh` from the Reload button."
+  ],
+  "followUps": [
+    "Who sets `refreshing` back to false: React Native or you? What happens if you forget?",
+    "Why does the empty state not show while the first load is still running (what would you add)?",
+    "How would pagination (`onEndReached`) interact with pull to refresh?",
+    "Which library would you use to load, cache and refresh the data in a real Expo app?"
+  ]
+}

@@ -21,7 +21,7 @@ export function allMeta(): Meta[] {
 
 // Stable scenario ids, one per kind of scenario.
 export const ID = {
-  first: 'react-machine-coding-01-counter-with-step-and-reset',
+  first: 'react-syntax-01-jsx-basics-expressions-classname-fragments',
   react: 'react-machine-coding-01-counter-with-step-and-reset',
   outputQuestion: 'js-output-questions-01-var-in-loop-with-settimeout',
   nodeBlank: 'js-implementations-01-debounce-leading-trailing-cancel',

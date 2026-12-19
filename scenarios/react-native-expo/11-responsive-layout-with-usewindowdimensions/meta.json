@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-11-responsive-layout-with-usewindowdimensions",
+  "category": "react-native-expo",
+  "title": "Responsive layout with useWindowDimensions",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["useWindowDimensions", "layout", "flexbox", "testing"],
+  "type": "test",
+  "entry": "ProductGrid.jsx",
+  "hints": [
+    "`const { width } = useWindowDimensions();` is a hook: call it at the top of the component. It re-renders the component whenever the window size changes (rotation, split screen, resizing on web).",
+    "Derive, do not store: `const columns = width >= BREAKPOINT ? 2 : 1;`. No `useState`, no `useEffect`, because `width` already causes the re-render.",
+    "Cards: `style={[styles.card, { width: columns === 1 ? \"100%\" : \"50%\" }]}` inside a `View` with `flexDirection: \"row\"` and `flexWrap: \"wrap\"`.",
+    "`Dimensions.get(\"window\")` read once (at module level or in a plain variable) is a snapshot: it never updates. That is the bug in the starter. Use the hook (or `Dimensions.addEventListener(\"change\", ...)` in a class or effect)."
+  ],
+  "followUps": [
+    "What is the difference between `Dimensions.get(\"window\")` and `useWindowDimensions()`?",
+    "What is the difference between `window` and `screen` dimensions on Android?",
+    "FlatList has `numColumns`: what happens if you change it at runtime without a `key`?",
+    "Why is `flex` / percentage based layout often better than reading the width?"
+  ]
+}

@@ -1,4 +1,312 @@
 {
+ "react-syntax": [
+  {
+   "n": "01",
+   "title": "JSX basics: expressions, className, fragments",
+   "type": "test"
+  },
+  {
+   "n": "02",
+   "title": "Props and children",
+   "type": "test"
+  },
+  {
+   "n": "03",
+   "title": "Render a list with map and key",
+   "type": "test"
+  },
+  {
+   "n": "04",
+   "title": "Conditional rendering",
+   "type": "test"
+  },
+  {
+   "n": "05",
+   "title": "useState: a like button",
+   "type": "test"
+  },
+  {
+   "n": "06",
+   "title": "Events and a controlled input",
+   "type": "test"
+  },
+  {
+   "n": "07",
+   "title": "useEffect with cleanup",
+   "type": "test"
+  },
+  {
+   "n": "08",
+   "title": "useRef: focus an input",
+   "type": "test"
+  },
+  {
+   "n": "09",
+   "title": "Lifting state up",
+   "type": "test"
+  },
+  {
+   "n": "10",
+   "title": "useContext: share a value without props",
+   "type": "test"
+  }
+ ],
+ "typescript-syntax": [
+  {
+   "n": "01",
+   "title": "Type annotations and inference",
+   "type": "node-ts"
+  },
+  {
+   "n": "02",
+   "title": "Function parameter and return types",
+   "type": "node-ts"
+  },
+  {
+   "n": "03",
+   "title": "Object types: interface, type, optional, readonly",
+   "type": "node-ts"
+  },
+  {
+   "n": "04",
+   "title": "Arrays and tuples",
+   "type": "node-ts"
+  },
+  {
+   "n": "05",
+   "title": "Union and literal types",
+   "type": "node-ts"
+  },
+  {
+   "n": "06",
+   "title": "Narrowing with typeof, in and equality",
+   "type": "node-ts"
+  },
+  {
+   "n": "07",
+   "title": "Generics: your first generic",
+   "type": "node-ts"
+  },
+  {
+   "n": "08",
+   "title": "Utility types: Partial, Pick, Omit, Record",
+   "type": "node-ts"
+  },
+  {
+   "n": "09",
+   "title": "Classes: access modifiers and implements",
+   "type": "node-ts"
+  },
+  {
+   "n": "10",
+   "title": "Modules: import type, export and enums vs unions",
+   "type": "node-ts"
+  }
+ ],
+ "nextjs-syntax": [
+  {
+   "n": "01",
+   "title": "Route handler: GET returns JSON",
+   "type": "api"
+  },
+  {
+   "n": "02",
+   "title": "Route handler: dynamic segment params",
+   "type": "api"
+  },
+  {
+   "n": "03",
+   "title": "Route handler: query string",
+   "type": "api"
+  },
+  {
+   "n": "04",
+   "title": "Route handler: POST with a JSON body",
+   "type": "api"
+  },
+  {
+   "n": "05",
+   "title": "Route handler: cookies and redirect",
+   "type": "api"
+  },
+  {
+   "n": "06",
+   "title": "A page with params (async server component)",
+   "type": "test"
+  },
+  {
+   "n": "07",
+   "title": "'use client': a client component",
+   "type": "test"
+  },
+  {
+   "n": "08",
+   "title": "notFound, redirect and Link",
+   "type": "test"
+  },
+  {
+   "n": "09",
+   "title": "Metadata: export metadata and generateMetadata",
+   "type": "test"
+  },
+  {
+   "n": "10",
+   "title": "Server Action with FormData",
+   "type": "test"
+  }
+ ],
+ "react-native-expo": [
+  {
+   "n": "01",
+   "title": "View, Text and nesting",
+   "type": "test"
+  },
+  {
+   "n": "02",
+   "title": "StyleSheet and flexbox layout",
+   "type": "test"
+  },
+  {
+   "n": "03",
+   "title": "Image and ScrollView",
+   "type": "test"
+  },
+  {
+   "n": "04",
+   "title": "Pressable and press feedback",
+   "type": "test"
+  },
+  {
+   "n": "05",
+   "title": "TextInput: a controlled input",
+   "type": "test"
+  },
+  {
+   "n": "06",
+   "title": "State with Switch and a counter",
+   "type": "test"
+  },
+  {
+   "n": "07",
+   "title": "FlatList basics (data, renderItem, keyExtractor, separators)",
+   "type": "test"
+  },
+  {
+   "n": "08",
+   "title": "FlatList: empty state, header and pull to refresh",
+   "type": "test"
+  },
+  {
+   "n": "09",
+   "title": "SectionList: grouped contacts",
+   "type": "test"
+  },
+  {
+   "n": "10",
+   "title": "Platform-specific code (Platform.OS, Platform.select)",
+   "type": "test"
+  },
+  {
+   "n": "11",
+   "title": "Responsive layout with useWindowDimensions",
+   "type": "test"
+  },
+  {
+   "n": "12",
+   "title": "Form with validation and keyboard handling",
+   "type": "test"
+  },
+  {
+   "n": "13",
+   "title": "Data fetching: loading, error and empty states",
+   "type": "test"
+  },
+  {
+   "n": "14",
+   "title": "AsyncStorage: persist a note",
+   "type": "test"
+  },
+  {
+   "n": "15",
+   "title": "Context: a light/dark theme with useColorScheme",
+   "type": "test"
+  },
+  {
+   "n": "16",
+   "title": "Custom hook: usePersistedState",
+   "type": "test"
+  },
+  {
+   "n": "17",
+   "title": "A mini stack navigator with params",
+   "type": "test"
+  },
+  {
+   "n": "18",
+   "title": "Auth flow with conditional screens",
+   "type": "test"
+  },
+  {
+   "n": "19",
+   "title": "Animated: fade and slide in",
+   "type": "test"
+  },
+  {
+   "n": "20",
+   "title": "FlatList performance: memoised rows",
+   "type": "test"
+  },
+  {
+   "n": "21",
+   "title": "Device permissions: a state machine",
+   "type": "test"
+  },
+  {
+   "n": "22",
+   "title": "Debounced search with stale-response protection",
+   "type": "test"
+  },
+  {
+   "n": "23",
+   "title": "Write the tests: test a React Native component",
+   "type": "test"
+  },
+  {
+   "n": "24",
+   "title": "Expo vs bare React Native: Expo Go vs development builds",
+   "type": "readonly"
+  },
+  {
+   "n": "25",
+   "title": "Expo Router: file-based routing vs React Navigation",
+   "type": "readonly"
+  },
+  {
+   "n": "26",
+   "title": "App config, env vars and EAS: Build, Submit, Update",
+   "type": "readonly"
+  },
+  {
+   "n": "27",
+   "title": "Native modules, Hermes and the New Architecture",
+   "type": "readonly"
+  },
+  {
+   "n": "28",
+   "title": "Secure storage, auth tokens and deep links",
+   "type": "readonly"
+  },
+  {
+   "n": "29",
+   "title": "Push notifications with Expo Notifications",
+   "type": "readonly"
+  },
+  {
+   "n": "30",
+   "title": "React Native performance and debugging checklist",
+   "type": "readonly"
+  }
+ ],
  "react-machine-coding": [
   {
    "n": "01",

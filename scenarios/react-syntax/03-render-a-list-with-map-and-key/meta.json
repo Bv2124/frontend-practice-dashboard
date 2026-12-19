@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-03-render-a-list-with-map-and-key",
+  "category": "react-syntax",
+  "title": "Render a list with map and key",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["lists", "jsx", "props"],
+  "type": "test",
+  "entry": "TodoList.jsx",
+  "hints": [
+    "Turn an array into elements with `.map`: `todos.map((todo) => <li>...</li>)`. Put the whole expression inside `{ }` between the `<ul>` tags.",
+    "Every element in the list needs a `key` prop on the OUTERMOST element returned from the map callback.",
+    "The key must be stable and unique among siblings: use the item's `id`, NOT the index. Keys are not passed as props, they are for React only.",
+    "`<ul>{todos.map((todo) => (<li key={todo.id}>{todo.text}</li>))}</ul>`"
+  ],
+  "followUps": [
+    "Why is the array index a bad key when the list can be reordered or filtered?",
+    "Where do you put the key when the map returns a fragment or a custom component?",
+    "What does React do with the key internally?"
+  ]
+}

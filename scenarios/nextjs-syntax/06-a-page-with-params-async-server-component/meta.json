@@ -1,0 +1,21 @@
+{
+  "id": "nextjs-syntax-06-a-page-with-params-async-server-component",
+  "category": "nextjs-syntax",
+  "title": "A page with params (async server component)",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["server-components", "params", "pages"],
+  "type": "test",
+  "entry": "page.jsx",
+  "hints": [
+    "A page is a component that is the `default` export of `page.tsx`. A server component may be `async`: `export default async function Page(props) { ... }`.",
+    "Next.js passes `{ params }` as the first argument, and `params` is a Promise.",
+    "Unwrap it first: `const { slug } = await params;`, then use `slug` in the JSX.",
+    "Render `<h1>Post: {slug}</h1>` and a paragraph that shows the path `/blog/{slug}`."
+  ],
+  "followUps": [
+    "Why is `params` a Promise in recent Next.js versions?",
+    "How does a client component read the same params?",
+    "What does `generateStaticParams` do for a dynamic page?"
+  ]
+}

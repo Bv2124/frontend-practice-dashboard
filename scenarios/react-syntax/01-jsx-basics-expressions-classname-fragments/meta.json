@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-01-jsx-basics-expressions-classname-fragments",
+  "category": "react-syntax",
+  "title": "JSX basics: expressions, className, fragments",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["jsx", "syntax"],
+  "type": "test",
+  "entry": "Profile.jsx",
+  "hints": [
+    "JSX is not HTML. Anything inside `{ }` is plain JavaScript, so `{user.name}` prints the value.",
+    "Two JSX words are renamed: `class` becomes `className`. Tags with no children (like `<img />`) must close themselves.",
+    "A component can only return ONE root. Wrap siblings in a fragment: `<> ... </>` (no extra div in the page).",
+    "`<header className=\"profile-card\"><img src={user.avatar} alt={user.name} /><h2>{user.name}</h2></header>` then `<p className=\"skills\">Skills: {user.skills.length}</p>`, both inside `<> </>`."
+  ],
+  "followUps": [
+    "Why does JSX use className and htmlFor instead of class and for?",
+    "What is the difference between <></> and <React.Fragment key=...>? When do you need the long form?",
+    "What can go inside { } in JSX, and what can not (for example an if statement)?"
+  ]
+}

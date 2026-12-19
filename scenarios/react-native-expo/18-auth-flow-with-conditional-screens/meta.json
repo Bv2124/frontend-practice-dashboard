@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-18-auth-flow-with-conditional-screens",
+  "category": "react-native-expo",
+  "title": "Auth flow with conditional screens",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["auth", "navigation", "useState", "async-await", "TextInput"],
+  "type": "test",
+  "entry": "AuthApp.jsx",
+  "hints": [
+    "The whole flow hangs on ONE piece of state: `session` (`null` when signed out, `{ token, email }` when signed in). Render different trees from it: `session === null ? <LoginScreen /> : <TabsLayout />`. Signed-out users must not even have Home or Profile in the tree.",
+    "Sign in is async: `const s = await signIn(email, password); setSession(s);` inside `try/catch`. On failure `setError(\"Invalid credentials\")`. Use `finally { setSubmitting(false) }`.",
+    "The tab layout is a second small piece of state: `const [tab, setTab] = useState(\"Home\")` and the active screen is `tab === \"Home\" ? <Home/> : <Profile/>`. Tab bar buttons use `accessibilityRole=\"tab\"`.",
+    "Sign out: `setSession(null)` and `setTab(\"Home\")`. Because the Login tree replaces the tabs tree, nothing from the signed-in area is left on screen."
+  ],
+  "followUps": [
+    "Where would you keep the token so it survives restarts, and why not AsyncStorage? (expo-secure-store)",
+    "How does Expo Router implement this? (a root `_layout.tsx` that redirects, or protected route groups / `Stack.Protected`)",
+    "How does React Navigation do it? (conditionally define the screens in the navigator based on the auth state)",
+    "How would you restore the session on app start without flashing the login screen? (a loading state, splash screen)"
+  ]
+}

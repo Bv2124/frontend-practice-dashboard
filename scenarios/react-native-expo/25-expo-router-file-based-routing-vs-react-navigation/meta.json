@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-25-expo-router-file-based-routing-vs-react-navigation",
+  "category": "react-native-expo",
+  "title": "Expo Router: file-based routing vs React Navigation",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "routing", "navigation", "auth"],
+  "type": "readonly",
+  "hints": [
+    "Expo Router is built on top of React Navigation. The file tree generates the navigators.",
+    "A _layout file is a navigator (Stack, Tabs) wrapping the routes in its folder. A (group) folder organises files without adding a URL segment.",
+    "For protected routes, decide in the layout that owns the signed-in area, and redirect when there is no session."
+  ],
+  "followUps": [
+    "How do you read a dynamic segment like /product/42, and how do you type it?",
+    "How would you protect a group of screens behind login without flashing the wrong screen first?",
+    "How do deep links and universal links work with Expo Router?",
+    "When would you still use plain React Navigation instead of Expo Router?"
+  ]
+}

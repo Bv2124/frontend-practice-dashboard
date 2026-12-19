@@ -1,0 +1,28 @@
+{
+  "id": "nextjs-syntax-05-route-handler-cookies-and-redirect",
+  "category": "nextjs-syntax",
+  "title": "Route handler: cookies and redirect",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["route-handlers", "cookies", "redirect"],
+  "type": "api",
+  "entry": "preferences/route.ts",
+  "requests": [
+    { "label": "no cookie yet (default theme)", "method": "GET", "path": "/api/preferences", "file": "preferences/route.ts" },
+    { "label": "cookie theme=dark is sent", "method": "GET", "path": "/api/preferences", "headers": { "cookie": "theme=dark" }, "file": "preferences/route.ts" },
+    { "label": "set the theme cookie", "method": "POST", "path": "/api/preferences", "body": { "theme": "dark" }, "file": "preferences/route.ts" },
+    { "label": "invalid theme", "method": "POST", "path": "/api/preferences", "body": { "theme": "neon" }, "file": "preferences/route.ts" },
+    { "label": "redirect", "method": "GET", "path": "/api/old-dashboard", "file": "old-dashboard/route.ts" }
+  ],
+  "hints": [
+    "Use `NextRequest`. Incoming cookies: `req.cookies.get(\"theme\")?.value` (the `?.` handles a missing cookie).",
+    "To send a cookie: create the response first, then `res.cookies.set(\"theme\", theme, { path: \"/\", maxAge: 60 * 60 * 24 * 365 })` and return `res`. Use `NextResponse.json(...)` from `next/server`.",
+    "Only accept `\"light\"` or `\"dark\"`. Anything else is a 400 and must not set a cookie.",
+    "Redirect: `NextResponse.redirect(new URL(\"/dashboard\", req.url))`. The URL has to be absolute, and `req.url` supplies the origin."
+  ],
+  "followUps": [
+    "Which cookie flags would you add for a session token, and why?",
+    "What is the difference between 307 and 308 redirects?",
+    "Why does `cookies()` from `next/headers` not work in this runner, and how does it differ from `req.cookies`?"
+  ]
+}

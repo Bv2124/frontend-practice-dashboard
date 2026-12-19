@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-22-debounced-search-with-stale-response-protection",
+  "category": "react-native-expo",
+  "title": "Debounced search with stale-response protection",
+  "difficulty": "hard",
+  "timeMinutes": 40,
+  "tags": ["debounce", "useEffect", "async", "FlatList", "race-condition"],
+  "type": "test",
+  "entry": "FruitSearch.jsx",
+  "hints": [
+    "Put the whole debounce in ONE `useEffect([query, searchApi])`: start `const timer = setTimeout(run, 300)` and return `() => clearTimeout(timer)`. Every keystroke runs the cleanup, which cancels the previous timer, so only the last keystroke survives 300 ms.",
+    "An empty (or blank) query is its own case: reset to idle and do not call the API. Do it before starting the timer.",
+    "Inside the timer: `setStatus(\"loading\")`, `const data = await searchApi(q)`, then `setResults(data)` and `setStatus(\"done\")`.",
+    "Stale responses: declare `let cancelled = false;` in the effect and set `cancelled = true` in the cleanup. After the `await`, `if (cancelled) return;`. A slow answer for an old query then arrives, sees `cancelled`, and is thrown away."
+  ],
+  "followUps": [
+    "Why does clearing the timer in the effect cleanup give you debounce for free?",
+    "What is the difference between debounce and throttle, and which fits a search box?",
+    "How would you cancel the network request itself with AbortController instead of ignoring the answer?",
+    "How would TanStack Query (useQuery with a debounced key) change this code?"
+  ]
+}

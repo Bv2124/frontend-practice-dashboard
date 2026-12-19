@@ -1,0 +1,22 @@
+{
+  "id": "nextjs-syntax-08-notfound-redirect-and-link",
+  "category": "nextjs-syntax",
+  "title": "notFound, redirect and Link",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["server-components", "navigation", "params"],
+  "type": "test",
+  "entry": "page.jsx",
+  "hints": [
+    "Import them: `import Link from \"next/link\"` and `import { notFound, redirect } from \"next/navigation\"`.",
+    "Both functions work by throwing, so just call them: `if (id === \"old\") { redirect(\"/posts/1\"); }`. No `return` needed and no try/catch around them.",
+    "Look the post up with `posts[id]`. If there is no title, call `notFound()`.",
+    "Render the title in an `<h1>` and a `<Link href=\"/posts\">Back to all posts</Link>`."
+  ],
+  "followUps": [
+    "Why must you not wrap `redirect()` in a try/catch?",
+    "What is the difference between `redirect()` and `permanentRedirect()`?",
+    "What do you gain from `<Link>` compared with a plain `<a>`?",
+    "How do you customise the 404 UI for a route? (`not-found.tsx`)"
+  ]
+}

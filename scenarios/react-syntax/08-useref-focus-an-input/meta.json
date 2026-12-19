@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-08-useref-focus-an-input",
+  "category": "react-syntax",
+  "title": "useRef: focus an input",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["useRef", "useEffect", "events"],
+  "type": "test",
+  "entry": "SearchBox.jsx",
+  "hints": [
+    "`const inputRef = useRef(null);` then `<input ref={inputRef} />`. After mount, `inputRef.current` is the real DOM element.",
+    "To focus: `inputRef.current.focus()`. Do it inside an event handler, or inside `useEffect` (not during render).",
+    "A ref also stores any value that must survive renders WITHOUT causing one: `const clicks = useRef(0); clicks.current += 1;`.",
+    "Autofocus on mount: `useEffect(() => { inputRef.current.focus(); }, []);`. The \"Show count\" button copies `clicks.current` into state."
+  ],
+  "followUps": [
+    "What is the difference between useRef and useState? When do you pick each?",
+    "Why should you not read or write `ref.current` during render?",
+    "How do you pass a ref to a child component? (ref as a prop in React 19, forwardRef before)"
+  ]
+}

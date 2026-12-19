@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-03-image-and-scrollview",
+  "category": "react-native-expo",
+  "title": "Image and ScrollView",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "Image", "ScrollView", "accessibility"],
+  "type": "test",
+  "entry": "Gallery.jsx",
+  "hints": [
+    "A remote `Image` needs `source={{ uri: \"https://...\" }}` AND an explicit `width` and `height` in its style. Unlike `<img>`, React Native does not know the size of a network image, so without them nothing is drawn.",
+    "A local file uses `source={require(\"./avatar.png\")}` (no `uri`, and the size is known from the file). In Expo you can also use the `expo-image` component for caching, but plain `Image` is enough here.",
+    "`resizeMode=\"cover\"` fills the box and crops (like CSS `object-fit: cover`). `accessibilityLabel` is what a screen reader says: the equivalent of `alt`.",
+    "A `View` never scrolls. Wrap the list in `<ScrollView horizontal>` (children are just normal children). For hundreds of items you would use `FlatList` instead."
+  ],
+  "followUps": [
+    "Why does a remote Image need a width and height but an <img> on the web does not?",
+    "When would you use FlatList instead of ScrollView with a map?",
+    "What are source={{ uri }} and source={require(...)} and when do you use each?",
+    "How do you make an image accessible, and what is the difference between accessibilityLabel and alt text?"
+  ]
+}

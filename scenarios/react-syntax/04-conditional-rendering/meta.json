@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-04-conditional-rendering",
+  "category": "react-syntax",
+  "title": "Conditional rendering",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["jsx", "props", "conditional-rendering"],
+  "type": "test",
+  "entry": "Inbox.jsx",
+  "hints": [
+    "Signed out? Return early at the top: `if (!user) { return <p>...</p>; }`. Then the rest of the component can assume `user` exists.",
+    "Either/or: a ternary `cond ? <A /> : <B />`. Show-or-nothing: `cond && <A />`.",
+    "Beware `count && <A />`: when `count` is `0`, React prints the number 0! Make it a real boolean: `count > 0 && <A />`.",
+    "`{unread > 0 ? <p>You have {unread} unread messages</p> : <p>No new messages</p>}` and `{user.isAdmin && <a href=\"/admin\">Admin panel</a>}`"
+  ],
+  "followUps": [
+    "Why does `{0 && <Badge />}` render a 0 but `{false && <Badge />}` renders nothing?",
+    "When would you prefer an early return over a ternary in JSX?",
+    "How do you conditionally render without leaving the JSX (for example with a small helper component)?"
+  ]
+}

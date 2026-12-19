@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-08-utility-types-partial-pick-omit-record",
+  "category": "typescript-syntax",
+  "title": "Utility types: Partial, Pick, Omit, Record",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["utility-types", "generics", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "Utility types are built-in generics that transform a type: `Partial<Todo>` makes every property optional, so a patch may contain just the fields that change.",
+    "`Pick<Todo, \"id\" | \"title\">` keeps only the listed keys; `Omit<Todo, \"id\">` keeps everything except them. They are opposites.",
+    "`Record<Key, Value>` builds an object type with one property per key: `Record<Tag, number>` has exactly a `home` and a `work` number.",
+    "Write each alias once and reuse it in the function signatures: `type TodoPatch = Partial<Todo>;`, then `patch: TodoPatch`."
+  ],
+  "followUps": [
+    "How would you write `Partial<T>` yourself with a mapped type?",
+    "What is the difference between `Omit<T, K>` and `Exclude<T, U>`?",
+    "Why use `Record<Tag, number>` instead of `{ [key: string]: number }`?",
+    "What do `Required<T>` and `Readonly<T>` do?"
+  ]
+}

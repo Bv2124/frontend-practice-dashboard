@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-07-generics-your-first-generic",
+  "category": "typescript-syntax",
+  "title": "Generics: your first generic",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["generics", "constraints", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "A generic is a type variable written in angle brackets after the name: `function last<T>(items: T[]): T | undefined`. TypeScript fills in `T` from the argument.",
+    "Interfaces can be generic too: `interface Box<T> { value: T }`. Then `Box<number>` and `Box<string>` are different types made from one definition.",
+    "A constraint limits what `T` may be: `function longest<T extends { length: number }>(a: T, b: T): T`. Strings and arrays qualify, numbers do not.",
+    "`last` must return the LAST item: `items[items.length - 1]`. `longest` must return whichever argument has the bigger `length`."
+  ],
+  "followUps": [
+    "How is a generic different from using `any`?",
+    "What does `T extends { length: number }` stop you from passing?",
+    "When do you need to write the type argument yourself (`makeBox<string>(...)`) instead of letting TypeScript infer it?",
+    "Can a generic have a default type, e.g. `Box<T = string>`?"
+  ]
+}

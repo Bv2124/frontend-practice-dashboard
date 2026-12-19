@@ -22,6 +22,8 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: 'Invalid JSON body.' }, { status: 400 });
   }
+  // valid JSON can still be null / a number / an array
+  if (!body || typeof body !== 'object') return Response.json({ error: 'Body must be a JSON object.' }, { status: 400 });
   const rec = body.id ? findRecord(body.id) : undefined;
   if (!rec || !body.files) return Response.json({ error: 'Unknown scenario or missing files.' }, { status: 400 });
   if (running >= MAX_CONCURRENT_RUNS) return Response.json({ error: 'Too many runs at once. Wait for one to finish, then try again.' }, { status: 429 });

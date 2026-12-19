@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-09-lifting-state-up",
+  "category": "react-syntax",
+  "title": "Lifting state up",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["useState", "props", "events"],
+  "type": "test",
+  "entry": "Shop.jsx",
+  "hints": [
+    "Two siblings can not share state directly. Move the state to their closest common parent (`Shop`).",
+    "The parent owns `const [items, setItems] = useState([])`. It passes DATA down as props and passes CALLBACKS down so children can ask for changes.",
+    "`ProductList` needs `onAdd` (called with the product name). `CartSummary` needs `count`, `last` and `onClear`.",
+    "`<ProductList onAdd={(name) => setItems((list) => [...list, name])} />` and `<CartSummary count={items.length} last={items.at(-1)} onClear={() => setItems([])} />`. Never `push` into the state array."
+  ],
+  "followUps": [
+    "When would you stop lifting state and use context or a store instead?",
+    "Why do children call a callback instead of changing the parent's state themselves?",
+    "How do you update an array in state without mutating it?"
+  ]
+}

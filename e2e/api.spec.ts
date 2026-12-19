@@ -80,6 +80,7 @@ test.describe('POST /api/run', () => {
     expect((await run(request, { files: {} })).status()).toBe(400);
     expect((await run(request, { id: 'nope', files: { 'a.js': '1' } })).status()).toBe(400);
     expect((await run(request, { id: ID.outputQuestion })).status()).toBe(400);
+    expect((await request.post('/api/run', { headers: { 'content-type': 'application/json' }, data: 'null' })).status()).toBe(400);
   });
 
   test('rejects illegal file names (path traversal, absolute, drive, empty, dot segments)', async ({ request }) => {
@@ -171,6 +172,7 @@ test.describe('/api/project', () => {
   });
   test('POST validates the scenario, type and action', async ({ request }) => {
     expect((await request.post('/api/project', { headers: { 'content-type': 'application/json' }, data: 'nope' })).status()).toBe(400);
+    expect((await request.post('/api/project', { headers: { 'content-type': 'application/json' }, data: 'null' })).status()).toBe(400);
     expect((await request.post('/api/project', { data: { id: 'nope', action: 'start' } })).status()).toBe(400);
     expect((await request.post('/api/project', { data: { id: ID.outputQuestion, action: 'start' } })).status()).toBe(400); // not a project
     expect((await request.post('/api/project', { data: { id: ID.project, action: 'launch-missiles' } })).status()).toBe(400);

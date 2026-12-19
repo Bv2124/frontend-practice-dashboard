@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-16-custom-hook-usepersistedstate",
+  "category": "react-native-expo",
+  "title": "Custom hook: usePersistedState",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["custom-hooks", "AsyncStorage", "useEffect", "useState"],
+  "type": "test",
+  "entry": "usePersistedState.js",
+  "hints": [
+    "The hook is `useState` plus two effects. Signature: `usePersistedState(key, initialValue)` returns `[value, setValue, ready]`. `ready` starts `false`.",
+    "Effect 1 (load, runs when `key` changes): `AsyncStorage.getItem(key).then(raw => { if (cancelled) return; if (raw !== null) setValue(JSON.parse(raw)); setReady(true); })`. Add a cancel flag.",
+    "Effect 2 (save): `useEffect(() => { if (!ready) return; AsyncStorage.setItem(key, JSON.stringify(value)); }, [key, value, ready]);`. The `if (!ready) return` guard stops the initial value from overwriting what is stored.",
+    "Return the plain `useState` setter as `setValue`: it already supports `setValue(v => v + 1)`. `return [value, setValue, ready];`."
+  ],
+  "followUps": [
+    "How would you make the hook generic in TypeScript (`usePersistedState<T>`) and validate what you parse from storage (zod)?",
+    "How would you avoid the loading flash? (keep the splash screen up with expo-splash-screen until `ready`)",
+    "What happens if two components use the same key? How could they stay in sync?",
+    "How would you debounce the write for a fast changing value like a slider?"
+  ]
+}

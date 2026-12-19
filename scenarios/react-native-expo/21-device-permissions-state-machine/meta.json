@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-21-device-permissions-state-machine",
+  "category": "react-native-expo",
+  "title": "Device permissions: a state machine",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["permissions", "state-machine", "async", "Pressable"],
+  "type": "test",
+  "entry": "CameraGate.jsx",
+  "hints": [
+    "Model the screen as ONE state variable with four values, not four booleans: `const [status, setStatus] = useState(\"idle\")` where status is `idle`, `asking`, `granted` or `denied`.",
+    "On press: `setStatus(\"asking\")`, then `const result = await requestPermission();`. Map the result: `granted` goes to `granted`, `denied` goes to `denied`, anything else (`undetermined`) goes back to `idle`.",
+    "While asking, render the button with `disabled` so the user cannot fire a second system dialog. A disabled Pressable does not call `onPress`.",
+    "In the `denied` state show an explanation and a `Pressable` named `Open settings` whose `onPress` calls the injected `openSettings()`. On a real device the system dialog will not appear again, so settings is the only way."
+  ],
+  "followUps": [
+    "What does `canAskAgain: false` mean and how does it change your UI?",
+    "Why use one status value instead of several booleans?",
+    "How would you re-check the permission when the user returns from the settings app (AppState)?",
+    "Where do the permission strings go in app.json for iOS and Android?"
+  ]
+}

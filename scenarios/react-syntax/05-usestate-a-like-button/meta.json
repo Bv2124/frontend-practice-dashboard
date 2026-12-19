@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-05-usestate-a-like-button",
+  "category": "react-syntax",
+  "title": "useState: a like button",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["useState", "events", "state"],
+  "type": "test",
+  "entry": "LikeButton.jsx",
+  "hints": [
+    "`const [value, setValue] = useState(initial);` gives you the current value and a setter. Calling the setter re-renders the component.",
+    "You need two pieces of state: a number `likes` (start 0) and a boolean `liked` (start false).",
+    "When the new value depends on the old one, pass a function: `setLikes((n) => n + 1)`. Calling it three times adds three. `setLikes(likes + 1)` three times adds only one.",
+    "Toggle: `setLiked((l) => !l)` and `setLikes((n) => (liked ? n - 1 : n + 1))`. Super like: three `setLikes((n) => n + 1)` calls in one handler."
+  ],
+  "followUps": [
+    "Why does `setLikes(likes + 1)` called three times in a row only add one?",
+    "Why must you never write `likes++` or `likes = likes + 1` on state?",
+    "What happens to the state of two <LikeButton /> instances on the same page?"
+  ]
+}

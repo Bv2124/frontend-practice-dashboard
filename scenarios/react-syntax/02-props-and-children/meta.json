@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-02-props-and-children",
+  "category": "react-syntax",
+  "title": "Props and children",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["props", "jsx"],
+  "type": "test",
+  "entry": "Card.jsx",
+  "hints": [
+    "A component is a function. React passes it ONE object (the props). Destructure it in the parameter list: `function Card({ title, children })`.",
+    "`children` is whatever you put between the opening and closing tags. Render it with `{children}`.",
+    "A default value goes in the destructuring: `{ tone = \"info\" }`. It is used when the caller passes nothing (or `undefined`).",
+    "`<section className={`card card-${tone}`}><h3>{title}</h3><div className=\"card-body\">{children}</div></section>`"
+  ],
+  "followUps": [
+    "Can a child component change its props? Why not?",
+    "What is the difference between `children` and passing JSX through a named prop like `icon={<Star />}`?",
+    "What happens to a default value when the caller passes `null` versus `undefined`?"
+  ]
+}

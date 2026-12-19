@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-09-sectionlist-grouped-contacts",
+  "category": "react-native-expo",
+  "title": "SectionList: grouped contacts",
+  "difficulty": "easy",
+  "timeMinutes": 20,
+  "tags": ["SectionList", "lists", "keys"],
+  "type": "test",
+  "entry": "ContactBook.jsx",
+  "hints": [
+    "`SectionList` takes `sections` instead of `data`: an array of `{ title, data: [...] }`. Build it from the flat `contacts` array by grouping on the first letter of the name.",
+    "Group with a plain object: `const groups = {}; for (const c of sorted) { const letter = c.name[0].toUpperCase(); (groups[letter] ??= []).push(c); }` then `Object.keys(groups).sort().map((title) => ({ title, data: groups[title] }))`.",
+    "`renderItem` gets `{ item, section }` and `renderSectionHeader` gets `{ section }`: `renderSectionHeader={({ section }) => <Text testID=\"section-header\">{section.title}</Text>}`.",
+    "`keyExtractor={(item) => item.id}` and `stickySectionHeadersEnabled={sticky}` (a boolean prop: headers stay pinned to the top while their section scrolls). Wire the toggle button to the `sticky` state."
+  ],
+  "followUps": [
+    "How does SectionList differ from a FlatList with header rows mixed into the data?",
+    "What does `stickySectionHeadersEnabled` default to on iOS and on Android?",
+    "How would you add a fast scroll A-Z index on the side (`scrollToLocation`)?",
+    "Why is the grouping wrapped in `useMemo` and what would break without it?"
+  ]
+}

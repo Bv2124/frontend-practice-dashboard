@@ -1,0 +1,27 @@
+{
+  "id": "nextjs-syntax-02-route-handler-dynamic-segment-params",
+  "category": "nextjs-syntax",
+  "title": "Route handler: dynamic segment params",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["route-handlers", "params", "status-codes"],
+  "type": "api",
+  "entry": "users/[id]/route.ts",
+  "requests": [
+    { "label": "user 1", "method": "GET", "path": "/api/users/1", "params": { "id": "1" }, "file": "users/[id]/route.ts" },
+    { "label": "user 2", "method": "GET", "path": "/api/users/2", "params": { "id": "2" }, "file": "users/[id]/route.ts" },
+    { "label": "unknown id", "method": "GET", "path": "/api/users/99", "params": { "id": "99" }, "file": "users/[id]/route.ts" },
+    { "label": "not a number", "method": "GET", "path": "/api/users/abc", "params": { "id": "abc" }, "file": "users/[id]/route.ts" }
+  ],
+  "hints": [
+    "The folder name `[id]` is a dynamic segment. The value arrives in the second argument: `{ params }`.",
+    "`params` is a Promise. Write `const { id } = await params;`.",
+    "`id` is always a string. Convert it before comparing with a number: `Number(id)`.",
+    "Use `users.find(...)`. If nothing is found, return `Response.json({ error: \"User not found\" }, { status: 404 })`."
+  ],
+  "followUps": [
+    "How would you type `params` with the `RouteContext` helper?",
+    "What does `[...slug]` match, and what is the type of `params.slug`?",
+    "Why 404 and not 400 for `/api/users/abc`? When would 400 be better?"
+  ]
+}

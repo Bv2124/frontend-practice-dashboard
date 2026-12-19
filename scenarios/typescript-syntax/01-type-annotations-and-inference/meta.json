@@ -1,0 +1,21 @@
+{
+  "id": "typescript-syntax-01-type-annotations-and-inference",
+  "category": "typescript-syntax",
+  "title": "Type annotations and inference",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["annotations", "inference", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "An annotation goes after the name with a colon: `let score: number = 10;`. Right now `any` switches the checking off.",
+    "If a variable starts with a value, TypeScript infers the type, so you do not need to write it. Delete `: string` or `: any` and let inference work.",
+    "`const` keeps the exact literal type (`const direction = \"north\"` has type `\"north\"`). `let` widens it to `string`, so for `let` write a union: `let theme: \"light\" | \"dark\" = \"light\";`.",
+    "A variable declared without a value needs an annotation: `let winner: string;`. Then assign a real string, not `42`."
+  ],
+  "followUps": [
+    "When should you write an annotation and when should you let TypeScript infer?",
+    "Why is `const x = \"a\"` typed `\"a\"` but `let x = \"a\"` typed `string`?",
+    "What does `any` do to type checking, and what is a safer alternative?"
+  ]
+}

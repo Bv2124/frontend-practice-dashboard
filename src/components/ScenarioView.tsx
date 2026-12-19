@@ -7,6 +7,7 @@ import { actions, readStore, useStore, type Rating, type Status } from '@/lib/st
 import type { FileMap, ScenarioPayload } from '@/lib/types';
 import { copyText } from './clipboard';
 import { useIndex } from './IndexContext';
+import LocalOnly from './LocalOnly';
 import Markdown from './Markdown';
 import { sameFiles } from './runnerShared';
 import { blankFiles, hasBlankPlayground, startsBlank } from '@/lib/playground';
@@ -298,8 +299,8 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
         )}
 
         {tab === 'try' && runnable && (meta.type === 'react' || meta.type === 'react-ts' || meta.type === 'static') && <SandpackRunner {...runnerProps} meta={meta} />}
-        {tab === 'try' && runnable && ['node', 'node-ts', 'api', 'test'].includes(meta.type) && <NodeRunner {...runnerProps} meta={meta} />}
-        {tab === 'try' && meta.type === 'project' && <ProjectRunner scenarioId={meta.id} projectPath={`projects/${meta.projectDir ?? meta.id}`} />}
+        {tab === 'try' && runnable && ['node', 'node-ts', 'api', 'test'].includes(meta.type) && <LocalOnly><NodeRunner {...runnerProps} meta={meta} /></LocalOnly>}
+        {tab === 'try' && meta.type === 'project' && <LocalOnly><ProjectRunner scenarioId={meta.id} projectPath={`projects/${meta.projectDir ?? meta.id}`} /></LocalOnly>}
         {tab === 'try' && isStar && <StarNotepad scenarioId={meta.id} />}
 
         {tab === 'hints' && (

@@ -2,6 +2,9 @@
   "name": "frontend-practice-dashboard",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "description": "Local frontend / full-stack interview practice dashboard with runnable scenarios",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3000",
@@ -32,6 +35,7 @@
     "react-error-boundary": "^6.1.7",
     "react-hook-form": "^7.93.0",
     "react-markdown": "^10.1.0",
+    "react-native-web": "^0.22.0",
     "react-redux": "^9.3.1",
     "react-router-dom": "^6.30.6",
     "rehype-highlight": "^7.0.2",

@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-14-asyncstorage-persist-a-note",
+  "category": "react-native-expo",
+  "title": "AsyncStorage: persist a note",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["AsyncStorage", "useEffect", "async-await", "TextInput"],
+  "type": "test",
+  "entry": "Note.jsx",
+  "hints": [
+    "`AsyncStorage` is like `localStorage` but every method returns a Promise: `await AsyncStorage.getItem(key)`, `setItem(key, value)`, `removeItem(key)`. Values are strings, and a missing key gives `null`.",
+    "Load on mount: `useEffect(() => { AsyncStorage.getItem(NOTE_KEY).then(saved => { setText(saved ?? \"\"); setReady(true); }); }, [])`. Until `ready` is true render the `ActivityIndicator`, not the empty input.",
+    "Save is an `async` handler: `await AsyncStorage.setItem(NOTE_KEY, text); setStatus(\"Saved\");`.",
+    "Clear: `await AsyncStorage.removeItem(NOTE_KEY); setText(\"\"); setStatus(\"\");`. Add a cancel flag in the load effect so you never set state after unmount."
+  ],
+  "followUps": [
+    "Why is AsyncStorage unsafe for tokens and passwords, and what do you use instead on Expo? (expo-secure-store)",
+    "How would you save automatically while typing without writing on every key press? (debounce)",
+    "What are the size limits and the serialisation rules? Store an object?",
+    "How is AsyncStorage different from `localStorage` on the web, and from MMKV or SQLite on native?"
+  ]
+}

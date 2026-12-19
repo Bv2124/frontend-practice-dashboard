@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-19-animated-fade-and-slide-in",
+  "category": "react-native-expo",
+  "title": "Animated: fade and slide in",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["Animated", "useRef", "animation", "Pressable"],
+  "type": "test",
+  "entry": "FadeSlideCard.jsx",
+  "hints": [
+    "Animated values must survive re-renders, so keep them in a ref: `const fade = useRef(new Animated.Value(0)).current;`. A plain `new Animated.Value(0)` in the body would be recreated on every render and restart the animation.",
+    "Only `Animated.View` (and `Animated.Text`, `Animated.Image`) accept an Animated value in `style`. A normal `View` does not.",
+    "`Animated.timing(fade, { toValue: 1, duration: 200, useNativeDriver: false }).start()` runs one animation. Wrap two of them in `Animated.parallel([a, b]).start()` to run them together.",
+    "`slide.interpolate({ inputRange: [0, 1], outputRange: [24, 0] })` turns the 0 to 1 progress into a pixel offset: `transform: [{ translateY: offset }]`. Put the animate-in code in `useEffect` and animate out when `visible` flips."
+  ],
+  "followUps": [
+    "Why does `useNativeDriver: true` make animations smoother, and which style props does it NOT support?",
+    "When would you pick react-native-reanimated over the built-in Animated API?",
+    "Why is the Animated.Value kept in useRef and not in useState?",
+    "What happens to a running animation when the component unmounts, and how do you stop it?"
+  ]
+}

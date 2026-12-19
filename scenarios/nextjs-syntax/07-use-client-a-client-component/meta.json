@@ -1,0 +1,21 @@
+{
+  "id": "nextjs-syntax-07-use-client-a-client-component",
+  "category": "nextjs-syntax",
+  "title": "'use client': a client component",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["use-client", "server-components", "state"],
+  "type": "test",
+  "entry": "LikeButton.jsx",
+  "hints": [
+    "In the App Router every component is a server component by default. Hooks such as `useState` and click handlers need a client component.",
+    "Put the directive as the very first statement of the file: `\"use client\";` (only comments may come before it).",
+    "State: `const [likes, setLikes] = useState(0);`. Update with `setLikes((n) => n + 1)`.",
+    "Render `<p>Likes: {likes}</p>` and a `<button onClick={...}>Like</button>`."
+  ],
+  "followUps": [
+    "What does 'use client' actually mark: one component or a whole module boundary?",
+    "Can a client component import a server component? Can it receive one as `children`?",
+    "Which things can you NOT do in a server component (hooks, event handlers, browser APIs)?"
+  ]
+}

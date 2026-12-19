@@ -152,3 +152,17 @@ npm run verify -- --missing                                     # catalogue item
 
 Add `--no-smoke` for a faster run without the jsdom render check, `--starters` to make crashing starters fail.
 Fix every failure, then re-run until it prints `0 failed`. Warnings (missing "Analogy", "INTERVIEW TIP") should be fixed too.
+
+## React Native / Expo scenarios (`react-native-expo`)
+
+There is no phone or emulator. RN scenarios are type `test` (or `readonly` for concepts that need a device) and run in vitest + jsdom:
+
+* `import ... from "react-native"` resolves to **react-native-web**, so `View`, `Text`, `Pressable`, `TextInput`, `FlatList`, `SectionList`, `ScrollView`, `Image`, `Switch`, `ActivityIndicator`, `StyleSheet`, `Platform`, `Animated`, `useWindowDimensions`, `useColorScheme`, `Keyboard`, `Alert` (web stub) are real and rendered to DOM. Learners write normal RN code.
+* `@react-native-async-storage/async-storage` (in-memory, async) and `expo-status-bar` (renders nothing) exist as stand-ins. **No other Expo or RN package is installed**: do not import `expo-router`, `@react-navigation/*`, `expo-camera`, `expo-location`, etc. Instead inject the thing as a prop or a small local module (e.g. `permissions.js`) that the test passes or mocks, and explain the real package in `answer.md`.
+* Testing Library queries work: RN `testID` becomes `data-testid`; `accessibilityRole="button"` becomes `role=button` (a `Pressable` with `accessibilityRole="button"` and a text child is found by `getByRole("button", { name })`); `accessibilityLabel` becomes `aria-label`; `Switch` has role `switch`; `TextInput` is an `<input>` (`getByPlaceholderText`, `user.type`); `onPress` fires on `user.click`; `onChangeText` fires on typing.
+* Styles can be asserted: `expect(el).toHaveStyle("background-color: rgb(255, 0, 0); flex-direction: row")`. **Use `rgb(...)` for colours and kebab-case CSS names in a string** (`toHaveStyle({ backgroundColor: "red" })` does not work). RN defaults such as `flexDirection: "column"` are applied.
+* `Animated` works (use `useNativeDriver: false`); a finished `Animated.timing` leaves an inline `opacity` / `transform`, assert with `waitFor`.
+* `Platform.OS` is `"web"`; a test can set `Platform.OS = "ios"` (restore it afterwards), but react-native-web's `Platform.select` only knows `web` and `default`, so replace `select` too (see scenario 10). `useWindowDimensions()` returns width 0 in jsdom: mock with `vi.mock("react-native", async (orig) => ({ ...(await orig()), useWindowDimensions: () => ({ width: 320, height: 640 }) }))`.
+* `FlatList` renders only the first ~10 items in jsdom (`initialNumToRender`); keep test lists short or set `initialNumToRender` yourself. Scroll events (`onEndReached`) cannot be simulated; use buttons ("Load more") or test the logic separately.
+* Components are `.jsx` (entry is the component file, e.g. `Profile.jsx`, tests `Profile.test.jsx`). Do not use `.tsx`. Do not add other file types.
+* Keep to React 19 / hooks. Use `StyleSheet.create` in solutions.

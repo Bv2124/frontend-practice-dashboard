@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-09-classes-access-modifiers-and-implements",
+  "category": "typescript-syntax",
+  "title": "Classes: access modifiers and implements",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["classes", "access-modifiers", "interface", "readonly"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "Put an access modifier before a member: `private count = 0;` can only be used inside the class, `public` (the default) can be used anywhere, `readonly` can only be set in the constructor.",
+    "A constructor parameter property declares AND assigns a field in one go: `constructor(public readonly name: string, private age: number) {}`. Delete the old field lines and the `this.x = x` lines.",
+    "`class Person implements Describable` makes the compiler check that `Person` has every member of the interface (here `describe(): string`).",
+    "`implements` is erased at compile time, so one runtime check reads this file's source to confirm the word is there. Put it right after the class name."
+  ],
+  "followUps": [
+    "What is the difference between TypeScript's `private` and JavaScript's `#private` fields?",
+    "What does `implements` check, and how is it different from `extends`?",
+    "When would you use `protected`?",
+    "Does `readonly` or `private` exist at runtime?"
+  ]
+}

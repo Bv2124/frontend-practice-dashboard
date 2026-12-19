@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-30-react-native-performance-and-debugging-checklist",
+  "category": "react-native-expo",
+  "title": "React Native performance and debugging checklist",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["react-native", "expo", "performance", "debugging", "lists", "animation"],
+  "type": "readonly",
+  "hints": [
+    "First decide which thread is the problem: the JS thread (logic, re-renders) or the UI thread (drawing, images, layout).",
+    "Always measure in a release build on a mid-range real device. Dev mode is much slower and misleading.",
+    "For lists: stable keys, memoised row components, cheap renders and sized items. Consider FlashList for large lists."
+  ],
+  "followUps": [
+    "A list scrolls at 30 fps on a mid-range Android phone. Walk me through how you would find out why.",
+    "Why do animations built with Reanimated stay smooth even when the JS thread is busy?",
+    "How do you reduce startup time and bundle size in an Expo app?",
+    "What does it mean to measure in a release build, and why does it matter?"
+  ]
+}

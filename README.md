@@ -57,6 +57,36 @@ New category? Add a folder, and optionally an entry in `scenarios/_categories.js
 
 `Run` executes your code as a normal Node process **with your user rights, without a sandbox** (5 second limit, output cap, at most 6 runs at once, minimal environment variables). That is why `npm run dev` / `npm start` listen on **127.0.0.1 only** and the API also refuses foreign `Host` / `Origin` headers. Do not expose the port (tunnel, `-H 0.0.0.0`, shared machine) without putting authentication in front of it.
 
+## Deploy to Vercel (read-only copy)
+
+Vercel runs the app as serverless functions, which cannot spawn Node, run `npm install` or keep a dev server alive.
+So a Vercel deployment is a **read-only study site**; the code runner stays a local feature.
+
+| works on Vercel | local only (a notice tells the visitor how to run it) |
+|---|---|
+| Browsing, search, filters, hints, Answer / solutions, mock interview | `node`, `node-ts`, `api`, `test` scenarios (Run, Check types) |
+| `react`, `react-ts`, `static` scenarios (Sandpack runs in the browser, needs internet) | `project` scenarios (Install & Run) |
+| Progress, notes, export / import (stored in each visitor's browser) | |
+
+**Steps**
+
+1. Push the repo to GitHub / GitLab / Bitbucket.
+2. In Vercel choose **Add New → Project**, import the repo. Framework preset **Next.js** is detected; leave the build command (`next build`), output and install command at their defaults. No environment variables are needed.
+3. Deploy. Every push to the production branch redeploys.
+
+CLI alternative: `npx vercel` (preview) and `npx vercel --prod`.
+
+**Why it is safe to make public**
+
+* On Vercel (`VERCEL=1`) `/api/run` and `/api/project` always answer `403`, whatever `Host` header is sent (`src/lib/guard.ts`). No visitor can run code on the deployment.
+* `/api/scenario/*` is open there: it only returns scenario text and code that is already in the repo. Anyone can read the answers directly, so "practice mode" is a nudge, not a lock.
+* `next.config.mjs` forces `scenarios/` into the serverless trace (`outputFileTracingIncludes`); the app reads it with computed paths at request time, which the tracer cannot see on its own.
+* Never run `npm run dev` / `npm start` with `-H 0.0.0.0` on a normal server: outside Vercel the runner is protected only by the `Host` check and the bind address.
+
+**Check a deployment**: open `/`, open a `react` scenario (preview renders), open its Answer tab (solution loads), open a `node` scenario's Try it tab (you should see the "runs on your own machine" notice), and `POST /api/run` should return `403`.
+
+**Build locally first**: `npm run build` (this is what Vercel runs). Node 20.11 or newer, see `engines` in `package.json`.
+
 ## End-to-end tests
 
 ```bash

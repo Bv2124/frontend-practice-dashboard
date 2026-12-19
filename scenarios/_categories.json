@@ -1,4 +1,8 @@
 {
+  "react-syntax": { "order": 0.1, "title": "React syntax basics", "description": "Start here: JSX, props, lists, state, events, effects, refs and context, each with a guided starter and tests that go green when you get it right." },
+  "typescript-syntax": { "order": 0.2, "title": "TypeScript syntax basics", "description": "Start here: annotations, functions, objects, unions, narrowing, generics, utility types and classes. Run it, then Check types." },
+  "nextjs-syntax": { "order": 0.3, "title": "Next.js syntax basics", "description": "Start here: route handlers, params, pages, 'use client', notFound / redirect, metadata and Server Actions." },
+  "react-native-expo": { "order": 0.4, "title": "React Native with Expo", "description": "Basic to advanced, concept by concept: core components, styling, lists, forms, storage, navigation, animation, performance, then Expo Router, EAS and native internals. Tests run in the browser on react-native-web." },
   "react-machine-coding": { "order": 1, "title": "React machine coding", "description": "Build small apps end to end in the editor: counters, todos, tables, modals, carousels, kanban." },
   "custom-hooks": { "order": 2, "title": "Custom hooks", "description": "useToggle, useDebounce, useFetch and friends, each with a demo component." },
   "react-concepts": { "order": 3, "title": "React concepts", "description": "Re-renders, memoisation, stale closures, effects, context, error boundaries, React 19." },

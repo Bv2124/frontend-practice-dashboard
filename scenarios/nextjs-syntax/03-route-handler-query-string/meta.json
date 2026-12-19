@@ -1,0 +1,28 @@
+{
+  "id": "nextjs-syntax-03-route-handler-query-string",
+  "category": "nextjs-syntax",
+  "title": "Route handler: query string",
+  "difficulty": "easy",
+  "timeMinutes": 10,
+  "tags": ["route-handlers", "query-params", "status-codes"],
+  "type": "api",
+  "entry": "books/route.ts",
+  "requests": [
+    { "label": "no query (default limit 3)", "method": "GET", "path": "/api/books", "file": "books/route.ts" },
+    { "label": "search q=java", "method": "GET", "path": "/api/books?q=java", "file": "books/route.ts" },
+    { "label": "limit=2", "method": "GET", "path": "/api/books?limit=2", "file": "books/route.ts" },
+    { "label": "bad limit falls back to 3", "method": "GET", "path": "/api/books?limit=abc", "file": "books/route.ts" },
+    { "label": "q and limit together", "method": "GET", "path": "/api/books?q=REACT&limit=1", "file": "books/route.ts" }
+  ],
+  "hints": [
+    "Use `NextRequest` as the request type: `import type { NextRequest } from \"next/server\"`. It has `req.nextUrl.searchParams`.",
+    "`req.nextUrl.searchParams.get(\"q\")` returns a string or `null` when the key is absent: `?? \"\"` gives a default.",
+    "Query values are strings. `Number(\"abc\")` is `NaN`, and `Number.isNaN(x)` detects it.",
+    "Filter case-insensitively with `title.toLowerCase().includes(q.toLowerCase())`, then `.slice(0, limit)`."
+  ],
+  "followUps": [
+    "How do you read a query param that appears twice, like `?tag=a&tag=b`?",
+    "How would you add `?page=` pagination on top of `limit`?",
+    "Why should the server cap `limit` (for example at 50)?"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-20-flatlist-performance-memoised-rows",
+  "category": "react-native-expo",
+  "title": "FlatList performance: memoised rows",
+  "difficulty": "hard",
+  "timeMinutes": 30,
+  "tags": ["FlatList", "memo", "useCallback", "performance"],
+  "type": "test",
+  "entry": "ProductList.jsx",
+  "hints": [
+    "Wrap the row in `React.memo`: `const Row = memo(function Row(props) { ... })`. Memo skips the re-render when every prop is `===` to the last render.",
+    "A memoised row still re-renders if you hand it a new function each time. Create `renderItem` and `handlePress` with `useCallback` so their identity is stable. `useCallback(fn, [])` with a `setState` inside is safe: setters never change.",
+    "Pass `selected={item.id === selectedId}` (a boolean) to each row, not the whole `selectedId`. Then selecting row 4 only changes the props of the old and the new selected row.",
+    "`keyExtractor` and `getItemLayout` should be plain functions defined OUTSIDE the component (stable by construction). `getItemLayout = (_, index) => ({ length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index })` lets the list skip measuring rows."
+  ],
+  "followUps": [
+    "Why can a row still re-render after you wrapped it in React.memo?",
+    "What does getItemLayout save the list from doing, and when can you not use it?",
+    "What do windowSize, maxToRenderPerBatch and removeClippedSubviews change?",
+    "When would you replace FlatList with @shopify/flash-list?"
+  ]
+}

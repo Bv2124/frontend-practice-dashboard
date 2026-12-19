@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-06-narrowing-with-typeof-in-and-equality",
+  "category": "typescript-syntax",
+  "title": "Narrowing with typeof, in and equality",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["narrowing", "typeof", "type-guards", "unions"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "A union only lets you use what every member has. An `if` that checks the value makes TypeScript narrow it inside that block.",
+    "`typeof v === \"string\"` narrows primitives. `text === null` narrows away `null`. `\"swim\" in pet` narrows objects by an own property name.",
+    "After an `if` that `return`s, TypeScript removes that case for the rest of the function. So `if (text === null) return ...;` leaves `text` as a plain `string` below.",
+    "Truthiness (`if (name)`) removes `undefined`, `null`, `\"\"` and `0`. That is fine for an optional string, but would be a bug for a number that can be `0` (see `formatValue(0)`)."
+  ],
+  "followUps": [
+    "What is the difference between `typeof`, `instanceof` and `in` narrowing?",
+    "Why is narrowing a number with truthiness (`if (n)`) dangerous?",
+    "What is a user defined type guard (`x is Fish`)?",
+    "How does control flow analysis narrow after an early `return`?"
+  ]
+}

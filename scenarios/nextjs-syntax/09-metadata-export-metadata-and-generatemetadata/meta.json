@@ -1,0 +1,22 @@
+{
+  "id": "nextjs-syntax-09-metadata-export-metadata-and-generatemetadata",
+  "category": "nextjs-syntax",
+  "title": "Metadata: export metadata and generateMetadata",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["metadata", "params", "server-components"],
+  "type": "test",
+  "entry": "about.jsx",
+  "hints": [
+    "Static metadata is a plain exported object: `export const metadata = { title: \"...\", description: \"...\" };`.",
+    "Dynamic metadata is an exported async function named exactly `generateMetadata` that receives `{ params }` and returns the same kind of object.",
+    "`params` is a Promise here too: `const { slug } = await params;`.",
+    "Return `{ title: `Post: ${slug}`, description: `Read the post \"${slug}\".` }`. Remember: a segment cannot export both `metadata` and `generateMetadata`."
+  ],
+  "followUps": [
+    "Why can't one page export both `metadata` and `generateMetadata`?",
+    "How do the `title.template` and `title.default` fields work in a layout?",
+    "Where do `openGraph` images for social sharing go in the metadata object?",
+    "Why must these exports live in a server component?"
+  ]
+}

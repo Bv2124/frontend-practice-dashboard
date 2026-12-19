@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-17-a-mini-stack-navigator-with-params",
+  "category": "react-native-expo",
+  "title": "A mini stack navigator with params",
+  "difficulty": "medium",
+  "timeMinutes": 30,
+  "tags": ["navigation", "useState", "props", "Pressable"],
+  "type": "test",
+  "entry": "Navigator.jsx",
+  "hints": [
+    "A stack is just an array in state: `const [stack, setStack] = useState([{ name: initialRoute }])`. The screen on screen is the LAST item: `stack[stack.length - 1]`.",
+    "`navigate(name, params)` pushes: `setStack(s => [...s, { name, params }])`. `goBack()` pops but never removes the first screen: `setStack(s => (s.length > 1 ? s.slice(0, -1) : s))`. Never mutate with `push`/`pop`.",
+    "Look the component up by name: `const Screen = screens[current.name];` then render `<Screen navigation={{ navigate, goBack }} route={current} />`. Params travel in `route.params`.",
+    "Header: always a title `<Text>{current.name}</Text>`; the Back `Pressable` (accessibilityRole=\"button\") only renders when `stack.length > 1`."
+  ],
+  "followUps": [
+    "What does `navigation.replace`, `popToTop` or `reset` do, and how would you add them to this stack?",
+    "In React Navigation, where do route params live and how do you type them in TypeScript?",
+    "How does Expo Router map files to routes and what is `router.push` vs `router.replace`?",
+    "Why is passing a callback through params an anti-pattern? (non-serialisable, breaks deep links and state restore)"
+  ]
+}

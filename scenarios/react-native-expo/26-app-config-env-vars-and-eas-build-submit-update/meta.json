@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-26-app-config-env-vars-and-eas-build-submit-update",
+  "category": "react-native-expo",
+  "title": "App config, env vars and EAS: Build, Submit, Update",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["react-native", "expo", "eas", "config", "deployment", "ci-cd"],
+  "type": "readonly",
+  "hints": [
+    "Anything in the JS bundle can be read by anyone who has the app, so an EXPO_PUBLIC_ variable is configuration, not a secret.",
+    "eas.json build profiles decide how a binary is built (development, preview, production). EAS Update ships only JavaScript and assets.",
+    "An OTA update must run on the native code already installed. runtimeVersion is the compatibility contract between the two."
+  ],
+  "followUps": [
+    "Where would you keep a payment provider secret key in this setup?",
+    "A bug fix is JS only; another change adds a native library. How does each get to users?",
+    "How do channels and branches let you do a staged rollout or roll back a bad update?",
+    "Are OTA updates allowed by the app stores, and what are the limits?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-10-usecontext-share-a-value-without-props",
+  "category": "react-syntax",
+  "title": "useContext: share a value without props",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["context", "useState", "props"],
+  "type": "test",
+  "entry": "Theme.jsx",
+  "hints": [
+    "Three steps: `createContext(defaultValue)`, wrap the tree in `<Context.Provider value={...}>`, read it with `useContext(Context)`.",
+    "The default value you give `createContext` is used when a component has NO Provider above it. Make it `{ theme: \"light\", toggle: () => {} }`.",
+    "`ThemeProvider` owns the state: `const [theme, setTheme] = useState(initial)` and builds `value={{ theme, toggle }}`. Render `{children}` inside the Provider.",
+    "Consumers take no props: `const { theme } = useContext(ThemeContext);` in `ThemeLabel` and `const { toggle } = useContext(ThemeContext);` in `ThemeButton`."
+  ],
+  "followUps": [
+    "When does a context consumer re-render? What happens if the Provider value is a new object every render?",
+    "When would you prefer context over props, and when a state library like Zustand?",
+    "How would you wrap useContext in a custom hook that throws when there is no Provider?"
+  ]
+}

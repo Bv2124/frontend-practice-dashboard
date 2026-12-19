@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-04-arrays-and-tuples",
+  "category": "typescript-syntax",
+  "title": "Arrays and tuples",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["arrays", "tuples", "readonly", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "An array of strings is `string[]`. The generic spelling `Array<string>` means exactly the same thing.",
+    "A tuple has a fixed length and a type per position: `[string, number]`. A plain `(string | number)[]` would allow any order and any length.",
+    "Put `readonly` before the array type to forbid `push`, `pop` and friends: `readonly string[]`.",
+    "A function that returns a pair should say so: `function minMax(nums: number[]): [number, number]`. Without the annotation TypeScript infers `number[]`."
+  ],
+  "followUps": [
+    "What is the difference between `string[]` and `Array<string>`?",
+    "Why would you choose a tuple over an object, and when is an object better?",
+    "How does React's `useState` use a tuple?",
+    "Does `readonly string[]` stop someone from mutating the array at runtime?"
+  ]
+}

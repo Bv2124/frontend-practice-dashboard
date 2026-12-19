@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-27-native-modules-hermes-and-the-new-architecture",
+  "category": "react-native-expo",
+  "title": "Native modules, Hermes and the New Architecture",
+  "difficulty": "hard",
+  "timeMinutes": 18,
+  "tags": ["react-native", "expo", "architecture", "hermes", "performance"],
+  "type": "readonly",
+  "hints": [
+    "Your JavaScript runs on one thread, the native UI is drawn on another. The question is how the two talk to each other.",
+    "The old bridge serialised messages as JSON and was asynchronous. JSI lets JavaScript hold direct references to native objects.",
+    "Hermes is the JavaScript engine. Its main win is startup: bytecode is precompiled at build time."
+  ],
+  "followUps": [
+    "What problems did the old bridge have that JSI, Fabric and TurboModules solve?",
+    "What does Hermes precompile, and how does that change startup time?",
+    "How would you decide between an existing community library and writing your own native module?",
+    "What does the Expo Modules API give you over writing a raw native module?"
+  ]
+}

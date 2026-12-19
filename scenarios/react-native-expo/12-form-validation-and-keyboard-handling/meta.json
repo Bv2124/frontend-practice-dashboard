@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-12-form-validation-and-keyboard-handling",
+  "category": "react-native-expo",
+  "title": "Form with validation and keyboard handling",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["TextInput", "forms", "keyboard", "Platform"],
+  "type": "test",
+  "entry": "SignupForm.jsx",
+  "hints": [
+    "Derive validity, do not store it: `const nameError = name.trim().length < 2 ? \"Name must be at least 2 characters\" : null;` and the same for the email with a simple regex. `const valid = !nameError && !emailError;`.",
+    "Show an error only after the user left the field: keep `touched` state (`{ name: false, email: false }`), set it in `onBlur`, then render `touched.name && nameError && <Text>{nameError}</Text>`.",
+    "Focus the next field: `const emailRef = useRef(null);` on the first input `onSubmitEditing={() => emailRef.current?.focus()}` and `returnKeyType=\"next\"`; on the second `ref={emailRef}`, `returnKeyType=\"done\"`, `onSubmitEditing={handleSubmit}`.",
+    "`<KeyboardAvoidingView behavior={Platform.OS === \"ios\" ? \"padding\" : \"height\"}>` wraps the form so the keyboard does not cover it. In `handleSubmit`: `if (!valid) return; Keyboard.dismiss(); onSubmit({ name: name.trim(), email: email.trim() });`. Make the button `disabled={!valid}`."
+  ],
+  "followUps": [
+    "Why does iOS use `behavior=\"padding\"` and Android often `\"height\"` (or `windowSoftInputMode` in app.json)?",
+    "What do `returnKeyType`, `keyboardType`, `autoCapitalize` and `textContentType` do for the user?",
+    "How would you move this form to react-hook-form with zod (Controller)?",
+    "How do you stop taps on a button from being swallowed by the keyboard (`keyboardShouldPersistTaps`)?"
+  ]
+}

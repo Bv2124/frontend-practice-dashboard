@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-05-union-and-literal-types",
+  "category": "typescript-syntax",
+  "title": "Union and literal types",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["unions", "literal-types", "basics"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "A union lists the allowed types with `|`: `string | number`. A literal type is one exact value: `\"light\"`, `404`, `true`.",
+    "Combine them: `type Theme = \"light\" | \"dark\";`. Then use `Theme` as a parameter and return type so `toggle(\"blue\")` fails to compile.",
+    "`string | null` is the standard way to say \"a string or nothing\". Return `null` (not `undefined`) when the user is missing.",
+    "Numbers can be literals too: `type Status = 200 | 404 | 500;`. A value such as `400` is then rejected."
+  ],
+  "followUps": [
+    "What is the difference between `string` and `\"light\"`?",
+    "Why can't you call `id.toUpperCase()` on a `string | number` without checking?",
+    "When would you prefer a union of literals over an `enum`?",
+    "What is the difference between `null` and `undefined` in a type?"
+  ]
+}

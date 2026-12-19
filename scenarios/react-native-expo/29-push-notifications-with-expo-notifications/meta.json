@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-29-push-notifications-with-expo-notifications",
+  "category": "react-native-expo",
+  "title": "Push notifications with Expo Notifications",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["react-native", "expo", "notifications", "push", "architecture"],
+  "type": "readonly",
+  "hints": [
+    "A push has three actors: the app (gets a token), your backend (stores it and sends), and the push services (Expo, then FCM / APNs) that deliver it.",
+    "Foreground and background behave differently: a handler decides what to show while the app is open; a response listener fires when the user taps.",
+    "Sending returns tickets, and later receipts. Receipts tell you about invalid tokens such as DeviceNotRegistered."
+  ],
+  "followUps": [
+    "Why can an iOS simulator not receive a real push notification, and how do you test instead?",
+    "What do you do with a DeviceNotRegistered receipt?",
+    "How do you navigate to the right screen when the user taps a notification that launched the app from killed?",
+    "What is the difference between a local and a remote notification?"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "react-native-expo-13-data-fetching-loading-error-and-empty-states",
+  "category": "react-native-expo",
+  "title": "Data fetching: loading, error and empty states",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["useEffect", "fetch", "FlatList", "state"],
+  "type": "test",
+  "entry": "Articles.jsx",
+  "hints": [
+    "Keep one `status` state (`\"loading\" | \"error\" | \"success\"`) plus `items`. One variable cannot be in two states at once, three booleans can.",
+    "Fetch inside `useEffect(() => { ... }, [topic, attempt])`. Start with `setStatus(\"loading\")`, then `fetchArticles(topic).then(...).catch(...)`.",
+    "Retry is just state: `attempt` is a number in the dependency array. `setAttempt(a => a + 1)` re-runs the effect.",
+    "Inside the effect declare `let cancelled = false`, check `if (cancelled) return;` before every `setState` and return `() => { cancelled = true; }` as the cleanup. That also ignores a slow, stale response after `topic` changed.",
+    "Render by status: `ActivityIndicator` (testID `loading`), error text + `Pressable` Retry, `\"No articles found\"` for an empty list, otherwise a `FlatList` with `keyExtractor`."
+  ],
+  "followUps": [
+    "How would you cancel the request itself with AbortController instead of ignoring the result?",
+    "What would React Query (TanStack Query) give you here that this hand written effect does not?",
+    "How would you add pull to refresh with `FlatList`'s `refreshing` and `onRefresh` props?",
+    "Why is `FlatList` better than `ScrollView` + `map` for a long list of results?"
+  ]
+}

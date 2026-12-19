@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-24-expo-vs-bare-react-native-expo-go-vs-development-builds",
+  "category": "react-native-expo",
+  "title": "Expo vs bare React Native: Expo Go vs development builds",
+  "difficulty": "medium",
+  "timeMinutes": 12,
+  "tags": ["react-native", "expo", "tooling", "architecture"],
+  "type": "readonly",
+  "hints": [
+    "Expo Go is one prebuilt app from the store. Ask what that implies for native code you add yourself.",
+    "Think of ios/ and android/ as build output generated from your config, not as source you hand edit.",
+    "Config plugins are how a library changes native project files (permissions, entitlements) without you opening Xcode or Android Studio."
+  ],
+  "followUps": [
+    "Your team needs a Bluetooth library with native code. Walk me through what changes in your Expo workflow.",
+    "What does npx expo prebuild do, and why is it safe to delete the ios and android folders?",
+    "What is a config plugin and when would you write one yourself?",
+    "When would you genuinely choose a bare React Native project over Expo?"
+  ]
+}

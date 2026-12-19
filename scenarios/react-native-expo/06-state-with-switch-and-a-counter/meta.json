@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-06-state-with-switch-and-a-counter",
+  "category": "react-native-expo",
+  "title": "State with Switch and a counter",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "Switch", "useState", "Pressable"],
+  "type": "test",
+  "entry": "SettingsPanel.jsx",
+  "hints": [
+    "`useState` works exactly like on the web. `const [enabled, setEnabled] = useState(true);` and `const [volume, setVolume] = useState(2);`.",
+    "`<Switch value={enabled} onValueChange={setEnabled} />`: `onValueChange` receives the new boolean, so the setter can be passed directly. Add `accessibilityLabel=\"Notifications\"`.",
+    "The text is derived from state: `Notifications: {enabled ? \"on\" : \"off\"}`. Do not keep a second state for the label.",
+    "Counter buttons: `onPress={() => setVolume((v) => v + 1)}`. Disable them with `disabled={...}`: Decrease at 0, Increase at 5, and both when notifications are off."
+  ],
+  "followUps": [
+    "Why is the Switch controlled with value and onValueChange, and what happens if you forget value?",
+    "Why derive the label text from state instead of storing it?",
+    "How would you persist this setting between app launches (AsyncStorage)?",
+    "How would you share this setting between several screens (context, zustand)?"
+  ]
+}

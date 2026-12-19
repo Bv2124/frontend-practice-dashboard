@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-15-context-a-light-dark-theme",
+  "category": "react-native-expo",
+  "title": "Context: a light/dark theme with useColorScheme",
+  "difficulty": "medium",
+  "timeMinutes": 25,
+  "tags": ["context", "useColorScheme", "useState", "StyleSheet"],
+  "type": "test",
+  "entry": "Theme.jsx",
+  "hints": [
+    "Three pieces: `createContext(null)`, a `ThemeProvider` component that owns the state, and a `useTheme()` hook that wraps `useContext` and throws if the value is `null` (no Provider).",
+    "Initial mode: `const scheme = useColorScheme();` returns `\"light\"`, `\"dark\"` or `null`. Use `useState(scheme ?? \"light\")`. `useColorScheme` is imported from `react-native`, not from React.",
+    "The Provider value is `{ mode, colors: palettes[mode], toggle }`. `toggle` is `setMode(m => (m === \"light\" ? \"dark\" : \"light\"))`.",
+    "`ThemedView` and `ThemedText` call `useTheme()` and apply `colors.background` / `colors.text` in `style={[{ backgroundColor: colors.background }, style]}`. Spread `...props` so `testID` and other props still work."
+  ],
+  "followUps": [
+    "How would you follow the OS appearance when the user changes it while the app is open, but still let them override it?",
+    "How do you avoid re-rendering every consumer when only `toggle` is used? (split contexts, useMemo the value)",
+    "How does React Navigation's `ThemeProvider` / `DefaultTheme` / `DarkTheme` relate to this?",
+    "Where would you persist the user's choice? (AsyncStorage, loaded before first render)"
+  ]
+}

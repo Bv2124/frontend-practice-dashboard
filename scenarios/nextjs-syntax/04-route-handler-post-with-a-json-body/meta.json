@@ -1,0 +1,30 @@
+{
+  "id": "nextjs-syntax-04-route-handler-post-with-a-json-body",
+  "category": "nextjs-syntax",
+  "title": "Route handler: POST with a JSON body",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["route-handlers", "validation", "status-codes"],
+  "type": "api",
+  "entry": "notes/route.ts",
+  "requests": [
+    { "label": "create note", "method": "POST", "path": "/api/notes", "body": { "text": "Buy milk" }, "file": "notes/route.ts" },
+    { "label": "create second note (text is trimmed)", "method": "POST", "path": "/api/notes", "body": { "text": "  Call Sam  " }, "file": "notes/route.ts" },
+    { "label": "empty text", "method": "POST", "path": "/api/notes", "body": { "text": "   " }, "file": "notes/route.ts" },
+    { "label": "text is a number", "method": "POST", "path": "/api/notes", "body": { "text": 42 }, "file": "notes/route.ts" },
+    { "label": "invalid JSON", "method": "POST", "path": "/api/notes", "body": "{oops, not json", "file": "notes/route.ts" },
+    { "label": "list notes", "method": "GET", "path": "/api/notes", "file": "notes/route.ts" }
+  ],
+  "hints": [
+    "`await req.json()` reads and parses the request body. It returns a Promise, so `await` it.",
+    "`req.json()` throws when the body is not valid JSON. Wrap it in `try { ... } catch { ... }` and return 400 instead of letting it crash (500).",
+    "Check the type before using the value: `typeof body.text === \"string\"`, then `.trim()` and test that it is not empty.",
+    "Success is `201 Created`: `Response.json(note, { status: 201 })`. Every validation failure is `400`."
+  ],
+  "followUps": [
+    "Why 201 instead of 200 for a successful POST?",
+    "When would you use 422 instead of 400?",
+    "How would a schema library such as zod simplify the validation?",
+    "How would you stop a client from posting a 10 MB text?"
+  ]
+}

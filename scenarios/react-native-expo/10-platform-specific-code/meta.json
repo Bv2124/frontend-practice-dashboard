@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-10-platform-specific-code",
+  "category": "react-native-expo",
+  "title": "Platform-specific code (Platform.OS, Platform.select)",
+  "difficulty": "medium",
+  "timeMinutes": 20,
+  "tags": ["Platform", "styles", "testing"],
+  "type": "test",
+  "entry": "SettingsHeader.jsx",
+  "hints": [
+    "`import { Platform } from \"react-native\"`. `Platform.OS` is the string `\"ios\"`, `\"android\"` or `\"web\"`. Use it for a simple `if` or ternary: `Platform.OS === \"ios\" ? \"Open in Apple Maps\" : ...`.",
+    "`Platform.select({ ios: a, android: b, default: c })` returns the value for the current platform. It works for any value: strings, numbers, style objects. `default` covers everything else (here: web).",
+    "Pick the style at RENDER time: `const headerStyle = Platform.select({ ios: styles.headerIos, android: styles.headerAndroid, default: styles.headerWeb });`. Spread or array it into `style={[styles.header, headerStyle]}`.",
+    "Do not cache the choice in a module level constant: the tests change `Platform.OS` after the file was imported. (On a real phone the OS never changes, so a module level constant is fine there.)"
+  ],
+  "followUps": [
+    "What are `.ios.js` and `.android.js` file extensions and when would you use them instead of Platform.select?",
+    "How do you handle the notch and status bar (SafeAreaView / react-native-safe-area-context) instead of hard coding 44?",
+    "What is `Platform.Version` used for (Android API level, iOS version)?",
+    "Why does Expo web need a `default` branch, and what does `Platform.select({ native: ... })` mean?"
+  ]
+}

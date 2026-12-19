@@ -1,0 +1,22 @@
+{
+  "id": "nextjs-syntax-10-server-action-with-formdata",
+  "category": "nextjs-syntax",
+  "title": "Server Action with FormData",
+  "difficulty": "medium",
+  "timeMinutes": 15,
+  "tags": ["server-actions", "forms", "validation"],
+  "type": "test",
+  "entry": "actions.js",
+  "hints": [
+    "A Server Action is an async function in a file that starts with the `\"use server\"` directive. It receives the submitted `FormData`.",
+    "Read a field with `formData.get(\"title\")`. It returns `FormDataEntryValue | null` (a string, a File, or null), so check `typeof title === \"string\"` before using string methods.",
+    "Return a result object for problems: `return { ok: false, error: \"Title is required\" }`. Trim first, then check for empty and for a length below 3.",
+    "On success push into `posts` (from `./db`) and call `redirect(\"/posts\")` from `next/navigation`. It throws, so put it last and not inside a try/catch."
+  ],
+  "followUps": [
+    "Why must a `\"use server\"` file export only async functions?",
+    "Why should a Server Action validate again even if the form has `required` attributes?",
+    "How would you show the returned `error` in the form? (`useActionState`)",
+    "How do you refresh a list after the action? (`revalidatePath`)"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-07-flatlist-basics",
+  "category": "react-native-expo",
+  "title": "FlatList basics (data, renderItem, keyExtractor, separators)",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["FlatList", "lists", "keys"],
+  "type": "test",
+  "entry": "TaskList.jsx",
+  "hints": [
+    "`<FlatList data={tasks} renderItem={({ item }) => <TaskRow title={item.title} />} />`. `renderItem` receives an object `{ item, index }`, so destructure it. It is not the `(item, index)` of `array.map`.",
+    "`keyExtractor={(item) => item.uid}` must return a unique STRING per row. Without it FlatList looks for `item.key`, then `item.id`, and then falls back to the index. Our data uses `uid`, so the fallback would be the index.",
+    "`ItemSeparatorComponent={Separator}` is a component (not an element). FlatList renders it BETWEEN rows only, so 5 rows give 4 separators.",
+    "Delete the `ScrollView` and `tasks.map(...)`: `FlatList` replaces both. It is itself scrollable, so do not wrap it in a ScrollView."
+  ],
+  "followUps": [
+    "Why use FlatList instead of `tasks.map(...)` inside a ScrollView?",
+    "What goes wrong when the keyExtractor returns the array index and the list can be reordered?",
+    "What are `initialNumToRender`, `windowSize` and `getItemLayout` for?",
+    "Why is a FlatList inside a vertical ScrollView a bad idea?"
+  ]
+}

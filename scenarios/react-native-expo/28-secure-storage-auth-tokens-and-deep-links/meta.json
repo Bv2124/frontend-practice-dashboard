@@ -1,0 +1,20 @@
+{
+  "id": "react-native-expo-28-secure-storage-auth-tokens-and-deep-links",
+  "category": "react-native-expo",
+  "title": "Secure storage, auth tokens and deep links",
+  "difficulty": "hard",
+  "timeMinutes": 20,
+  "tags": ["react-native", "expo", "auth", "security", "deep-links", "oauth"],
+  "type": "readonly",
+  "hints": [
+    "AsyncStorage is plain, unencrypted storage. Tokens belong in the iOS Keychain / Android Keystore, which expo-secure-store wraps.",
+    "If five requests get a 401 at once, only one should call the refresh endpoint. The others wait for that same promise.",
+    "A custom scheme can be claimed by any app. Universal links (iOS) and app links (Android) are verified against a file on your domain."
+  ],
+  "followUps": [
+    "Why do you keep an access token short-lived, and where do you keep the refresh token?",
+    "What goes wrong if two requests both refresh the token at the same time?",
+    "What is PKCE and what attack does it prevent in a mobile OAuth flow?",
+    "How is a universal link different from a custom URL scheme?"
+  ]
+}

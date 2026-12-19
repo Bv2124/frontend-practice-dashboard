@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-02-stylesheet-and-flexbox-layout",
+  "category": "react-native-expo",
+  "title": "StyleSheet and flexbox layout",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "StyleSheet", "flexbox", "styles"],
+  "type": "test",
+  "entry": "InboxScreen.jsx",
+  "hints": [
+    "Every `View` is already a flex container and the default direction is **column** (the web default is row). Set `flexDirection: \"row\"` to put children side by side.",
+    "`justifyContent` works along the main axis (the direction of `flexDirection`), `alignItems` along the cross axis. `space-between` pushes the first and last child to the edges.",
+    "`flex: 1` means \"take all the free space\". Put it on the screen so it fills the phone, and on each tab so three tabs share the width equally.",
+    "A style prop accepts an array and later entries win: `style={[styles.badge, unread > 0 && styles.badgeAlert]}`. `false` and `undefined` are ignored."
+  ],
+  "followUps": [
+    "Why is the default flexDirection column in React Native but row on the web?",
+    "What is the difference between justifyContent and alignItems, and what changes when flexDirection is row?",
+    "What does flex: 1 mean in React Native, and how is it different from the CSS shorthand?",
+    "Why use StyleSheet.create instead of inline object literals, and when is an inline style fine?"
+  ]
+}

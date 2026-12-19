@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-04-pressable-and-press-feedback",
+  "category": "react-native-expo",
+  "title": "Pressable and press feedback",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "Pressable", "events", "accessibility"],
+  "type": "test",
+  "entry": "PrimaryButton.jsx",
+  "hints": [
+    "There is no `onClick` or `<button>` in React Native. Use `<Pressable onPress={...}>` and put the label in a `<Text>` inside it.",
+    "`style` on `Pressable` can be a **function**: `style={({ pressed }) => [styles.button, pressed && styles.pressed]}`. `pressed` is true while the finger is down. That is your tap feedback.",
+    "`disabled` stops `onPress` and you should also show it: add a faded style when `disabled` is true.",
+    "`accessibilityRole=\"button\"` tells VoiceOver / TalkBack (and the web) that it is a button, and `accessibilityState={{ disabled }}` announces the disabled state."
+  ],
+  "followUps": [
+    "Why is Pressable preferred over TouchableOpacity and TouchableHighlight?",
+    "How would you add a larger touch target without changing the layout (hitSlop)?",
+    "What is the difference between onPress, onPressIn, onPressOut and onLongPress?",
+    "How would you add haptic feedback in an Expo app (expo-haptics)?"
+  ]
+}

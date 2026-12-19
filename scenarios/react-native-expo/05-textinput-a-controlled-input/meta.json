@@ -1,0 +1,22 @@
+{
+  "id": "react-native-expo-05-textinput-a-controlled-input",
+  "category": "react-native-expo",
+  "title": "TextInput: a controlled input",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["react-native", "expo", "TextInput", "forms", "state"],
+  "type": "test",
+  "entry": "SignInForm.jsx",
+  "hints": [
+    "`TextInput` has no `onChange` event object to dig into: use `onChangeText={setUsername}`, it gives you the **string** directly. Controlled means `value={username}` + `onChangeText={setUsername}`.",
+    "`placeholder=\"Username\"` is the grey hint text. `maxLength={12}` stops typing at 12 characters, and the counter is derived: `{username.length}/12` (no extra state).",
+    "`secureTextEntry` hides the characters of a password or PIN. `keyboardType=\"numeric\"` opens the number keyboard on a phone.",
+    "`onSubmitEditing` runs when the user presses the keyboard's return / done key (web: Enter). Call `onSubmit(username)` there."
+  ],
+  "followUps": [
+    "Why use onChangeText instead of onChange, and when would you still need the native event?",
+    "What is the difference between a controlled and an uncontrolled TextInput (defaultValue)?",
+    "How do you stop the keyboard from covering an input (KeyboardAvoidingView, Keyboard.dismiss)?",
+    "Which props make an email field better (keyboardType, autoCapitalize, autoComplete, textContentType)?"
+  ]
+}

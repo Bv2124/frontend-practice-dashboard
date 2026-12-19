@@ -278,8 +278,23 @@ async function runApi(meta: ScenarioMeta, files: FileMap): Promise<RunResult> {
 
 const VITEST_CONFIG = `
 import { transform } from 'esbuild';
+// React Native scenarios: \`react-native\` is react-native-web (real DOM, so Testing Library works), and the few
+// Expo / ecosystem packages the exercises import are tiny in-memory stand-ins.
+const RN_SHIMS = {
+  '@react-native-async-storage/async-storage':
+    'const m = new Map(); const wait = (v) => new Promise((r) => setTimeout(() => r(v), 0));' +
+    'export default { getItem: (k) => wait(m.has(k) ? m.get(k) : null), setItem: (k, v) => wait(void m.set(k, String(v))),' +
+    ' removeItem: (k) => wait(void m.delete(k)), clear: () => wait(void m.clear()), getAllKeys: () => wait([...m.keys()]) };',
+  'expo-status-bar': 'export const StatusBar = () => null;',
+};
 export default {
+  resolve: { alias: { 'react-native': 'react-native-web' } },
   plugins: [{
+    name: 'rn-shims',
+    enforce: 'pre',
+    resolveId(id) { return id in RN_SHIMS ? '\\0rn-shim:' + id : null; },
+    load(id) { return id.startsWith('\\0rn-shim:') ? RN_SHIMS[id.slice(9)] : null; },
+  }, {
     // Sandpack style projects put JSX inside .js files; Vite only expects it in .jsx / .tsx.
     name: 'js-with-jsx',
     enforce: 'pre',
@@ -293,6 +308,7 @@ export default {
   test: {
     environment: 'jsdom',
     globals: true,
+    server: { deps: { inline: ['react-native-web'] } },
     include: ['**/*.test.{js,jsx,ts,tsx}'],
     setupFiles: ['./__setup.js'],
     testTimeout: 8000,

@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-07-useeffect-with-cleanup",
+  "category": "react-syntax",
+  "title": "useEffect with cleanup",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["useEffect", "useState", "events"],
+  "type": "test",
+  "entry": "KeyCounter.jsx",
+  "hints": [
+    "`useEffect(() => { ...do something... }, [deps])` runs AFTER the render. The array lists the values the effect uses.",
+    "Effect 1 syncs the title: `document.title = ...` and depends on `[count]`.",
+    "Effect 2 subscribes once: add the listener, `return () => window.removeEventListener(...)` as cleanup, and use an empty array `[]`.",
+    "Define the handler INSIDE the effect so add and remove use the same function, and update state with `setCount((c) => c + 1)` so you do not need `count` in the deps."
+  ],
+  "followUps": [
+    "When exactly does the cleanup function run?",
+    "What happens if you leave out the dependency array? What if you pass an empty one?",
+    "Why does React 18 StrictMode run effects twice in development, and how does cleanup make that safe?"
+  ]
+}

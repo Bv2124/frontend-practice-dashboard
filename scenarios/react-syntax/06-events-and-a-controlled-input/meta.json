@@ -1,0 +1,21 @@
+{
+  "id": "react-syntax-06-events-and-a-controlled-input",
+  "category": "react-syntax",
+  "title": "Events and a controlled input",
+  "difficulty": "easy",
+  "timeMinutes": 12,
+  "tags": ["events", "useState", "forms"],
+  "type": "test",
+  "entry": "NameForm.jsx",
+  "hints": [
+    "A controlled input has two props: `value={name}` (React decides what it shows) and `onChange={...}` (you update the state).",
+    "The handler gets an event: `onChange={(event) => setName(event.target.value)}`.",
+    "Put the button inside a `<form onSubmit={handleSubmit}>` and make it `type=\"submit\"`. That way Enter works too.",
+    "In the submit handler call `event.preventDefault()` FIRST (stops the page reload), then `setSaved(name)` and `setName(\"\")`."
+  ],
+  "followUps": [
+    "What is the difference between a controlled and an uncontrolled input?",
+    "Why do we pass `onSubmit` to the form instead of `onClick` to the button?",
+    "What happens if you set `value` but no `onChange`?"
+  ]
+}

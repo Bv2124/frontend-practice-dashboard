@@ -1,0 +1,22 @@
+{
+  "id": "typescript-syntax-10-modules-import-type-export-and-enums-vs-unions",
+  "category": "typescript-syntax",
+  "title": "Modules: import type, export and enums vs unions",
+  "difficulty": "easy",
+  "timeMinutes": 15,
+  "tags": ["modules", "enums", "as-const", "unions"],
+  "type": "node-ts",
+  "entry": "index.ts",
+  "hints": [
+    "Two files: `types.ts` (given, do not edit) exports an `interface User` and a constant. `index.ts` imports from it. A type is erased at runtime, so import it with `import type { User } from \"./types\";` and keep a normal `import` for the real value.",
+    "`as const` freezes an array literal into a readonly tuple of literals: `const ROLES = [\"admin\", \"editor\"] as const;`. Get the union with `type Role = (typeof ROLES)[number];`.",
+    "A string enum names its values: `enum Status { Active = \"ACTIVE\", Inactive = \"INACTIVE\" }`. Use `Status.Active`, not the raw string `\"ACTIVE\"`.",
+    "The lighter alternative is a union of literals: `type Priority = \"low\" | \"medium\" | \"high\";`. No runtime object, no import needed. The `import type` line is checked by reading this file's source."
+  ],
+  "followUps": [
+    "Why use `import type` for types?",
+    "When would you choose an `enum` over a union of string literals?",
+    "What does `as const` do, and how does `(typeof ROLES)[number]` work?",
+    "What is a `const enum` and why do many teams avoid it?"
+  ]
+}
