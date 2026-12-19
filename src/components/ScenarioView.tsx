@@ -198,6 +198,18 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
   const [solCopied, setSolCopied] = useState(false);
   const activeSol = solFiles[solFile] !== undefined ? solFile : (meta.entry && solFiles[meta.entry] !== undefined ? meta.entry : solNames[0]);
 
+  // "Try this solution": put the reference files into the Try it editor and open it, so nothing has to be copied by hand.
+  const canTrySolution = runnable && meta.type !== 'project';
+  const onTrySolution = () => {
+    const cur = filesRef.current;
+    const untouched = sameFiles(cur, solFiles) || sameFiles(cur, initialFiles) || sameFiles(cur, starter) || (!!blank && sameFiles(cur, blank));
+    if (!untouched && !window.confirm('Replace the code in the Try it editor with this solution? Your current code will be lost.')) return;
+    filesRef.current = solFiles;
+    actions.setCode(meta.id, sameFiles(solFiles, initialFiles) ? null : solFiles);
+    setVersion((v) => v + 1);
+    setTab('try');
+  };
+
   const copySolution = async () => {
     setSolCopied(await copyText(solFiles[activeSol] ?? ''));
     setTimeout(() => setSolCopied(false), 1500);
@@ -278,7 +290,7 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
               <p className="mt-4 text-sm text-[var(--muted)]">
                 Open the <b>Try it</b> tab to build your solution and press Run.
                 {blank && startsBlank(meta) && ' It starts as a blank playground; use Guided starter there if you want the provided files and TODO hints.'}
-                {' '}Stuck? The <b>Answer</b> tab has the correct code.
+                {' '}Stuck? The <b>Answer</b> tab has the correct code, with a <b>Try this solution</b> button that loads it into the editor.
               </p>
             )}
             {isStar && <p className="mt-4 text-sm text-[var(--muted)]">Open <b>Your answer</b> to write your own STAR answer first.</p>}
@@ -329,7 +341,8 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
                             {n}
                           </button>
                         ))}
-                        <Button className="ml-auto" onClick={copySolution}>{solCopied ? '✓ Copied' : 'Copy this file'}</Button>
+                        {canTrySolution && <Button className="ml-auto" variant="primary" onClick={onTrySolution} title="Load these files into the Try it editor and open it">▶ Try this solution</Button>}
+                        <Button className={canTrySolution ? '' : 'ml-auto'} onClick={copySolution}>{solCopied ? '✓ Copied' : 'Copy this file'}</Button>
                       </div>
                       <div className="max-w-5xl">
                         <Markdown>{codeBlock(activeSol, solFiles[activeSol] ?? '')}</Markdown>

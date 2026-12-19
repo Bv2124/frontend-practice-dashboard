@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { ID, allMeta, openScenario, readStore, tab, watchErrors } from './helpers';
+import { ID, allMeta, openScenario, readStore, tab, typeInEditor, watchErrors } from './helpers';
 
 const metas = allMeta();
 
@@ -211,6 +211,91 @@ test.describe('scenario page', () => {
     await expect(page.getByRole('region', { name: 'Correct code' }).locator('pre')).toContainText('function');
     await page.getByRole('button', { name: 'Copy this file' }).click();
     await expect(page.getByRole('button', { name: /Copied|Copy this file/ })).toBeVisible();
+  });
+
+  const revealAnswer = async (page: import('@playwright/test').Page) => {
+    await tab(page, 'Answer').click();
+    await page.getByRole('button', { name: /Reveal answer/ }).click();
+    await page.getByRole('button', { name: 'Yes, reveal' }).click();
+    await expect(page.getByRole('heading', { name: 'Correct code' })).toBeVisible();
+  };
+
+  test('Answer -> "Try this solution" loads the reference code into the editor and runs green (output question)', async ({ page }) => {
+    await openScenario(page, ID.outputQuestion);
+    await revealAnswer(page);
+    await page.getByRole('button', { name: '▶ Try this solution' }).click(); // untouched editor: no confirm
+    await expect(tab(page, 'Try it')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.cm-content').first()).toContainText('STEP 1');
+    await page.getByRole('button', { name: '▶ Run' }).click();
+    await expect(page.getByText('matches expected')).toBeVisible();
+  });
+
+  test('"Try this solution" asks before replacing your own code, keeps it on Cancel, survives a reload, and Reset goes back to the starter', async ({ page }) => {
+    await openScenario(page, ID.outputQuestion);
+    await tab(page, 'Try it').click();
+    await typeInEditor(page, 'console.log("my own attempt")');
+    await page.waitForTimeout(800); // the app learns about an edit 600 ms after the last keystroke
+    await revealAnswer(page);
+    const trySolution = page.getByRole('button', { name: '▶ Try this solution' });
+
+    page.once('dialog', (d) => { expect(d.message()).toContain('Your current code will be lost'); void d.dismiss(); });
+    await trySolution.click();
+    await expect(tab(page, 'Answer')).toHaveAttribute('aria-selected', 'true');
+    await tab(page, 'Try it').click();
+    await expect(page.locator('.cm-content').first()).toContainText('my own attempt');
+
+    await tab(page, 'Answer').click();
+    page.once('dialog', (d) => void d.accept());
+    await trySolution.click();
+    await expect(page.locator('.cm-content').first()).toContainText('STEP 1');
+    await expect(page.locator('.cm-content').first()).not.toContainText('my own attempt');
+
+    await readStore(page, 400);
+    await page.reload();
+    await tab(page, 'Try it').click();
+    await expect(page.locator('.cm-content').first()).toContainText('STEP 1');
+
+    page.once('dialog', (d) => void d.accept());
+    await page.getByRole('button', { name: '↺ Reset' }).click();
+    await expect(page.locator('.cm-content').first()).toContainText('TODO');
+  });
+
+  // every kind of runner gets the solution in its own editor
+  for (const [label, id, run, ok] of [
+    ['test (Vitest)', ID.test, '▶ Run tests', (p: import('@playwright/test').Page) => expect(p.getByText('✗')).toHaveCount(0)],
+    ['node-ts', ID.nodeTs, 'Check types', (p: import('@playwright/test').Page) => expect(p.locator('main')).toContainText('No type errors found', { timeout: 45_000 })],
+    ['api', ID.api, '▶ Run', (p: import('@playwright/test').Page) => expect(p.locator('main')).toContainText('← 201', { timeout: 30_000 })],
+    ['node (blank playground scenario)', ID.nodeBlank, '▶ Run', (p: import('@playwright/test').Page) => expect(p.getByText('ok', { exact: true })).toBeVisible()],
+  ] as const) {
+    test(`"Try this solution" works for ${label}`, async ({ page }) => {
+      await openScenario(page, id);
+      await revealAnswer(page);
+      await page.getByRole('button', { name: '▶ Try this solution' }).click();
+      await expect(tab(page, 'Try it')).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('.cm-content').first()).toContainText(/STEP 1|WHAT/);
+      await page.getByRole('button', { name: run }).click();
+      await ok(page);
+      if (label.startsWith('test')) await expect(page.getByText('✓').first()).toBeVisible({ timeout: 45_000 });
+    });
+  }
+
+  test('"Try this solution" works for React and shows the solution in the Sandpack editor', async ({ page }) => {
+    await openScenario(page, ID.react);
+    await revealAnswer(page);
+    await page.getByRole('button', { name: '▶ Try this solution' }).click();
+    await expect(page.locator('.cm-content').first()).toContainText('STEP 1', { timeout: 30_000 });
+    await expect(page.getByRole('button', { name: 'Blank playground' })).toBeVisible();
+  });
+
+  test('"Try this solution" is not offered for readonly or project scenarios', async ({ page }) => {
+    await openScenario(page, ID.diagram);
+    await page.getByLabel('Practice mode').uncheck();
+    await tab(page, 'Answer').click();
+    await expect(page.getByRole('heading', { name: 'Explanation', exact: false }).or(page.getByRole('region', { name: 'Explanation' }))).toBeVisible();
+    await expect(page.getByRole('button', { name: /Try this solution/ })).toHaveCount(0);
+    await openScenario(page, ID.project);
+    await tab(page, 'Answer').click();
+    await expect(page.getByRole('button', { name: /Try this solution/ })).toHaveCount(0);
   });
 
   test('turning practice mode off shows the answer without the gate, on again re-locks it', async ({ page }) => {
