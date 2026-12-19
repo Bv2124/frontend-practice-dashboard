@@ -156,10 +156,19 @@ function toResult(c: Captured, extra: Partial<RunResult> = {}): RunResult {
 // Files that use `import` run as ES modules through Node's automatic detection; hide the harmless "add type: module" hint.
 const NOWARN = '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON';
 
+/** node_modules/<name> from the project folder upwards, so hoisted / monorepo installs work too. */
+function findPkg(name: string): string {
+  for (let dir = ROOT; ; dir = path.dirname(dir)) {
+    const p = path.join(dir, 'node_modules', name);
+    if (fs.existsSync(p)) return p;
+    if (path.dirname(dir) === dir) return path.join(ROOT, 'node_modules', name);
+  }
+}
+
 const TOOLS = {
   tsx: 'tsx',
-  tsc: path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc'),
-  vitest: path.join(ROOT, 'node_modules', 'vitest', 'vitest.mjs'),
+  tsc: path.join(findPkg('typescript'), 'bin', 'tsc'),
+  vitest: path.join(findPkg('vitest'), 'vitest.mjs'),
 };
 
 function pickEntry(meta: ScenarioMeta, files: FileMap): string {

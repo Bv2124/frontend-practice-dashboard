@@ -140,6 +140,12 @@ test.describe('scenario page', () => {
     await expect(page.getByRole('heading', { name: m.title, level: 1 }).first()).toBeVisible();
     for (const name of ['Question', 'Try it', /^Hints \(\d+\)/, 'Answer', 'Follow-ups', 'My notes']) await expect(tab(page, name)).toBeVisible();
     await expect(tab(page, 'Question')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1); // the title is not repeated inside the question
+    await tab(page, 'Answer').click();
+    await page.getByRole('button', { name: /Reveal answer/ }).click();
+    await page.getByRole('button', { name: 'Yes, reveal' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await tab(page, 'Question').click();
     await expect(page).toHaveTitle(new RegExp(m.title.replace(/[()]/g, '.')));
   });
 

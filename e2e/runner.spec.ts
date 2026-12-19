@@ -68,16 +68,34 @@ test.describe('Node runner (type node)', () => {
     expect((await readStore(page)).code?.[ID.outputQuestion]).toBeUndefined();
   });
 
+  test('an edit made less than a second before navigating away is not lost', async ({ page }) => {
+    await openScenario(page, ID.outputQuestion);
+    await tab(page, 'Try it').click();
+    await typeInEditor(page, 'console.log("fast")');
+    await page.getByRole('button', { name: 'Next →' }).click(); // in-app navigation, well inside the 600 ms save delay
+    await expect(page).not.toHaveURL(new RegExp(ID.outputQuestion));
+    await page.goBack();
+    await tab(page, 'Try it').click();
+    await expect(page.locator('.cm-content').first()).toContainText('console.log("fast")');
+  });
+
   test('build-from-scratch scenario opens blank; Guided starter / Blank playground switch with a confirm', async ({ page }) => {
     await openScenario(page, ID.nodeBlank);
     await tab(page, 'Try it').click();
     await expect(page.locator('.cm-content').first()).toContainText('Playground');
-    page.once('dialog', (d) => d.accept()); // the app confirms whenever the editor differs from the preset
-    await page.getByRole('button', { name: 'Guided starter' }).click();
+    let asked = 0;
+    page.on('dialog', (d) => { asked++; void d.accept(); });
+    await page.getByRole('button', { name: 'Guided starter' }).click(); // untouched editor: no confirm
+    expect(asked).toBe(0);
     await expect(page.locator('.cm-content').first()).toContainText('TODO');
-    page.once('dialog', (d) => d.accept());
     await page.getByRole('button', { name: 'Blank playground' }).click();
     await expect(page.locator('.cm-content').first()).toContainText('Playground');
+    expect(asked).toBe(0);
+    await typeInEditor(page, 'const mine = 1;');
+    await page.waitForTimeout(800); // the app learns about an edit 600 ms after the last keystroke
+    await page.getByRole('button', { name: 'Guided starter' }).click(); // edited editor: confirm
+    await expect.poll(() => asked).toBe(1);
+    await expect(page.locator('.cm-content').first()).toContainText('TODO');
   });
 
   test('Copy code gives feedback', async ({ page, context }) => {
@@ -155,8 +173,7 @@ test.describe('React / static editor (Sandpack)', () => {
     page.once('dialog', (d) => d.accept());
     await page.getByRole('button', { name: '↺ Reset' }).click();
     await expect(page.locator('.cm-content').first()).not.toContainText('hello e2e');
-    page.once('dialog', (d) => d.accept());
-    await page.getByRole('button', { name: 'Guided starter' }).click();
+    await page.getByRole('button', { name: 'Guided starter' }).click(); // untouched after Reset: no confirm
     await expect(page.locator('.cm-content').first()).toContainText('TODO');
     expect(errors).toEqual([]);
   });

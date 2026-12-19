@@ -18,6 +18,7 @@ export default function Markdown({ children }: { children: string }) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
         components={{
+          h1: ({ children: kids }) => <h2>{kids}</h2>,
           pre({ children: kids }) {
             const child = Children.toArray(kids)[0];
             if (isValidElement(child) && isMermaid((child.props as { className?: string }).className)) {

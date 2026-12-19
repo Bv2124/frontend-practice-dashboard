@@ -142,6 +142,13 @@ test.describe('POST /api/run', () => {
     expect(good.ok).toBe(true);
   });
 
+  test('a flood of runs is capped with 429 instead of spawning unlimited processes', async ({ request }) => {
+    const slow = { id: ID.outputQuestion, files: { 'index.js': 'setTimeout(() => {}, 2500)' } };
+    const codes = await Promise.all(Array.from({ length: 14 }, () => run(request, slow).then((r) => r.status())));
+    expect(codes.filter((c) => c === 429).length).toBeGreaterThan(0);
+    expect(codes.filter((c) => c === 200).length).toBeGreaterThan(0);
+  });
+
   test('the scenario type decides how code runs, not the browser (a react scenario is refused)', async ({ request }) => {
     const j = await (await run(request, { id: ID.react, files: { 'App.js': 'console.log(1)' } })).json();
     expect(j.ok).toBe(false);

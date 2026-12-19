@@ -69,6 +69,9 @@ const EXT_LANG: Record<string, string> = {
   css: 'css', html: 'html', json: 'json', md: 'markdown',
 };
 
+/** The page header already shows the title, so the leading "# title" line of question.md / answer.md is dropped (one <h1> per page). */
+const stripTitle = (md: string) => md.replace(/^# .*\n+/, '');
+
 function codeBlock(name: string, code: string): string {
   const ext = name.split('.').pop() ?? '';
   const longest = Math.max(2, ...(code.match(/`+/g) ?? []).map((m) => m.length));
@@ -145,7 +148,7 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
     [meta.id, initialFiles, mock],
   );
   const onReset = useCallback(() => {
-    if (!window.confirm(defaultKind === 'blank' ? 'Reset the editor to the blank playground? Your changes will be lost.' : 'Reset the editor to the starter code? Your changes will be lost.')) return;
+    if (!sameFiles(filesRef.current, initialFiles) && !window.confirm(defaultKind === 'blank' ? 'Reset the editor to the blank playground? Your changes will be lost.' : 'Reset the editor to the starter code? Your changes will be lost.')) return;
     filesRef.current = initialFiles;
     actions.setCode(meta.id, null);
     setVersion((v) => v + 1);
@@ -154,7 +157,7 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
     (kind: 'blank' | 'starter') => {
       const next = kind === 'blank' ? blank : starter;
       if (!next) return;
-      if (!sameFiles(filesRef.current, next) && !window.confirm(`Replace the editor with the ${kind === 'blank' ? 'blank playground' : 'guided starter'}? Your changes will be lost.`)) return;
+      if (!sameFiles(filesRef.current, next) && !(blank && sameFiles(filesRef.current, blank)) && !sameFiles(filesRef.current, starter) && !window.confirm(`Replace the editor with the ${kind === 'blank' ? 'blank playground' : 'guided starter'}? Your changes will be lost.`)) return;
       filesRef.current = next;
       actions.setCode(meta.id, sameFiles(next, initialFiles) ? null : next);
       setVersion((v) => v + 1);
@@ -270,7 +273,7 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
       <div className="pt-4">
         {tab === 'question' && (
           <div className="max-w-4xl">
-            <Markdown>{question}</Markdown>
+            <Markdown>{stripTitle(question)}</Markdown>
             {runnable && (
               <p className="mt-4 text-sm text-[var(--muted)]">
                 Open the <b>Try it</b> tab to build your solution and press Run.
@@ -339,7 +342,7 @@ export default function ScenarioView({ payload, mode = 'practice' }: { payload: 
                 <section aria-label="Explanation" className="max-w-4xl">
                   {answerRes.loading && <p className="text-sm text-[var(--muted)]">Loading…</p>}
                   {answerRes.error && <p className="text-sm text-rose-500">{answerRes.error}</p>}
-                  {answerRes.data && <Markdown>{answerRes.data.answer}</Markdown>}
+                  {answerRes.data && <Markdown>{stripTitle(answerRes.data.answer)}</Markdown>}
                 </section>
               )}
             </div>

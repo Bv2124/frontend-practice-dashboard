@@ -5,7 +5,7 @@ import { useIsDark } from '@/lib/theme';
 import type { ScenarioMeta } from '@/lib/types';
 import { copyText } from './clipboard';
 import PresetButtons from './PresetButtons';
-import { fromSandpack, orderFiles, toSandpack, type RunnerProps } from './runnerShared';
+import { orderFiles, toSandpack, useSaveEdits, type RunnerProps } from './runnerShared';
 import { Button } from './ui';
 
 const TEMPLATE = { react: 'react', 'react-ts': 'react-ts', static: 'static' } as const;
@@ -48,10 +48,7 @@ function Inner({ onFilesChange, onReset, onUsePreset, defaultKind, keys }: Runne
   const [copied, setCopied] = useState(false);
 
   // remember the user's edits (debounced)
-  useEffect(() => {
-    const t = setTimeout(() => onFilesChange(fromSandpack(sandpack.files, keys)), 600);
-    return () => clearTimeout(t);
-  }, [sandpack.files, keys, onFilesChange]);
+  useSaveEdits(sandpack.files, keys, onFilesChange);
 
   const run = () => dispatch({ type: 'refresh' });
 

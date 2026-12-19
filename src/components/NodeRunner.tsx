@@ -6,7 +6,7 @@ import type { RunResult, ScenarioMeta } from '@/lib/types';
 import { copyText } from './clipboard';
 import PresetButtons from './PresetButtons';
 import OutputPanel, { type ShownResult } from './OutputPanel';
-import { fromSandpack, orderFiles, toSandpack, type RunnerProps } from './runnerShared';
+import { fromSandpack, orderFiles, toSandpack, useSaveEdits, type RunnerProps } from './runnerShared';
 import { Button } from './ui';
 
 /** Editor (Sandpack's CodeMirror, no preview) + Run button that calls POST /api/run. */
@@ -39,10 +39,7 @@ function Inner({ meta, scenarioId, onFilesChange, onReset, onUsePreset, defaultK
   const filesRef = useRef(sandpack.files);
   filesRef.current = sandpack.files;
 
-  useEffect(() => {
-    const t = setTimeout(() => onFilesChange(fromSandpack(sandpack.files, keys)), 600);
-    return () => clearTimeout(t);
-  }, [sandpack.files, keys, onFilesChange]);
+  useSaveEdits(sandpack.files, keys, onFilesChange);
 
   const exec = useCallback(
     async (mode: 'run' | 'types') => {

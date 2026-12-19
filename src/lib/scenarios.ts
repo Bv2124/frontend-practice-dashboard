@@ -59,10 +59,10 @@ export function loadAll(force = false): { records: ScenarioRecord[]; categories:
   if (fs.existsSync(SCENARIOS_DIR)) {
     for (const cat of fs.readdirSync(SCENARIOS_DIR, { withFileTypes: true })) {
       if (!cat.isDirectory() || cat.name.startsWith('_') || cat.name.startsWith('.')) continue;
-      const catDir = path.join(SCENARIOS_DIR, cat.name);
+      const catDir = path.join(/* turbopackIgnore: true */ SCENARIOS_DIR, cat.name);
       for (const sc of fs.readdirSync(catDir, { withFileTypes: true })) {
         if (!sc.isDirectory()) continue;
-        const dir = path.join(catDir, sc.name);
+        const dir = path.join(/* turbopackIgnore: true */ catDir, sc.name);
         const meta = readJson<ScenarioMeta>(path.join(dir, 'meta.json'));
         if (!meta || !meta.id) continue;
         records.push({ meta, dir, folder: `${cat.name}/${sc.name}` });

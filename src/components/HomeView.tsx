@@ -43,7 +43,7 @@ export default function HomeView() {
         {nextUp && <Link href={`/s/${nextUp.id}`} className="rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] hover:opacity-90">▶ Continue: {nextUp.title}</Link>}
         {rand && <Link href={`/s/${rand}`} className="rounded-md border border-[var(--border)] bg-[var(--panel)] px-4 py-2 text-sm font-medium hover:bg-[var(--panel-2)]">🎲 Random scenario</Link>}
         <Link href="/mock" className="rounded-md border border-[var(--border)] bg-[var(--panel)] px-4 py-2 text-sm font-medium hover:bg-[var(--panel-2)]">⏱ Mock interview</Link>
-        {revise > 0 && <Link href="/progress" className="rounded-md border border-[var(--border)] bg-[var(--panel)] px-4 py-2 text-sm font-medium hover:bg-[var(--panel-2)]">↻ {revise} to revise</Link>}
+        {revise > 0 && <Link href="/progress" className="rounded-md border border-[var(--border)] bg-[var(--panel)] px-4 py-2 text-sm font-medium hover:bg-[var(--panel-2)]">↻ {revise} to revisit (revise later + struggled)</Link>}
       </div>
 
       <h2 className="mt-8 mb-3 text-lg font-semibold">Categories</h2>

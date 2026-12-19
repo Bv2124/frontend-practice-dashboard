@@ -5,7 +5,7 @@ A local web app with **hundreds of runnable interview scenarios** for frontend a
 and only then reveal the answer, explanation and a fully commented solution.
 
 Everything is local: files and `localStorage` only. No database, no accounts.
-(The one outside call: the in-browser React / CSS editor, Sandpack, downloads its bundler from the CodeSandbox CDN the first time, so be online for the first React scenario.)
+(Outside calls: the in-browser React / CSS editor, Sandpack, downloads its bundler from the CodeSandbox CDN and its packages from jsDelivr, and its bundler page also sends usage beacons (CodeSandbox, Cloudflare). Be online for the first React scenario. The scenario files and your progress stay on this machine; this app itself makes no other outside calls.)
 
 ## Start
 
@@ -52,6 +52,19 @@ It appears in the sidebar after a refresh. The full rules (schema, per type requ
 **[docs/AUTHORING.md](docs/AUTHORING.md)**. Copy one of the example scenarios listed there.
 
 New category? Add a folder, and optionally an entry in `scenarios/_categories.json` for its title and order.
+
+## Safety of the runner
+
+`Run` executes your code as a normal Node process **with your user rights, without a sandbox** (5 second limit, output cap, at most 6 runs at once, minimal environment variables). That is why `npm run dev` / `npm start` listen on **127.0.0.1 only** and the API also refuses foreign `Host` / `Origin` headers. Do not expose the port (tunnel, `-H 0.0.0.0`, shared machine) without putting authentication in front of it.
+
+## End-to-end tests
+
+```bash
+npm run test:e2e                 # Playwright; starts `npm run dev` or reuses the one on :3000
+E2E_BASE_URL=http://localhost:3100 npm run test:e2e   # against a server you started yourself
+E2E_PROJECT=1 npm run test:e2e   # also does the real npm install + dev server of a mini project (slow)
+npx playwright install chromium  # once, to download the browser
+```
 
 ## Quality gate
 
